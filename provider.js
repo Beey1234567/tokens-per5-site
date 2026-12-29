@@ -323,9 +323,9 @@
       actions.append(retry);
     }
     const home = pvElement("a", "control", "Back to home");
-    home.href = "/";
+    home.href = "../";
     const rankings = pvElement("a", "control", "Back to rankings");
-    rankings.href = "/#rankings";
+    rankings.href = "../#rankings";
     actions.append(home, rankings);
     box.append(actions);
     root.replaceChildren(box);
@@ -387,7 +387,7 @@
     }
 
     const latestCheck = providerPlans.map(p => p.lastChecked).sort().pop();
-    const providerUrl = location.origin + "/" + match.slug + "/";
+    const providerUrl = location.origin + location.pathname.replace(/[^/]+\/?$/, "") + match.slug + "/";
 
     // Update hero header
     const heroSlot = pv$("provider-hero-content");
@@ -421,7 +421,7 @@
 
       const actions = pvElement("div", "provider-actions");
       const backTop = pvElement("a", "back-link", "Back to rankings");
-      backTop.href = "/#rankings";
+      backTop.href = "../#rankings";
       const copyProviderBtn = pvElement("button", "copy-btn");
       copyProviderBtn.type = "button";
       copyProviderBtn.dataset.label = "Copy provider link";
@@ -678,7 +678,7 @@
     // Bottom navigation after plans
     const footNav = pvElement("div", "provider-foot-nav");
     const backBottom = pvElement("a", "back-link back-link-light", "Back to rankings");
-    backBottom.href = "/#rankings";
+    backBottom.href = "../#rankings";
     footNav.append(backBottom);
     panel.append(footNav);
 

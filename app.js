@@ -118,7 +118,7 @@ function openProviderGroup(provider) {
   for (const plan of tiers) {
     const li = element("li");
     const a = element("a", "dir-tier-link");
-    a.href = slug ? `/${slug}/#${planFragment(plan)}` : `#plan-${plans.indexOf(plan)}`;
+    a.href = slug ? `${slug}/#${planFragment(plan)}` : `#plan-${plans.indexOf(plan)}`;
     const name = element("span", "dir-tier-name", plan.name);
     if (isProvisional(plan)) {
       name.append(" ", element("span", "badge-provisional", "Provisional"));
@@ -150,7 +150,7 @@ function buildDirectory() {
     if (color) item.style.setProperty("--provider", color);
 
     const link = element("a", "dir-link");
-    link.href = slug ? `/${slug}/` : "#rankings";
+    link.href = slug ? `${slug}/` : "#rankings";
     const info = element("span", "dir-info");
     info.append(
       element("span", "dir-name", provider),
@@ -205,7 +205,7 @@ function drawChart(animateSort = false) {
     const planId = "plan-" + plans.indexOf(plan);
     const slug = providerSlug(plan.provider);
     link.dataset.planId = planId;
-    link.href = slug ? `/${slug}/#${planFragment(plan)}` : "#" + planId;
+    link.href = slug ? `${slug}/#${planFragment(plan)}` : "#" + planId;
     const color = providerColor(plan.provider);
     if (color) link.style.setProperty("--provider", color);
 
@@ -576,7 +576,7 @@ async function init() {
     window.addEventListener("pagehide", saveHomeState);
     document.addEventListener("click", event => {
       const a = event.target.closest("a[href]");
-      if (a && a.getAttribute("href").startsWith("/")) saveHomeState();
+      if (a && (a.getAttribute("href").startsWith("/") || /^[a-z0-9-]+\//#/.test(a.getAttribute("href") || ""))) saveHomeState();
     });
   } catch (error) {
     console.error(error);

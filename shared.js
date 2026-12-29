@@ -138,8 +138,9 @@ function speedLines(plan) {
   if (!official && !live && !reported) return null;
   const box = element("div", "speed-lines");
   for (const [label, value] of [["Official", official], ["Live", live], ["Reported", reported]]) {
+    if (!value) continue;
     const line = element("div", "speed-line");
-    line.append(element("span", "speed-label", label), element("span", "speed-value", value || "—"));
+    line.append(element("span", "speed-label", label), element("span", "speed-value", value));
     box.append(line);
   }
   return box;
@@ -157,6 +158,55 @@ function catchPoints(plan) {
     list.append(item);
   });
   return list;
+}
+
+function sourceLink(plan) {
+  if (!/^https?:\/\//i.test(plan.source)) return element("span", "", plan.source || "Not listed");
+  const link = element("a", "source-link", "Source");
+  link.href = plan.source;
+  link.setAttribute("aria-label", "Source for " + plan.name);
+  link.innerHTML += ' <svg class="icon" aria-hidden="true"><use href="#external"/></svg>';
+  return link;
+}
+
+// Keep context limits in the original catch points, with the provider's wording.
+function planDetails(plan) {
+  const box = element("div", "plan-details");
+  const points = catchPoints(plan);
+  if (points) box.append(points);
+  const list = element("dl", "plan-facts");
+  function add(label, value, className = "") {
+    const group = element("div", className);
+    const content = element("dd");
+    content.append(value);
+    group.append(element("dt", "", label), content);
+    list.append(group);
+  }
+  add("Usage limits", plan.weeklyCap || "Not stated", "detail-cap");
+  const speed = speedLines(plan);
+  if (speed) add("Speed (tokens/s)", speed, "detail-speed");
+  add("Monthly price", price(plan.pricePerMonth));
+  add("Yearly discount", plan.yearlyDiscount || "None");
+  const checked = element("span", "checked");
+  checked.append(date(plan.lastChecked), " ", sourceLink(plan));
+  add("Last checked", checked);
+  const models = element("ul", "model-list");
+  for (const model of plan.models) models.append(element("li", "", model));
+  add("Models (" + plan.models.length + ")", models, "detail-models");
+  box.append(list);
+  return box;
+}
+
+// Escape works from a disclosure button and from links inside its panel.
+function bindEscape(button, panel) {
+  function close(event) {
+    if (event.key !== "Escape" || button.getAttribute("aria-expanded") !== "true") return;
+    event.stopPropagation();
+    button.click();
+    button.focus();
+  }
+  button.addEventListener("keydown", close);
+  panel.addEventListener("keydown", close);
 }
 
 function planLabel(plan, base = "") {
@@ -194,6 +244,28 @@ function planFragment(plan) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+// All provider shells and the home page use the same navigation and export.
+function setupNavigation() {
+  const download = $("download");
+  download.classList.remove("control");
+  document.querySelector("footer").prepend(download);
+  const links = document.querySelector(".jumps");
+  links.id = "nav-links";
+  const toggle = element("button", "menu-toggle", "Menu");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", links.id);
+  toggle.innerHTML += '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  links.addEventListener("click", () => toggle.setAttribute("aria-expanded", "false"));
+  bindEscape(toggle, links);
+  links.before(toggle);
+}
+
+setupNavigation();
 
 function downloadCSV() {
   if (!plans.length) return;

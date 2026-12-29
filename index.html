@@ -39,93 +39,53 @@
         <span>Download CSV</span>
       </button>
     </nav>
-    <div class="wrap intro">
-      <div class="headline">
-        <h1><img src="logos/deepseek-whale-white.png" width="52" height="52" alt="">DeepSeek V4.1 <span class="model-flash">Flash</span> <span class="model-tag">1214</span></h1>
-        <p>How many tokens does <span class="unit-price">$5</span> buy if you use your full monthly allowance?</p>
-        <div class="meta" id="meta" role="status">Loading plans…</div>
-        <noscript>Turn on JavaScript to see the plans.</noscript>
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="headline">
+          <h1><span class="model-name">DeepSeek</span> V4.1 <span class="model-flash">Flash</span> <span class="model-tag">1214</span></h1>
+          <p>How many tokens does <span class="unit-price">$5</span> buy if you use your full monthly allowance?</p>
+          <div class="meta" id="meta" role="status">
+            <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z"/></svg><span id="count">Loading plans…</span></span>
+            <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span><span class="check-label">Checked </span><span id="checked"></span></span></span>
+          </div>
+          <noscript>Turn on JavaScript to see the plans.</noscript>
+        </div>
+        <svg class="art" viewBox="0 0 760 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="sea" x2="0.3" y2="1">
+              <stop stop-color="#53b1ff"/><stop offset=".6" stop-color="#2364fc"/><stop offset="1" stop-color="#1742cc"/>
+            </linearGradient>
+            <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r=".85" fill="white" opacity=".38"/>
+            </pattern>
+            <mask id="whale">
+              <image href="logos/deepseek-whale-white.png" width="198" height="198"/>
+            </mask>
+            <path id="star" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+          </defs>
+          <g id="waves" fill="none" stroke="#427ffd" stroke-linecap="round"></g>
+          <g transform="translate(310 16) scale(.91) rotate(10 99 99)" mask="url(#whale)">
+            <rect width="198" height="198" fill="url(#sea)"/>
+            <rect width="198" height="198" fill="url(#dots)"/>
+          </g>
+          <g fill="#4280fa">
+            <use href="#star" x="269" y="77"/><use href="#star" x="531" y="106"/>
+            <use href="#star" transform="translate(226 121) scale(.55)"/>
+            <use href="#star" transform="translate(563 63) scale(.6)"/>
+            <use href="#star" transform="translate(341 32) scale(.5)"/>
+          </g>
+        </svg>
       </div>
-      <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
-            <path d="M0 0 72 36M72 0 0 36" stroke="#4676d6" opacity=".45" stroke-width=".85"/>
-          </pattern>
-          <pattern id="art-stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <rect width="8" height="8" fill="#1e3c82"/>
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#75b2ff" stroke-width="3"/>
-          </pattern>
-          <radialGradient id="fade">
-            <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-          </radialGradient>
-          <mask id="grid-mask"><ellipse cx="248" cy="120" rx="250" ry="105" fill="url(#fade)"/></mask>
-          <linearGradient id="top-face" x1="0" x2="1" y1="0" y2=".7">
-            <stop stop-color="#bae8ff"/><stop offset=".5" stop-color="#649fff"/><stop offset="1" stop-color="#355fff"/>
-          </linearGradient>
-          <linearGradient id="left-face">
-            <stop stop-color="#2c62fa"/><stop offset="1" stop-color="#75b2ff"/>
-          </linearGradient>
-          <linearGradient id="right-face">
-            <stop stop-color="#274cfe"/><stop offset="1" stop-color="#142a9e"/>
-          </linearGradient>
-          <g id="chip" stroke-linejoin="round">
-            <path d="M-58 0 0 29v11l-58-29Z" fill="url(#left-face)" stroke="#79afff"/>
-            <path d="M58 0 0 29v11l58-29Z" fill="url(#right-face)" stroke="#5487ff"/>
-            <path d="M-58 0 0-29 58 0 0 29Z" fill="url(#top-face)" stroke="#b6deff"/>
-            <path d="M-47 0 0-23.5 47 0 0 23.5Z" fill="none" stroke="#d1f1ff" opacity=".65"/>
-            <path d="M-52 6v4m6-1v4m6-1v4" stroke="#daf5ff" stroke-width="2"/>
-          </g>
-          <g id="stack">
-            <use href="#chip" y="32" opacity=".65"/>
-            <use href="#chip" y="16" opacity=".85"/>
-            <use href="#chip"/>
-          </g>
-          <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10" fill="#cbf7ff"/>
-        </defs>
-        <path fill="url(#grid)" mask="url(#grid-mask)" d="M0 0h480v220H0z"/>
-        <g fill="none" stroke="#639dff" stroke-dasharray="3 5">
-          <path d="M108 134V66m288 68V50M252 170V9M180 134V32m144 102V21"/>
-          <path d="m36 98 108 54 72-36 108 54 108-54"/>
-        </g>
-        <path fill="#70b2ff" d="M105 63h6v6h-6zM393 47h6v6h-6zM177 29h6v6h-6zM321 18h6v6h-6zM69 113h6v6h-6zM357 149h6v6h-6z"/>
-        <use href="#stack" x="147" y="94"/>
-        <use href="#stack" x="345" y="71"/>
-        <use href="#chip" x="345" y="55"/>
-        <use href="#stack" x="246" y="123"/>
-        <use href="#stack" x="246" y="75"/>
-        <use href="#chip" x="246" y="46"/>
-        <path fill="white" d="m222 46 24-12 24 12-24 12z"/>
-        <path fill="#4680ff" d="m236 46 10-5 10 5-10 5z"/>
-        <use href="#spark" x="144" y="46"/>
-        <use href="#spark" x="301" y="121"/>
-        <use href="#spark" x="421" y="87"/>
-        <!-- Bottom chip edge extending into solid + striped segment above chart legend -->
-        <g transform="translate(246, 192)">
-          <rect x="0" y="0" width="128" height="14" rx="3" fill="#3a75ff" stroke="#8fc1ff" stroke-width="1"/>
-          <rect x="128" y="0" width="84" height="14" rx="3" fill="url(#art-stripes)" stroke="#75b2ff" stroke-width="1"/>
-          <line x1="128" y1="0" x2="128" y2="14" stroke="#b6deff" stroke-width="1.2"/>
-        </g>
-      </svg>
     </div>
   </header>
   <main class="wrap">
     <p id="error" role="alert" hidden></p>
     <section class="panel chart" id="rankings" aria-labelledby="chart-heading" hidden>
-      <details class="directory" id="providers">
-        <summary id="providers-summary">
-          <span id="providers-label">Browse 20 providers</span>
-          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
-        </summary>
-        <div class="directory-body">
-          <div class="directory-grid" id="provider-grid" role="list"></div>
-        </div>
-      </details>
-
       <div class="toolbar">
         <h2 id="chart-heading">Tokens per $5</h2>
         <div class="units" role="group" aria-label="Compare token allowances">
-          <label><input type="radio" name="unit" value="5" checked><span>Per $5</span></label>
-          <label><input type="radio" name="unit" value="10"><span>Per $10</span></label>
+          <label><input type="radio" name="unit" value="5" checked><span>$5</span></label>
+          <label><input type="radio" name="unit" value="10"><span>$10</span></label>
         </div>
         <label class="models-toggle"><input type="checkbox" id="show-models">Show models</label>
         <label class="control sort">
@@ -142,21 +102,26 @@
       </div>
 
       <div class="chart-subbar">
-        <p class="chart-hint">Choose a plan to see its limits and sources.</p>
-        <div class="mobile-key" aria-hidden="true">
-          <svg class="mini-chip" width="38" height="12" viewBox="0 0 38 12">
-            <rect x=".5" y="1.5" width="20" height="9" rx="2" fill="#3a75ff" stroke="#1e49a8" stroke-width="1"/>
-            <rect x="20.5" y="1.5" width="16" height="9" rx="2" fill="#dce8ff" stroke="#1e49a8" stroke-width="1"/>
-            <path d="M24 2l-3 8m6-8l-3 8m6-8l-3 8m6-8l-3 8" stroke="#3a75ff" stroke-width="1.2"/>
-          </svg>
-          <span class="key"><i class="solid"></i>Worst</span>
-          <span class="key"><i class="extension"></i>Best</span>
-        </div>
-        <a href="#methodology" class="how-link" id="how-link">How we calculate this</a>
+        <p class="chart-hint">Open <strong>Details</strong> for the catch, speed, context and ZDR.</p>
+        <details class="directory" id="providers">
+          <summary id="providers-summary">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span><span class="browse">Browse </span><span id="providers-label">20 providers</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+          </summary>
+          <div class="directory-body">
+            <div class="directory-grid" id="provider-grid" role="list"></div>
+          </div>
+        </details>
+        <a href="#methodology" class="how-link" id="how-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg><span class="how-long">How we calculate this</span><span class="how-short">How it works</span></a>
+      </div>
+      <div class="mobile-key" aria-hidden="true">
+        <span class="key"><i class="solid"></i>Worst case</span>
+        <span class="key"><i class="extension"></i>Best case</span>
       </div>
 
       <div class="chart-head chart-grid" aria-hidden="true">
-        <span>#</span><span>Plan</span><span class="monthly">Monthly</span>
+        <span>#</span><span>Provider and plan</span><span class="monthly">Monthly</span>
         <div class="axis" id="axis"></div>
         <span class="key"><i class="solid"></i>Worst case</span>
         <span class="key"><i class="extension"></i>Best case</span>
@@ -177,7 +142,7 @@
           <p>We assume you use the full allowance before it resets. Divide the usable monthly tokens by the monthly price in US dollars, then multiply by five to get tokens per $5. For $10, double that result. We exclude annual discounts.</p>
           <p>We compare plans using the same mix of cached input, uncached input and output. The original chart doesn’t publish the percentages. Where a provider’s calculator uses its own mix, we explain the difference in the plan notes.</p>
           <p>The chart starts with the highest worst-case estimate. The solid bar shows the worst case, and stripes extend to the best case. If both estimates agree, the bar is solid. Plans without a comparable estimate show N/A and have no rank.</p>
-          <p>Choose a plan in the chart to open its provider page with limits, sources and check dates.</p>
+          <p>Select a plan name to visit the provider page, or open the arrow beside it to see limits and sources here.</p>
           <h2>What counts toward the limit</h2>
           <p>100millionseek counts input and output together. NanoGPT counts only input. DeepRelay sets separate limits for input and output. All three count cached input in full.</p>
           <p>DeepRelay’s estimates depend on your workload. When output accounts for 9.09% of tokens, you can use up both allowances together. Per <span class="unit-price">$5</span>, that gives you at most about <span data-per5="2780000000">2.78B</span> tokens on Base and <span data-per5="2760000000">2.76B</span> on Plus.</p>
@@ -196,10 +161,10 @@
 
     <section class="panel details" id="plans" aria-labelledby="table-heading" hidden>
       <div class="toolbar details-bar">
-        <button type="button" class="details-toggle" id="plans-toggle" aria-expanded="false" aria-controls="plans-body">
-          <h2 id="table-heading">Plan details</h2>
+        <h2 id="table-heading"><button type="button" class="details-toggle" id="plans-toggle" aria-expanded="false" aria-controls="plans-body">
+          Plan details
           <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
-        </button>
+        </button></h2>
         <span id="matches" role="status"></span>
         <label class="control search">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

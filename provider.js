@@ -324,7 +324,7 @@
 
     pvAllPlans = allPlans;
     if (typeof plans !== "undefined") {
-      // Populate shared.js global plans array so downloadCSV() exports all 35 canonical rows.
+      // Populate shared.js global plans array so downloadCSV() exports all plans.
       plans = allPlans;
     }
 
@@ -348,7 +348,7 @@
     }
 
     const latestCheck = providerPlans.map(p => p.lastChecked).sort().pop();
-    const providerUrl = location.origin + location.pathname.replace(/[^/]+\/?$/, "") + match.slug + "/";
+    const providerUrl = new URL("./", location.href).href;
 
     // Update hero header
     const heroSlot = pv$("provider-hero-content");
@@ -400,7 +400,7 @@
     const root = pv$("provider-root");
     const panel = pvElement("section", "panel provider-panel");
     panel.id = "provider-plans";
-    panel.setAttribute("aria-labelledby", "plans-heading");
+    panel.setAttribute("aria-labelledby", "chart-heading");
 
     const toolbar = pvElement("div", "provider-toolbar");
     const tbLeft = pvElement("div", "provider-toolbar-left");
@@ -414,8 +414,8 @@
     units.setAttribute("role", "group");
     units.setAttribute("aria-label", "Compare token allowances");
     units.innerHTML =
-      '<label><input type="radio" name="unit" value="5" checked><span>Per $5</span></label>' +
-      '<label><input type="radio" name="unit" value="10"><span>Per $10</span></label>';
+      '<label><input type="radio" name="unit" value="5" checked><span>$5</span></label>' +
+      '<label><input type="radio" name="unit" value="10"><span>$10</span></label>';
     tbRight.append(units);
     toolbar.append(tbLeft, tbRight);
     panel.append(toolbar);
@@ -548,8 +548,11 @@
         const moreBtn = pvElement("button", "models-expand-btn", "Show all " + plan.models.length + " models");
         moreBtn.type = "button";
         moreBtn.setAttribute("aria-expanded", "false");
+        moreBtn.setAttribute("aria-controls", frag + "-models");
         fullModelsBox = pvElement("div", "tier-full-models", plan.models.join(", "));
+        fullModelsBox.id = frag + "-models";
         fullModelsBox.hidden = true;
+        bindEscape(moreBtn, fullModelsBox);
         moreBtn.addEventListener("click", () => {
           const open = moreBtn.getAttribute("aria-expanded") !== "true";
           moreBtn.setAttribute("aria-expanded", String(open));
@@ -561,30 +564,18 @@
 
       const sourceRow = pvElement("div", "tier-source-row");
       if (/^https?:\/\//i.test(plan.source)) {
-        const srcLink = pvElement("a", "source-link", "Source");
-        srcLink.href = plan.source;
-        srcLink.setAttribute("aria-label", "Source for " + plan.name);
-        srcLink.innerHTML += ' <svg class="icon" aria-hidden="true"><use href="#external"/></svg>';
-        sourceRow.append(srcLink);
+        sourceRow.append(sourceLink(plan));
       }
       sourceRow.append(pvElement("span", "", "Checked " + pvDate(plan.lastChecked)));
 
       metaRow.append(modelsBox, sourceRow);
-      article.append(metaRow);
-      if (fullModelsBox) article.append(fullModelsBox);
-
-      // Catch highlights (point list, catch first)
-      const points = catchPoints(plan);
-      if (points) article.append(points);
-
-      // Actions: Limits and notes + Copy plan link
       const tierActions = pvElement("div", "tier-actions");
       const detailsId = frag + "-details";
       const limitsBtn = pvElement("button", "limits-toggle");
       limitsBtn.type = "button";
       limitsBtn.setAttribute("aria-expanded", "false");
       limitsBtn.setAttribute("aria-controls", detailsId);
-      limitsBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>Limits and speed</span>';
+      limitsBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>Full plan details</span>';
 
       const copyPlanBtn = pvElement("button", "copy-btn");
       copyPlanBtn.type = "button";
@@ -597,29 +588,15 @@
       tierActions.append(limitsBtn, copyPlanBtn);
       article.append(tierActions);
 
-      // Disclosure panel (dl)
-      const details = pvElement("div", "tier-details");
+      // Only collapse the facts. The catch stays in the same place in both states.
+      const panelContent = planDetails(plan);
+      panelContent.classList.add("tier-details");
+      const details = panelContent.querySelector(".plan-facts");
       details.id = detailsId;
       details.hidden = true;
-      const dl = pvElement("dl");
-
-      const addField = (label, value, cls) => {
-        const group = pvElement("div", cls);
-        group.append(pvElement("dt", "", label), pvElement("dd", "", value));
-        dl.append(group);
-      };
-      addField("Usage limits", plan.weeklyCap || "Not stated", "detail-cap");
-      const speed = speedLines(plan);
-      if (speed) {
-        const speedGroup = pvElement("div", "detail-tps");
-        const speedValue = pvElement("dd", "");
-        speedValue.append(speed);
-        speedGroup.append(pvElement("dt", "", "Speed (TPS)"), speedValue);
-        dl.append(speedGroup);
-      }
-      addField("Yearly discount", plan.yearlyDiscount || "None", "detail-discount");
-      details.append(dl);
-      article.append(details);
+      bindEscape(limitsBtn, panelContent);
+      article.append(panelContent, metaRow);
+      if (fullModelsBox) article.append(fullModelsBox);
 
       tierControls.set(frag, { toggle: limitsBtn, details, heading: h3, article });
       limitsBtn.addEventListener("click", () => {

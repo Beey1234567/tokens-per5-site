@@ -1,5 +1,6 @@
 "use strict";
 
+const chartOpen = new Set();
 const expandedPlans = new Set();
 const tableSort = { key: "tokensPer5Worst", descending: true };
 let openProvider = null;
@@ -142,7 +143,7 @@ function openProviderGroup(provider) {
 function buildDirectory() {
   const grid = $("provider-grid");
   const providerNames = [...new Set(plans.map(p => p.provider))].sort(collator.compare);
-  $("providers-label").textContent = `Browse ${providerNames.length} providers`;
+  $("providers-label").textContent = `${providerNames.length} providers`;
   grid.replaceChildren();
   for (const provider of providerNames) {
     const tiers = providerTiers(provider);
@@ -177,6 +178,30 @@ function buildDirectory() {
     }
     grid.append(item);
   }
+}
+
+function addChartDetails(item, plan, planId) {
+  const button = element("button", "chart-toggle");
+  const panel = element("div", "chart-details");
+  panel.id = "chart-" + planId;
+  button.type = "button";
+  button.dataset.planId = planId;
+  button.setAttribute("aria-label", "Details for " + plan.name);
+  button.setAttribute("aria-controls", panel.id);
+  button.innerHTML = 'Details<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
+  function show(open) {
+    button.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    if (open && !panel.firstChild) panel.append(planDetails(plan));
+  }
+  show(chartOpen.has(plan));
+  button.addEventListener("click", () => {
+    if (panel.hidden) chartOpen.add(plan);
+    else chartOpen.delete(plan);
+    show(panel.hidden);
+  });
+  bindEscape(button, panel);
+  item.append(button, panel);
 }
 
 function drawChart(animateSort = false) {
@@ -246,13 +271,10 @@ function drawChart(animateSort = false) {
     worst.prepend(element("span", "sr", "Worst case "));
     best.prepend(element("span", "sr", "Best case "));
 
-    const chevron = element("span", "row-chevron");
-    chevron.setAttribute("aria-hidden", "true");
-    chevron.innerHTML = '<svg class="icon"><use href="#chevron-right"/></svg>';
-
     const dest = element("span", "sr", ` Open ${plan.provider} page for ${plan.name}`);
-    link.append(position, label, monthly, track, worst, best, chevron, dest);
+    link.append(position, label, monthly, track, worst, best, dest);
     item.append(link);
+    addChartDetails(item, plan, planId);
     $("bars").append(item);
   }
 
@@ -346,55 +368,31 @@ function revealPlan(id) {
   if (button) button.focus();
 }
 
-function setExpanded(row, button, plan, expanded) {
+function setExpanded(info, button, plan, expanded) {
   button.setAttribute("aria-expanded", String(expanded));
-  if (!expanded) {
-    $(row.id + "-info")?.remove();
-    return;
+  info.hidden = !expanded;
+  if (expanded && !info.firstChild) {
+    const cell = element("td");
+    cell.colSpan = fields.length;
+    cell.append(planDetails(plan));
+    info.append(cell);
   }
-  const info = element("tr", "more");
-  info.id = row.id + "-info";
-  const cell = element("td");
-  cell.colSpan = fields.length;
-  const list = element("dl");
-  const usage = element("div", "weeklyCap");
-  usage.append(element("dt", "", "Usage limits"), element("dd", "", plan.weeklyCap || "—"));
-  list.append(usage);
-  const speed = speedLines(plan);
-  if (speed) {
-    const speedGroup = element("div", "speed");
-    const speedValue = element("dd", "");
-    speedValue.append(speed);
-    speedGroup.append(element("dt", "", "Speed (TPS)"), speedValue);
-    list.append(speedGroup);
-  }
-  const points = catchPoints(plan);
-  if (points) {
-    const notesGroup = element("div", "notes");
-    const notesValue = element("dd", "");
-    notesValue.append(points);
-    notesGroup.append(element("dt", "", "Catch & highlights"), notesValue);
-    list.append(notesGroup);
-  }
-  cell.append(list);
-  info.append(cell);
-  row.after(info);
 }
 
 function drawTable() {
   const query = $("search").value.trim().toLowerCase();
   const matches = values => values.join(" ").toLowerCase().includes(query);
-  const inNotes = new Set();
+  const inDetails = new Set();
   const visible = plans.filter(plan => {
     if (matches([
       plan.provider,
       ...fields.map(([key, , format]) => {
-        if (key === "models") return plan.models.join(", ");
+        if (key === "models") return modelSummary(plan.models);
         return format ? format(plan[key]) : plan[key];
       })
     ])) return true;
-    if (matches([plan.weeklyCap, plan.tpsOfficial, plan.tpsLive, plan.tpsReported, plan.notes])) {
-      inNotes.add(plan);
+    if (matches([plan.models.join(", "), plan.weeklyCap, plan.tpsOfficial, plan.tpsLive, plan.tpsReported, plan.notes])) {
+      inDetails.add(plan);
       return true;
     }
     return false;
@@ -415,7 +413,12 @@ function drawTable() {
     row.id = planId;
     row.dataset.planId = planId;
     row.tabIndex = -1;
+    const info = element("tr", "more");
+    info.id = planId + "-info";
+    info.hidden = true;
     const button = element("button", "expand");
+    button.setAttribute("aria-controls", info.id);
+    bindEscape(button, info);
     button.type = "button";
     button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
     const label = planLabel(plan, "");
@@ -428,7 +431,7 @@ function drawTable() {
       const open = button.getAttribute("aria-expanded") !== "true";
       if (open) expandedPlans.add(plan);
       else expandedPlans.delete(plan);
-      setExpanded(row, button, plan, open);
+      setExpanded(info, button, plan, open);
     });
     for (const [key, labelText, format] of fields) {
       const cell = element(key === "name" ? "th" : "td", key);
@@ -437,19 +440,15 @@ function drawTable() {
         cell.scope = "row";
         cell.append(button);
       } else if (key === "source" && /^https?:\/\//i.test(plan.source)) {
-        const link = element("a", "source-link", "Source");
-        link.href = plan.source;
-        link.setAttribute("aria-label", "Source for " + plan.name);
-        link.innerHTML += ' <svg class="icon" aria-hidden="true"><use href="#external"/></svg>';
-        cell.append(link);
+        cell.append(sourceLink(plan));
       } else {
         cell.textContent = (format ? format(plan[key]) : plan[key]) || "—";
       }
       row.append(cell);
     }
-    $("rows").append(row);
-    if (inNotes.has(plan) || expandedPlans.has(plan)) {
-      setExpanded(row, button, plan, true);
+    $("rows").append(row, info);
+    if (inDetails.has(plan) || expandedPlans.has(plan)) {
+      setExpanded(info, button, plan, true);
     }
   }
 }
@@ -525,6 +524,7 @@ function saveHomeState() {
         showModels: $("show-models").checked,
         providersOpen: $("providers").open,
         openProvider,
+        chartOpen: [...chartOpen].map(p => plans.indexOf(p)),
         plansOpen,
         scrollY: window.scrollY
       }
@@ -548,6 +548,7 @@ function restoreHomeState() {
     $("providers").open = true;
     if (state.openProvider) openProviderGroup(state.openProvider);
   }
+  for (const index of state.chartOpen || []) if (plans[index]) chartOpen.add(plans[index]);
   setPlansOpen(Boolean(state.plansOpen || $("search").value.trim()));
   drawChart();
   drawTable();
@@ -557,18 +558,38 @@ function restoreHomeState() {
   return true;
 }
 
+// A dotted swell behind the local whale mark. Only the curve changes between rows.
+function drawWaves() {
+  const group = $("waves");
+  for (let i = 0; i < 36; i++) {
+    const path = document.createElementNS(group.namespaceURI, "path");
+    path.setAttribute("d", `M0 ${202 + i * 2} C175 ${236 - i * 4} 239 ${80 + i * 5} 385 ${176 + i * 2} S620 ${42 + i * 3} 770 ${91 + i * 4}`);
+    path.setAttribute("stroke-width", 1.7 - i * .016);
+    path.setAttribute("stroke-dasharray", ".1 5");
+    path.setAttribute("opacity", .85 - i * .017);
+    group.append(path);
+  }
+}
+
 async function init() {
+  drawWaves();
   try {
     const response = await fetch("data.json");
     if (!response.ok) throw new Error(response.statusText);
     plans = await response.json();
     if (!plans.length) throw new Error("No plans");
     const latest = plans.map(p => p.lastChecked).sort().pop();
-    $("meta").replaceChildren(
-      element("span", "", plans.length + " plans"),
-      element("span", "", "Checked " + date(latest))
-    );
+    $("count").textContent = plans.length + " plans · " + new Set(plans.map(p => p.provider)).size + " providers";
+    $("checked").textContent = date(latest);
     buildDirectory();
+    $("providers").addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (openProvider) closeProviderGroup(true);
+      else {
+        $("providers").open = false;
+        $("providers-summary").focus();
+      }
+    });
     $("ranking").addEventListener("change", () => drawChart(true));
     for (const link of document.querySelectorAll('a[href="#methodology"]')) {
       link.addEventListener("click", event => {
@@ -597,7 +618,7 @@ async function init() {
     window.addEventListener("pagehide", saveHomeState);
     document.addEventListener("click", event => {
       const a = event.target.closest("a[href]");
-      const href = a.getAttribute("href") || "";
+      const href = a?.getAttribute("href") || "";
       if (a && (href.startsWith("/") || (href.includes("/") && !href.startsWith("#") && !href.startsWith("http")))) saveHomeState();
     });
   } catch (error) {

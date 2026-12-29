@@ -1,51 +1,55 @@
 # Tokens per $5
 
-The tracker compares 48 subscription plans from 20 providers for DeepSeek V4.1 Flash 1214. The header names the model and gives the latest check date. Each plan has its own date and source in [data.json](data.json).
+The tracker compares 48 subscriptions from 20 providers for DeepSeek V4.1 Flash 1214. The home page starts with the model, the full-use assumption and the most recent check date. Each plan has its own date and source in [data.json](data.json).
+
+## Layout and visual identity
+
+The stacked blue chips identify the tracker in the navigation and browser tab. A pale blue band separates navigation from the rankings. The [local whale](logos/deepseek-whale-white.png) masks a blue gradient and a fine dot pattern. The curves beneath it use inline SVG. On phones the model name breaks across two lines so the whale still fits beside it.
+
+The chart and provider tiers use white backgrounds, dark text and tabular figures. Blue identifies controls and links. Amber draws attention to the first catch in each plan. Typography uses system fonts throughout. The page loads its data, scripts and images from the same directory tree. Internal links are relative so the site works at the domain root or under a project path.
 
 ## Reading the chart
 
-The stack of blue chips in the navy header echoes the site mark. The chart gives each provider’s color the same white background. The monthly price column lets you compare the cost of a subscription with its token allowance.
+Plans start in descending order by worst-case estimate. A solid bar reaches the worst case. Stripes extend it to the best case. Both values appear as text. When the estimates agree, the bar is solid. The desktop scale and legend stay in view while scrolling.
 
-The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. They show N/A, take no rank and have zero-width bars. The single listed Openscale Unlimited plan is the exception: it has no finite allowance, so it ranks first with a full-width bar and ∞ worst/best values (its four tiers are described on the provider page).
+Openscale Unlimited ranks first by token allowance. It has a full bar and two ∞ values. Its provider page explains the four tiers. Mistral Vibe Free, Max and Team have no comparable estimate. They show N/A, have no rank and draw no bar.
 
-The default unit is $5. Selecting $10 doubles estimates before rounding in the chart, tooltips and table, and remembers the choice for the current tab in `sessionStorage`. The methodology uses the same formatter, including for DeepRelay’s approximate ceilings and the range we replaced for Synthetic Go. The bar widths and sort order stay the same. Plan prices and usage limits stay in their original units. The CSV always exports the original per-$5 fields, including zeros for the three plans without estimates.
+The $10 option doubles estimates before rounding in the chart, tooltips, table, methodology and provider pages. The scale doubles with the values, so bar widths and sort order stay the same. Prices, limits and original notes keep their published units. The current tab remembers the selection in `sessionStorage`.
 
 ## Provider colors and logos
 
-The provider map in [shared.js](shared.js) pairs each data key with a logo slug and the `chartColorHex` value from the color research. Nine chart colors match the brand colors. RouterPlus uses a darker blue to distinguish it from Ozore. Mistral Vibe uses the deep red stop (`#C4001D`) from Mistral’s gradient to distinguish it from OpenKodo’s orange. OpenCode and Ollama use different grays to separate them from Vercel. Token Harbor, DeepRelay and OpenDesign use darker versions for contrast on white.
+The provider map in [shared.js](shared.js) pairs each provider with its logo slug and researched `chartColorHex`. RouterPlus uses a darker blue to separate it from Ozore. Mistral Vibe uses the deep red stop from Mistral’s gradient to distinguish it from OpenKodo’s orange. OpenCode and Ollama use different grays to separate them from Vercel. Token Harbor, DeepRelay and OpenDesign use darker versions for contrast on white. Each bar has a one-pixel inner edge made by mixing the provider color with 24% black.
 
-The fills for 100millionseek and OpenKodo measure 2.54:1 and 2.85:1 against white. A one-pixel inner edge darkens each provider color with 24% black. Those two edges measure 4.20:1 and 4.66:1 on white, and 3.72:1 and 4.12:1 on the mobile track (`#edf1f7`). The text uses dark ink regardless of provider.
+The chart and table show 24–30px icons beside each plan. Fifteen come from the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses the pixel emblem from its wordmark. UnoRouter, Openscale, xKiro and OMP Pass use their official icons rasterized to 512px. Logos have empty alt text because the names appear alongside them. If an icon fails to load, the provider’s initials take its place.
 
-The chart and table display the 20 provider icons at 24–30px beside each plan name. Fifteen are copies of the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses just the pixel emblem from [Mistral’s wordmark](https://mistral.ai/images/logos/logo-mistral.svg). A square crop of the original SVG (`viewBox="0 -26 234 234"`) keeps the emblem’s colors and proportions legible at small sizes. The UnoRouter, Openscale, xKiro, and OMP Pass tiles are their official icons rasterized to 512px.
+## Opening a plan
 
-The [white whale](logos/deepseek-whale-white.png) beside the model name is a recolor derived from the transparency of [DeepSeek’s favicon](https://www.deepseek.com/favicon.ico). DeepSeek supplies the blue original. The footer credits the model with a link to DeepSeek. The stacked chips in the navigation and browser tab identify the tracker.
+The Details button opens the plan under its chart row. The plan name and bar link to the corresponding tier, such as `opendesign/#go-plus`. Open chart panels survive a change of unit or sort order. Hovering or focusing a chart row highlights the matching table row and vice versa.
 
-The logos have empty alt text because the names appear alongside them. If a provider icon fails to load, initials appear on a darkened provider tile. A new provider without a map entry gets a slate tile.
+The chart, search table and provider tiers use the same detail renderer. It splits the original notes into points and highlights the first one. Context limits and data retention terms appear where the provider notes state them. Speed has separate Official, Live and Reported lines when available. The rest of the panel shows usage limits, monthly price, yearly discount, check date, source and every model in the original list.
 
-## Provider directory and plan details
+Provider pages keep the catch visible while the facts are closed. Full plan details reveals the remaining fields beneath it. The compact model summary and source give way to the full list and dated source. Up to two tiers can stay open for comparison. A single tier opens by default. Following a tier link opens it and focuses its heading.
 
-A closed “Browse 20 providers” disclosure sits above the chart controls. Opening it shows an alphabetical grid of providers (four columns on desktop, two on tablets, one on narrow phones). Each entry links to `/<slug>/`, and multi-plan providers include a separate button that expands their tiers and monthly prices in place, one group at a time.
+The provider directory above the chart opens an alphabetical grid. Each provider name is a link. A separate arrow expands tiers and monthly prices for one provider at a time.
 
-Each chart row links directly to its tier fragment on the provider page (for example `/opendesign/#go-plus`). OpenDesign Go Ultra ($200) and ($300) carry an outlined amber “Provisional” label in both the chart and the table. Hovering or focusing a chart row highlights the matching table row when the table is open, and vice versa.
+## Search, methodology and export
 
-The “Plan details” table starts closed below the chart while keeping its search box and match count visible. Opening the summary, typing a query, or following `#plans` reveals the table; clearing a search leaves it open. Legacy `#plan-N` links still open the table, clear a conflicting filter if needed, and expand that row. Table sorting stays independent of the chart. Search checks the full model list and expands notes when the match is in a collapsed field.
+Show models adds a short list to the chart. The table always includes it. The summary puts DeepSeek V4.1 Flash 1214 first when present, then shows up to two more names and the remaining count.
 
-A “How we calculate this” link sits beside the chart hint and mobile key. It opens `#methodology` in place, moves focus to the summary, and pairs with a “Back to rankings” link inside.
+The Plan details table starts closed with search and its match count visible. Typing a query, following `#plans` or pressing the heading opens it. Search checks full model lists and automatically expands rows when a match is in a hidden field. Clearing search leaves the table open. Legacy `#plan-N` links clear a conflicting filter, open that row and focus its button. Table sorting is independent of chart sorting.
 
-Long model lists would more than double the height of many chart rows. Readers can turn on Show models in the chart. The table always shows the summary. Both put DeepSeek V4.1 Flash 1214 first when listed, followed by up to two other models and a +N more count. The CSV preserves every model in its original order.
+How we calculate this opens the methodology and focuses its summary. The text explains full use, disputed estimates and the two provisional OpenDesign Ultra tiers. The return link leads back to the rankings.
 
-The opening question states the full-use assumption. The methodology explains the calculation in dollars and gives the reason for each disputed or revised estimate. The chart’s mix percentages remain unpublished.
-
-Plan detail text is trimmed in `data.json` to decision-relevant facts (usage limits ≤160 chars, notes ≤180, yearly discount ≤35). On provider pages the notes render as a highlighted point list — the catch first, then highlights such as a reduced context window or req/concurrency caps, split on `;` — and the “Limits and speed” disclosure shows usage limits, speed and yearly discount with no duplicated notes. Speed renders three labelled lines, `Official`, `Live`, and `Reported`, each ≤80 chars (numbers only, each tagged marketing/user report/live status where applicable), and is omitted entirely when none exists. OpenDesign’s higher tiers inherit the Go tier’s user-reported speed. The CSV exports `tpsOfficial`, `tpsLive`, and `tpsReported` instead of the former single `tps` column. Full audit text remains in `research/`; the provisional flags for the two lower OpenDesign Ultra tiers remain in their notes.
+Download CSV sits beside the export note in the footer on every page. It always includes all 48 plans, original model lists and per-$5 estimates. Unavailable estimates export as zero and uncapped estimates as Unlimited. Speed columns are `tpsOfficial`, `tpsLive` and `tpsReported`.
 
 ## Responsive layout and access
 
-At 800px and below, each bar spans the row beneath the plan and monthly price. The two estimates carry their own labels. Chart text stays at least 14px at default zoom. At 1120px and below, the table groups labeled fields by plan. At 680px and below, those fields stack in one column.
+At 920px and below, each bar spans the row beneath the plan name and price. Both estimates have their own labels, and Details stays beside them. Chart text stays at least 14px at default zoom. At 1120px and below, the table groups labeled fields by plan. At 740px and below those fields stack. The navigation folds into a menu at 800px.
 
-Keyboard users can skip to the table, change units with the arrow keys and open a plan with Enter. Focus outlines remain visible against the header and chart. The Download CSV border measures 3.87:1 against the lightest header color (`#143474`). The search count is a live status message. The desktop chart keeps the scale and legend in view while scrolling.
+Use the arrow keys to switch units. Enter follows a plan link. Enter or Space toggles details. Escape closes the panel from its button or a link inside it and returns focus to the button. Reduced motion disables transitions and chart reordering animations.
 
 ## Local checks
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:8000/). The browser loads the data and icons from the same directory tree. The site uses system fonts and inline SVG. It needs no build step or external libraries.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:8000/). No build step or third-party library is needed.
 
-At 320px, 390px and 1440px, switch between units and compare the leading estimate of 7.5B with 15B. Check an unequal range and an N/A row in both views. Search for a model beyond the first three, then export the CSV while filtered. It should contain all 48 plans.
+At 320px, 390px and 1440px, switch units and compare 100millionseek Scale at 7.5B and 15B. Check an unequal range, an unlimited plan and an N/A row. Open Details, try Escape and follow the tier link. Search for a model beyond the first three and export while filtered. The file should still contain all plans.

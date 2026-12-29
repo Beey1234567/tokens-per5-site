@@ -47,7 +47,7 @@ function sortValue(plan, key) {
     if (match) return Number(match[1]) * ({ K: 1e3, M: 1e6, B: 1e9 }[match[2]?.toUpperCase()] || 1);
   }
   if (key === "tps") {
-    const match = (plan.tpsOfficial || plan.tpsReported || "").replaceAll(",", "").match(/[\d.]+/);
+    const match = (plan.tpsOfficial || plan.tpsLive || plan.tpsReported || "").replaceAll(",", "").match(/[\d.]+/);
     return match ? Number(match[0]) : "";
   }
   if (key === "yearlyDiscount" && value === "None") return "0%";
@@ -389,7 +389,7 @@ function drawTable() {
         return format ? format(plan[key]) : plan[key];
       })
     ])) return true;
-    if (matches([plan.weeklyCap, plan.tpsOfficial, plan.tpsReported, plan.notes])) {
+    if (matches([plan.weeklyCap, plan.tpsOfficial, plan.tpsLive, plan.tpsReported, plan.notes])) {
       inNotes.add(plan);
       return true;
     }

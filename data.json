@@ -7,7 +7,8 @@
     "tokensPer5Best": 7500000000.0,
     "weeklyCap": "1B tokens/day, resets 00:00 UTC, no rollover (30B/30d max)",
     "tpsOfficial": "",
-    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
+    "tpsLive": "~149 tok/s · TTFT p50 ~8s (Dec 28)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
@@ -25,7 +26,8 @@
     "tokensPer5Best": 6670000000.0,
     "weeklyCap": "400M tokens/day, resets 00:00 UTC, no rollover (12B/30d max)",
     "tpsOfficial": "",
-    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
+    "tpsLive": "~149 tok/s · TTFT p50 ~8s (Dec 28)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
@@ -43,7 +45,8 @@
     "tokensPer5Best": 6000000000.0,
     "weeklyCap": "200M tokens/day, resets 00:00 UTC, no rollover (6B/30d max)",
     "tpsOfficial": "",
-    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
+    "tpsLive": "~149 tok/s · TTFT p50 ~8s (Dec 28)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
@@ -61,7 +64,8 @@
     "tokensPer5Best": 4750000000.0,
     "weeklyCap": "$1,500/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($300)",
     "tpsOfficial": "",
-    "tpsReported": "",
+    "tpsLive": "",
+    "tpsReported": "146 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
@@ -78,7 +82,8 @@
     "tokensPer5Best": 4120000000.0,
     "weeklyCap": "$260/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($52)",
     "tpsOfficial": "",
-    "tpsReported": "",
+    "tpsLive": "",
+    "tpsReported": "146 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
@@ -95,7 +100,8 @@
     "tokensPer5Best": 3960000000.0,
     "weeklyCap": "$125/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($25)",
     "tpsOfficial": "",
-    "tpsReported": "",
+    "tpsLive": "",
+    "tpsReported": "146 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
@@ -112,6 +118,7 @@
     "tokensPer5Best": 3170000000,
     "weeklyCap": "$50/mo shared (9 models, off-peak rates), no rollover; 20% per fixed 5h window ($10)",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "194–209 tok/s · TTFT 1.1–1.6s (user report)",
     "models": [
       "Kimi K3",
@@ -137,6 +144,7 @@
     "tokensPer5Best": 3170000000.0,
     "weeklyCap": "Monthly Vibe + API allowances, amounts not published; weekly Vibe cap; PAYG optional",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
@@ -155,6 +163,7 @@
     "tokensPer5Best": 2550000000.0,
     "weeklyCap": "500M in + 50M out tokens/mo (separate buckets), weekly 125M/12.5M; past cap continues at PAYG rates",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -177,6 +186,7 @@
     "tokensPer5Best": 2530000000.0,
     "weeklyCap": "2.5B in + 250M out tokens/mo (separate buckets), weekly 625M/62.5M; past cap at PAYG rates",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -199,6 +209,7 @@
     "tokensPer5Best": 2212000000.0,
     "weeklyCap": "$140/mo DeepSeek usage at full cap; $30/7d & $10/5h windows; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -233,6 +244,7 @@
     "tokensPer5Best": 1660000000,
     "weeklyCap": "700 credits/day ($7 catalog value), resets 00:00 UTC, no rollover; +1,000 credits/mo",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek Flash Latest (1214)",
@@ -256,6 +268,7 @@
     "tokensPer5Best": 3180000000.0,
     "weeklyCap": "$10/mo usage, released $2.50 every 7 days, no rollover; no req/min cap",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
@@ -287,7 +300,8 @@
     "tokensPer5Best": 3180000000.0,
     "weeklyCap": "$200/mo API-value allowance; 10% per 5h & 25% per 7d (fixed blocks); no rollover",
     "tpsOfficial": "Up to 200+ tok/s (marketing)",
-    "tpsReported": "",
+    "tpsLive": "",
+    "tpsReported": "50–60 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1017",
@@ -328,7 +342,8 @@
     "tokensPer5Best": 3170000000.0,
     "weeklyCap": "$100/mo API-value credits, shared by 34 models; 20% per 5h, 50% weekly; no rollover",
     "tpsOfficial": "",
-    "tpsReported": "~230 tok/s (live, Dec 28)",
+    "tpsLive": "~230 tok/s (Dec 28)",
+    "tpsReported": "114 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -362,6 +377,7 @@
     "tokensPer5Best": 1580000000,
     "weeklyCap": "$100/mo shared (9 models, off-peak rates), no rollover; no 5h window",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Kimi K3",
@@ -387,6 +403,7 @@
     "tokensPer5Best": 3170000000,
     "weeklyCap": "$100/mo credits (shared pool); $20 per rolling 5h, $50 per rolling 7d; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Kimi K3.2 Flash",
@@ -492,6 +509,7 @@
     "tokensPer5Best": 1580000000,
     "weeklyCap": "$40/mo open-model credit, no rollover; unpublished 5h session cap; opt-in PAYG overage",
     "tpsOfficial": "Ultra-fast: 1,000–1,300 tok/s (marketing)",
+    "tpsLive": "",
     "tpsReported": "Ultra-fast: >600 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -524,6 +542,7 @@
     "tokensPer5Best": 1501000000.0,
     "weeklyCap": "$190/mo DeepSeek usage at full cap; $40/7d window; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -598,7 +617,8 @@
     "tokensPer5Best": 2580000000.0,
     "weeklyCap": "$40/mo API-value allowance; 10% per 5h & 25% per 7d (fixed blocks); no rollover",
     "tpsOfficial": "Up to 200+ tok/s (marketing)",
-    "tpsReported": "",
+    "tpsLive": "",
+    "tpsReported": "50–60 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1017",
@@ -625,6 +645,7 @@
     "tokensPer5Best": 2220000000.0,
     "weeklyCap": "$35/mo usage, released $8.75 every 7 days, no rollover; no req/min cap",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
@@ -672,6 +693,7 @@
     "tokensPer5Best": 880000000,
     "weeklyCap": "$20/mo credits (2× fee), expire monthly, no rollover; top-ups never expire",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "GPT-6 Astra Pro",
@@ -772,7 +794,8 @@
     "tokensPer5Best": 1580000000.0,
     "weeklyCap": "$200/mo API-value credits, shared by 34 models; 20% per 5h, 50% weekly; no rollover",
     "tpsOfficial": "",
-    "tpsReported": "~230 tok/s (live Go, Dec 28)",
+    "tpsLive": "~230 tok/s (live Go, Dec 28)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -806,6 +829,7 @@
     "tokensPer5Best": 671000000.0,
     "weeklyCap": "$425/mo DeepSeek usage at full cap; $90/7d window; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -888,6 +912,7 @@
     "tokensPer5Best": 601000000.0,
     "weeklyCap": "$3,805/mo DeepSeek usage at full cap; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -970,6 +995,7 @@
     "tokensPer5Best": 1150000000.0,
     "weeklyCap": "$180/mo usage, released $45 every 7 days, no rollover; no req/min cap",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
@@ -1032,6 +1058,7 @@
     "tokensPer5Best": 561000000.0,
     "weeklyCap": "$710/mo DeepSeek usage at full cap; $150/7d window; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -1114,6 +1141,7 @@
     "tokensPer5Best": 561000000.0,
     "weeklyCap": "$2,665/mo DeepSeek usage at full cap; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -1196,6 +1224,7 @@
     "tokensPer5Best": 501000000.0,
     "weeklyCap": "$1,585/mo DeepSeek usage at full cap; no rollover",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -1278,6 +1307,7 @@
     "tokensPer5Best": 950000000,
     "weeklyCap": "$60/mo usage credits, expire monthly, no rollover; purchased credits expire in 1 yr",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "deepseek-v4.1-flash:1214",
@@ -1324,6 +1354,7 @@
     "tokensPer5Best": 450450451,
     "weeklyCap": "$2.10/week credit quota (~811M tokens/mo at 90/9/1 mix); regenerates to full weekly cap",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
@@ -1350,6 +1381,7 @@
     "tokensPer5Best": 110000000,
     "weeklyCap": "60M input tokens/week (cached counts in full; output free), resets Mon 00:00 UTC",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 Uncensored Thinking",
@@ -1652,6 +1684,7 @@
     "tokensPer5Best": 0,
     "weeklyCap": "Monthly Vibe allowance, amount not published; no API allowance (402 without PAYG)",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
@@ -1670,6 +1703,7 @@
     "tokensPer5Best": 0,
     "weeklyCap": "Monthly Vibe + API allowances (5× Pro, amounts not published); weekly Vibe cap",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
@@ -1688,6 +1722,7 @@
     "tokensPer5Best": 0,
     "weeklyCap": "Monthly Vibe + API allowances per seat, amounts not published; $24.99/user, min 2 seats",
     "tpsOfficial": "",
+    "tpsLive": "",
     "tpsReported": "",
     "models": [
       "Mistral 5 Flash",

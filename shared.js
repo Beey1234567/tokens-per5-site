@@ -126,13 +126,14 @@ function element(tag, className = "", text = "") {
   return node;
 }
 
-// Speed as two labelled lines (official vs reported); null when neither exists.
+// Speed as three labelled lines (official vs live vs user-reported); null when none exists.
 function speedLines(plan) {
   const official = (plan.tpsOfficial || "").trim();
+  const live = (plan.tpsLive || "").trim();
   const reported = (plan.tpsReported || "").trim();
-  if (!official && !reported) return null;
+  if (!official && !live && !reported) return null;
   const box = element("div", "speed-lines");
-  for (const [label, value] of [["Official", official], ["Reported", reported]]) {
+  for (const [label, value] of [["Official", official], ["Live", live], ["Reported", reported]]) {
     const line = element("div", "speed-line");
     line.append(element("span", "speed-label", label), element("span", "speed-value", value || "—"));
     box.append(line);

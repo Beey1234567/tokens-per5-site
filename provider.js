@@ -48,7 +48,7 @@
   }
   function pvTokenEstimate(n) {
     if (typeof tokenEstimate === "function") return tokenEstimate(n);
-    return n === 0 ? "N/A" : pvTokens(n * pvGetMultiplier());
+    return n === 0 ? "N/A" : n < 0 ? "∞" : pvTokens(n * pvGetMultiplier());
   }
   function pvElement(tag, className = "", text = "") {
     if (typeof element === "function") return element(tag, className, text);

@@ -42,6 +42,7 @@ function providerMark(provider) {
 function sortValue(plan, key) {
   const value = plan[key];
   if (key.startsWith("tokens") && value === 0) return "";
+  if (key.startsWith("tokens") && value < 0) return Infinity;
   if (key === "weeklyCap") {
     const match = value.match(/^([\d.]+)\s*([KMB])?\s*tokens$/i);
     if (match) return Number(match[1]) * ({ K: 1e3, M: 1e6, B: 1e9 }[match[2]?.toUpperCase()] || 1);
@@ -212,11 +213,14 @@ function drawChart(animateSort = false) {
     const color = providerColor(plan.provider);
     if (color) link.style.setProperty("--provider", color);
 
-    const hasEstimate = plan.tokensPer5Best > 0;
+    const hasEstimate = plan.tokensPer5Best !== 0;
+    const isUnlimited = plan.tokensPer5Best < 0;
     const unitLabel = price(5 * multiplier);
-    link.title = hasEstimate
-      ? `Worst case ${(plan.tokensPer5Worst * multiplier).toLocaleString("en-US")}, best case ${(plan.tokensPer5Best * multiplier).toLocaleString("en-US")} tokens per ${unitLabel}. Open ${plan.name} on ${plan.provider}.`
-      : `No estimate available. Open ${plan.name} on ${plan.provider}.`;
+    link.title = isUnlimited
+      ? `Unlimited tokens per ${unitLabel}. Open ${plan.name} on ${plan.provider}.`
+      : hasEstimate
+        ? `Worst case ${(plan.tokensPer5Worst * multiplier).toLocaleString("en-US")}, best case ${(plan.tokensPer5Best * multiplier).toLocaleString("en-US")} tokens per ${unitLabel}. Open ${plan.name} on ${plan.provider}.`
+        : `No estimate available. Open ${plan.name} on ${plan.provider}.`;
 
     const label = planLabel(plan, "");
     if (isProvisional(plan)) {
@@ -232,7 +236,7 @@ function drawChart(animateSort = false) {
     track.setAttribute("aria-hidden", "true");
     const range = element("span", "range extension");
     const solid = element("span", "solid");
-    range.style.width = (plan.tokensPer5Best / max * 100) + "%";
+    range.style.width = isUnlimited ? "100%" : (plan.tokensPer5Best / max * 100) + "%";
     solid.style.width = (plan.tokensPer5Worst / (plan.tokensPer5Best || 1) * 100) + "%";
     range.append(solid);
     track.append(range);

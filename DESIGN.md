@@ -1,12 +1,12 @@
 # Tokens per $5
 
-The tracker compares 49 subscription plans from 20 providers for DeepSeek V4.1 Flash 1214. The header names the model and gives the latest check date. Each plan has its own date and source in [data.json](data.json).
+The tracker compares 48 subscription plans from 20 providers for DeepSeek V4.1 Flash 1214. The header names the model and gives the latest check date. Each plan has its own date and source in [data.json](data.json).
 
 ## Reading the chart
 
 The stack of blue chips in the navy header echoes the site mark. The chart gives each provider’s color the same white background. The monthly price column lets you compare the cost of a subscription with its token allowance.
 
-The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. The single listed Openscale Unlimited plan likewise has no finite estimate (its four tiers are described on the provider page). They show N/A, take no rank and have zero-width bars.
+The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. They show N/A, take no rank and have zero-width bars. The single listed Openscale Unlimited plan is the exception: it has no finite allowance, so it ranks first with a full-width bar and ∞ worst/best values (its four tiers are described on the provider page).
 
 The default unit is $5. Selecting $10 doubles estimates before rounding in the chart, tooltips and table, and remembers the choice for the current tab in `sessionStorage`. The methodology uses the same formatter, including for DeepRelay’s approximate ceilings and the range we replaced for Synthetic Go. The bar widths and sort order stay the same. Plan prices and usage limits stay in their original units. The CSV always exports the original per-$5 fields, including zeros for the three plans without estimates.
 
@@ -48,4 +48,4 @@ Keyboard users can skip to the table, change units with the arrow keys and open 
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:8000/). The browser loads the data and icons from the same directory tree. The site uses system fonts and inline SVG. It needs no build step or external libraries.
 
-At 320px, 390px and 1440px, switch between units and compare the leading estimate of 7.5B with 15B. Check an unequal range and an N/A row in both views. Search for a model beyond the first three, then export the CSV while filtered. It should contain all 49 plans.
+At 320px, 390px and 1440px, switch between units and compare the leading estimate of 7.5B with 15B. Check an unequal range and an N/A row in both views. Search for a model beyond the first three, then export the CSV while filtered. It should contain all 48 plans.

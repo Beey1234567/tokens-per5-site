@@ -39,7 +39,7 @@ function tokens(n) {
 
 let plans = [];
 let multiplier = 1;
-const tokenEstimate = n => n === 0 ? "N/A" : tokens(n * multiplier);
+const tokenEstimate = n => n === 0 ? "N/A" : n < 0 ? "∞" : tokens(n * multiplier);
 
 function applyUnit(amount) {
   const unit = amount === 10 ? 10 : 5;
@@ -199,7 +199,8 @@ function downloadCSV() {
   if (!plans.length) return;
   const keys = Object.keys(plans[0]);
   const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
-  const lines = [keys, ...plans.map(plan => keys.map(key => plan[key]))];
+  const cell = (plan, key) => (key.startsWith("tokensPer5") && plan[key] < 0 ? "Unlimited" : plan[key]);
+  const lines = [keys, ...plans.map(plan => keys.map(key => cell(plan, key)))];
   const file = new Blob([lines.map(line => line.map(quote).join(",")).join("\r\n")],
     { type: "text/csv;charset=utf-8" });
   const link = document.createElement("a");

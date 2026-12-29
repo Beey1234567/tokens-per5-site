@@ -1832,9 +1832,9 @@
     "name": "Openscale Unlimited",
     "provider": "Openscale",
     "pricePerMonth": 29,
-    "tokensPer5Worst": 0,
-    "tokensPer5Best": 0,
-    "weeklyCap": "Unlimited tokens, no token cap; Lite $29/2 agents · Plus $59/4 · Pro $119/8 · Crew $239/16",
+    "tokensPer5Worst": -1,
+    "tokensPer5Best": -1,
+    "weeklyCap": "Basically unlimited DeepSeek V4.1 Flash tokens (10M tok/min limit); Lite $29/2 agents · Plus $59/4 · Pro $119/8 · Crew $239/16",
     "tpsOfficial": "",
     "tpsLive": "",
     "tpsReported": "",
@@ -1845,24 +1845,6 @@
     "source": "https://openscale.so/unlimited",
     "lastChecked": "2026-12-29",
     "notes": "Personal agents only, no apps/shared keys; 100 req/min · 10M tok/min rate limit; other models/fast mode excluded"
-  },
-  {
-    "name": "xKiro Free",
-    "provider": "xKiro",
-    "pricePerMonth": 0,
-    "tokensPer5Worst": 0,
-    "tokensPer5Best": 0,
-    "weeklyCap": "Free models only; 500K free-model tokens/day (1M after Telegram verify)",
-    "tpsOfficial": "",
-    "tpsLive": "",
-    "tpsReported": "",
-    "models": [
-      "Free models"
-    ],
-    "yearlyDiscount": "None",
-    "source": "https://xkiro.com/#pricing",
-    "lastChecked": "2026-12-29",
-    "notes": "Free models only, no DeepSeek 1214; 1214 is Premium (paid plan or PAYG wallet)"
   },
   {
     "name": "xKiro Pro",

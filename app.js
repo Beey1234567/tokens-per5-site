@@ -576,7 +576,8 @@ async function init() {
     window.addEventListener("pagehide", saveHomeState);
     document.addEventListener("click", event => {
       const a = event.target.closest("a[href]");
-      if (a && (a.getAttribute("href").startsWith("/") || /^[a-z0-9-]+\//#/.test(a.getAttribute("href") || ""))) saveHomeState();
+      const href = a.getAttribute("href") || "";
+      if (a && (href.startsWith("/") || (href.includes("/") && !href.startsWith("#") && !href.startsWith("http")))) saveHomeState();
     });
   } catch (error) {
     console.error(error);

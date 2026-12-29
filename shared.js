@@ -25,7 +25,11 @@ const brands = new Map([
   ["Ozore", ["ozore", "#6366F1"]],
   ["NanoGPT", ["nanogpt", "#015A9E"]],
   ["OpenDesign", ["opendesign", "#218C00"]],
-  ["Mistral Vibe", ["mistralvibe", "#C4001D"]]
+  ["Mistral Vibe", ["mistralvibe", "#C4001D"]],
+  ["UnoRouter", ["unorouter", "#9333EA"]],
+  ["Openscale", ["openscale", "#C026D3"]],
+  ["xKiro", ["xkiro", "#0E7490"]],
+  ["OMP Pass", ["omppass", "#9A3412"]]
 ]);
 
 function tokens(n) {

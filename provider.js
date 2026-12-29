@@ -30,7 +30,11 @@
     ["Ozore", ["ozore", "#6366F1"]],
     ["NanoGPT", ["nanogpt", "#015A9E"]],
     ["OpenDesign", ["opendesign", "#218C00"]],
-    ["Mistral Vibe", ["mistralvibe", "#C4001D"]]
+    ["Mistral Vibe", ["mistralvibe", "#C4001D"]],
+    ["UnoRouter", ["unorouter", "#9333EA"]],
+    ["Openscale", ["openscale", "#C026D3"]],
+    ["xKiro", ["xkiro", "#0E7490"]],
+    ["OMP Pass", ["omppass", "#9A3412"]]
   ]);
 
   let pvLocalMultiplier = 1;
@@ -148,7 +152,11 @@
     "RouterPlus": "RouterPlus debits all usage at DeepSeek peak rates 24/7, with 20% of a new pass usable in the first 24 hours.",
     "Synthetic": "Synthetic Go's estimate was revised down from the original chart to match its $2.10 weekly credit quota.",
     "Token Harbor": "Token Harbor releases its 4-week allowance in four 7-day windows at a temporary 2x promo rate for DeepSeek 1214.",
-    "Vercel": "Vercel Token Pass bills per team at flat DeepSeek off-peak list rates, with zero data retention included."
+    "Vercel": "Vercel Token Pass bills per team at flat DeepSeek off-peak list rates, with zero data retention included.",
+    "UnoRouter": "Subscription credit is delivered weekly and expires weekly; seller prices move, so tokens per $5 can change.",
+    "Openscale": "Unlimited tiers are Lite $29/mo (2 agents), Plus $59 (4), Pro $119 (8), and Crew $239 (16), all on DeepSeek V4.1 Flash with no token cap.",
+    "xKiro": "Paid plans include DeepSeek V4.1 Flash 1214; allowance windows reset every 5h, 7d and month.",
+    "OMP Pass": "One shared usage pool across four models; headline rates need a 3-month prepay."
   };
 
 
@@ -164,7 +172,9 @@
   const NA_REASONS = {
     "Mistral Vibe Free": "No numeric token or dollar allowance published for DeepSeek 1214.",
     "Mistral Vibe Team": "No numeric allowance published; DeepSeek 1214 is not listed for Vibe.",
-    "Mistral Vibe Max": "Docs say 5x Pro with no verified dollar base or listed 1214 allowance."
+    "Mistral Vibe Max": "Docs say 5x Pro with no verified dollar base or listed 1214 allowance.",
+    "Openscale Unlimited": "Unlimited tokens, no finite tokens-per-$5 estimate.",
+    "xKiro Free": "Free plan excludes DeepSeek V4.1 Flash 1214 (Premium)."
   };
 
 

@@ -1,12 +1,12 @@
 # Tokens per $5
 
-The tracker compares 35 subscription plans from 16 providers for DeepSeek V4.1 Flash 1214. The header names the model and gives the latest check date. Each plan has its own date and source in [data.json](data.json).
+The tracker compares 49 subscription plans from 20 providers for DeepSeek V4.1 Flash 1214. The header names the model and gives the latest check date. Each plan has its own date and source in [data.json](data.json).
 
 ## Reading the chart
 
 The stack of blue chips in the navy header echoes the site mark. The chart gives each provider’s color the same white background. The monthly price column lets you compare the cost of a subscription with its token allowance.
 
-The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. They show N/A, take no rank and have zero-width bars.
+The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. The single listed Openscale Unlimited plan likewise has no finite estimate (its four tiers are described on the provider page). They show N/A, take no rank and have zero-width bars.
 
 The default unit is $5. Selecting $10 doubles estimates before rounding in the chart, tooltips and table, and remembers the choice for the current tab in `sessionStorage`. The methodology uses the same formatter, including for DeepRelay’s approximate ceilings and the range we replaced for Synthetic Go. The bar widths and sort order stay the same. Plan prices and usage limits stay in their original units. The CSV always exports the original per-$5 fields, including zeros for the three plans without estimates.
 
@@ -16,7 +16,7 @@ The provider map in [shared.js](shared.js) pairs each data key with a logo slug 
 
 The fills for 100millionseek and OpenKodo measure 2.54:1 and 2.85:1 against white. A one-pixel inner edge darkens each provider color with 24% black. Those two edges measure 4.20:1 and 4.66:1 on white, and 3.72:1 and 4.12:1 on the mobile track (`#edf1f7`). The text uses dark ink regardless of provider.
 
-The chart and table display the 16 provider icons at 24–30px beside each plan name. Fifteen are copies of the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses just the pixel emblem from [Mistral’s wordmark](https://mistral.ai/images/logos/logo-mistral.svg). A square crop of the original SVG (`viewBox="0 -26 234 234"`) keeps the emblem’s colors and proportions legible at small sizes.
+The chart and table display the 20 provider icons at 24–30px beside each plan name. Fifteen are copies of the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses just the pixel emblem from [Mistral’s wordmark](https://mistral.ai/images/logos/logo-mistral.svg). A square crop of the original SVG (`viewBox="0 -26 234 234"`) keeps the emblem’s colors and proportions legible at small sizes. The UnoRouter, Openscale, xKiro, and OMP Pass tiles are generated initials tiles in their chart colors.
 
 The [white whale](logos/deepseek-whale-white.png) beside the model name is a recolor derived from the transparency of [DeepSeek’s favicon](https://www.deepseek.com/favicon.ico). DeepSeek supplies the blue original. The footer credits the model with a link to DeepSeek. The stacked chips in the navigation and browser tab identify the tracker.
 
@@ -24,7 +24,7 @@ The logos have empty alt text because the names appear alongside them. If a prov
 
 ## Provider directory and plan details
 
-A closed “Browse 16 providers” disclosure sits above the chart controls. Opening it shows an alphabetical grid of providers (four columns on desktop, two on tablets, one on narrow phones). Each entry links to `/<slug>/`, and multi-plan providers include a separate button that expands their tiers and monthly prices in place, one group at a time.
+A closed “Browse 20 providers” disclosure sits above the chart controls. Opening it shows an alphabetical grid of providers (four columns on desktop, two on tablets, one on narrow phones). Each entry links to `/<slug>/`, and multi-plan providers include a separate button that expands their tiers and monthly prices in place, one group at a time.
 
 Each chart row links directly to its tier fragment on the provider page (for example `/opendesign/#go-plus`). OpenDesign Go Ultra ($200) and ($300) carry an outlined amber “Provisional” label in both the chart and the table. Hovering or focusing a chart row highlights the matching table row when the table is open, and vice versa.
 
@@ -48,4 +48,4 @@ Keyboard users can skip to the table, change units with the arrow keys and open 
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:8000/). The browser loads the data and icons from the same directory tree. The site uses system fonts and inline SVG. It needs no build step or external libraries.
 
-At 320px, 390px and 1440px, switch between units and compare the leading estimate of 7.5B with 15B. Check an unequal range and an N/A row in both views. Search for a model beyond the first three, then export the CSV while filtered. It should contain all 35 plans.
+At 320px, 390px and 1440px, switch between units and compare the leading estimate of 7.5B with 15B. Check an unequal range and an N/A row in both views. Search for a model beyond the first three, then export the CSV while filtered. It should contain all 49 plans.

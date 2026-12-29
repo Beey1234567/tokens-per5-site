@@ -1732,5 +1732,275 @@
     "source": "https://mistral.ai/pricing/",
     "lastChecked": "2026-12-28",
     "notes": "N/A — no numeric allowance or listed DeepSeek 1214 model; training opt-out available; no ZDR for Vibe Work/Chat"
+  },
+  {
+    "name": "UnoRouter Lite",
+    "provider": "UnoRouter",
+    "pricePerMonth": 10,
+    "tokensPer5Worst": 563845226,
+    "tokensPer5Best": 4357870497,
+    "weeklyCap": "$15/mo credit delivered $3.75/week, no carryover; weekly expiry",
+    "tpsOfficial": "",
+    "tpsLive": "152 tok/s · TTFT 9.5s (7-day avg)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1214 (or- route)"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://unorouter.com/en/pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Weekly credit expires with no carryover; seller prices move, no fixed worst case; no ZDR — 1214 providers retain/train inputs (consent required)"
+  },
+  {
+    "name": "UnoRouter Starter",
+    "provider": "UnoRouter",
+    "pricePerMonth": 20,
+    "tokensPer5Worst": 751793635,
+    "tokensPer5Best": 5810493995,
+    "weeklyCap": "$40/mo credit delivered $10/week, no carryover; weekly expiry",
+    "tpsOfficial": "",
+    "tpsLive": "152 tok/s · TTFT 9.5s (7-day avg)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1214 (or- route)"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://unorouter.com/en/pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Weekly credit expires with no carryover; seller prices move, no fixed worst case; no ZDR — 1214 providers retain/train inputs (consent required)"
+  },
+  {
+    "name": "UnoRouter Pro",
+    "provider": "UnoRouter",
+    "pricePerMonth": 50,
+    "tokensPer5Worst": 751793635,
+    "tokensPer5Best": 5810493995,
+    "weeklyCap": "$100/mo credit delivered $25/week, no carryover; weekly expiry",
+    "tpsOfficial": "",
+    "tpsLive": "152 tok/s · TTFT 9.5s (7-day avg)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1214 (or- route)"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://unorouter.com/en/pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Weekly credit expires with no carryover; seller prices move, no fixed worst case; no ZDR — 1214 providers retain/train inputs (consent required)"
+  },
+  {
+    "name": "UnoRouter Scale",
+    "provider": "UnoRouter",
+    "pricePerMonth": 100,
+    "tokensPer5Worst": 751793635,
+    "tokensPer5Best": 5810493995,
+    "weeklyCap": "$200/mo credit delivered $50/week, no carryover; weekly expiry",
+    "tpsOfficial": "",
+    "tpsLive": "152 tok/s · TTFT 9.5s (7-day avg)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1214 (or- route)"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://unorouter.com/en/pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Weekly credit expires with no carryover; seller prices move, no fixed worst case; no ZDR — 1214 providers retain/train inputs (consent required)"
+  },
+  {
+    "name": "UnoRouter Max",
+    "provider": "UnoRouter",
+    "pricePerMonth": 200,
+    "tokensPer5Worst": 751793635,
+    "tokensPer5Best": 5810493995,
+    "weeklyCap": "$400/mo credit delivered $100/week, no carryover; weekly expiry",
+    "tpsOfficial": "",
+    "tpsLive": "152 tok/s · TTFT 9.5s (7-day avg)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash 1214 (or- route)"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://unorouter.com/en/pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Weekly credit expires with no carryover; seller prices move, no fixed worst case; no ZDR — 1214 providers retain/train inputs (consent required)"
+  },
+  {
+    "name": "Openscale Unlimited",
+    "provider": "Openscale",
+    "pricePerMonth": 29,
+    "tokensPer5Worst": 0,
+    "tokensPer5Best": 0,
+    "weeklyCap": "Unlimited tokens, no token cap; Lite $29/2 agents · Plus $59/4 · Pro $119/8 · Crew $239/16",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://openscale.so/unlimited",
+    "lastChecked": "2026-12-29",
+    "notes": "Personal agents only, no apps/shared keys; 100 req/min · 10M tok/min rate limit; other models/fast mode excluded"
+  },
+  {
+    "name": "xKiro Free",
+    "provider": "xKiro",
+    "pricePerMonth": 0,
+    "tokensPer5Worst": 0,
+    "tokensPer5Best": 0,
+    "weeklyCap": "Free models only; 500K free-model tokens/day (1M after Telegram verify)",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "Free models"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://xkiro.com/#pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "Free models only, no DeepSeek 1214; 1214 is Premium (paid plan or PAYG wallet)"
+  },
+  {
+    "name": "xKiro Pro",
+    "provider": "xKiro",
+    "pricePerMonth": 5,
+    "tokensPer5Worst": 1109500000,
+    "tokensPer5Best": 2219000000,
+    "weeklyCap": "$5/mo allowance; $1.50/5h · $3/7d windows; DeepSeek up to $35/mo",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash"
+    ],
+    "yearlyDiscount": "20% yearly",
+    "source": "https://xkiro.com/#pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "DeepSeek cap only if spend stays on DeepSeek & Ling; 2x weekday peak; 128K output cap; no ZDR/quantization stated"
+  },
+  {
+    "name": "xKiro Max",
+    "provider": "xKiro",
+    "pricePerMonth": 20,
+    "tokensPer5Worst": 1109500000,
+    "tokensPer5Best": 2219000000,
+    "weeklyCap": "$20/mo allowance; $4/5h · $10/7d windows; DeepSeek up to $140/mo",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash"
+    ],
+    "yearlyDiscount": "20% yearly",
+    "source": "https://xkiro.com/#pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "DeepSeek cap only if spend stays on DeepSeek & Ling; 2x weekday peak; 128K output cap; no ZDR/quantization stated"
+  },
+  {
+    "name": "xKiro Ultra",
+    "provider": "xKiro",
+    "pricePerMonth": 100,
+    "tokensPer5Worst": 1109500000,
+    "tokensPer5Best": 2219000000,
+    "weeklyCap": "$100/mo allowance; $30/5h · $60/7d windows; DeepSeek up to $700/mo",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash"
+    ],
+    "yearlyDiscount": "20% yearly",
+    "source": "https://xkiro.com/#pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "DeepSeek cap only if spend stays on DeepSeek & Ling; 2x weekday peak; 128K output cap; no ZDR/quantization stated"
+  },
+  {
+    "name": "xKiro Power",
+    "provider": "xKiro",
+    "pricePerMonth": 200,
+    "tokensPer5Worst": 1109500000,
+    "tokensPer5Best": 2219000000,
+    "weeklyCap": "$200/mo allowance; $60/5h · $120/7d windows; DeepSeek up to $1,400/mo",
+    "tpsOfficial": "",
+    "tpsLive": "",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash 1214",
+      "DeepSeek V4.1 Flash"
+    ],
+    "yearlyDiscount": "20% yearly",
+    "source": "https://xkiro.com/#pricing",
+    "lastChecked": "2026-12-29",
+    "notes": "DeepSeek cap only if spend stays on DeepSeek & Ling; 2x weekday peak; 128K output cap; no ZDR/quantization stated"
+  },
+  {
+    "name": "OMP Pass Core",
+    "provider": "OMP Pass",
+    "pricePerMonth": 9.89,
+    "tokensPer5Worst": 1923154702,
+    "tokensPer5Best": 1923154702,
+    "weeklyCap": "$60 shared usage pool across 4 models; undisclosed 5h/weekly windows",
+    "tpsOfficial": "400+ tok/s (marketing)",
+    "tpsLive": "370 tok/s · TTFT 854 ms (live board)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash",
+      "Gemini 4 Neon",
+      "Opus 5.5",
+      "Astra 6.3"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://pass.omp.sh/",
+    "lastChecked": "2026-12-29",
+    "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
+  },
+  {
+    "name": "OMP Pass Pro",
+    "provider": "OMP Pass",
+    "pricePerMonth": 49.89,
+    "tokensPer5Worst": 2223892564,
+    "tokensPer5Best": 2223892564,
+    "weeklyCap": "$350 shared usage pool across 4 models; undisclosed 5h/weekly windows",
+    "tpsOfficial": "400+ tok/s (marketing)",
+    "tpsLive": "370 tok/s · TTFT 854 ms (live board)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash",
+      "Gemini 4 Neon",
+      "Opus 5.5",
+      "Astra 6.3"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://pass.omp.sh/",
+    "lastChecked": "2026-12-29",
+    "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
+  },
+  {
+    "name": "OMP Pass Max",
+    "provider": "OMP Pass",
+    "pricePerMonth": 98.99,
+    "tokensPer5Worst": 3202343671,
+    "tokensPer5Best": 3202343671,
+    "weeklyCap": "$1,000 shared usage pool across 4 models; undisclosed 5h/weekly windows",
+    "tpsOfficial": "400+ tok/s (marketing)",
+    "tpsLive": "370 tok/s · TTFT 854 ms (live board)",
+    "tpsReported": "",
+    "models": [
+      "DeepSeek V4.1 Flash",
+      "Gemini 4 Neon",
+      "Opus 5.5",
+      "Astra 6.3"
+    ],
+    "yearlyDiscount": "None",
+    "source": "https://pass.omp.sh/",
+    "lastChecked": "2026-12-29",
+    "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
   }
 ]

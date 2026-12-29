@@ -16,7 +16,7 @@ The provider map in [shared.js](shared.js) pairs each data key with a logo slug 
 
 The fills for 100millionseek and OpenKodo measure 2.54:1 and 2.85:1 against white. A one-pixel inner edge darkens each provider color with 24% black. Those two edges measure 4.20:1 and 4.66:1 on white, and 3.72:1 and 4.12:1 on the mobile track (`#edf1f7`). The text uses dark ink regardless of provider.
 
-The chart and table display the 20 provider icons at 24–30px beside each plan name. Fifteen are copies of the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses just the pixel emblem from [Mistral’s wordmark](https://mistral.ai/images/logos/logo-mistral.svg). A square crop of the original SVG (`viewBox="0 -26 234 234"`) keeps the emblem’s colors and proportions legible at small sizes. The UnoRouter, Openscale, xKiro, and OMP Pass tiles are generated initials tiles in their chart colors.
+The chart and table display the 20 provider icons at 24–30px beside each plan name. Fifteen are copies of the supplied 512px PNGs. The [Mistral tile](logos/mistralvibe.png) uses just the pixel emblem from [Mistral’s wordmark](https://mistral.ai/images/logos/logo-mistral.svg). A square crop of the original SVG (`viewBox="0 -26 234 234"`) keeps the emblem’s colors and proportions legible at small sizes. The UnoRouter, Openscale, xKiro, and OMP Pass tiles are their official icons rasterized to 512px.
 
 The [white whale](logos/deepseek-whale-white.png) beside the model name is a recolor derived from the transparency of [DeepSeek’s favicon](https://www.deepseek.com/favicon.ico). DeepSeek supplies the blue original. The footer credits the model with a link to DeepSeek. The stacked chips in the navigation and browser tab identify the tracker.
 

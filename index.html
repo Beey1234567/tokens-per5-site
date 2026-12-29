@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokens per $5 — DeepSeek 1214 subscription tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 5h12M3 10h8M3 15h4M17 10v10m-4-4 4 4 4-4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#plans">Skip to plan details</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top">
+        <svg width="33" height="33" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M1 9 16 1l15 8-15 8zM1 16l4.4-2.4L16 19.2l10.6-5.6L31 16l-15 8zM1 23l4.4-2.4L16 26.2l10.6-5.6L31 23l-15 8z"/>
+        </svg>
+        Tokens per $5
+      </a>
+      <a class="jump" href="#rankings">Rankings</a>
+      <a class="jump" href="#plans">Plan details</a>
+      <button class="control download" id="download" disabled>
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>Download CSV</span>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Subscription tracker</div>
+        <h1>DeepSeek V4.1 Flash 1214</h1>
+        <div class="meta" id="meta" role="status">Loading plans…</div>
+        <noscript>Enable JavaScript to load the subscription plans.</noscript>
+      </div>
+      <svg class="art" viewBox="0 0 280 142" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="6" r="1.1" fill="#c6c3b9"/>
+          </pattern>
+          <g id="coin" stroke="#25231f" stroke-width="1.8" stroke-linejoin="round">
+            <path fill="#ff713e" d="M-43 0v11a43 17 0 0 0 86 0V0Z"/>
+            <path d="M-39 8v10m5-7v10m6-8v10m7-8v10m8-9v10m8-9v10m9-10v10m8-11v10m8-11v10m7-12v10m6-12v10m5-13v10" stroke-width="1.25"/>
+            <ellipse rx="43" ry="17" fill="#ffa581"/>
+            <ellipse rx="34" ry="12" fill="#ff713e" stroke-width="1.3"/>
+            <path fill="#ffdbbc" stroke-width="1.3" d="m-18 0 18-7L18 0 0 7Z"/>
+          </g>
+          <path id="spark" d="M0-11Q1-1 9 0 1 1 0 11-1 1-9 0-1-1 0-11Z" stroke-linejoin="round" stroke="#25231f" stroke-width="1.6"/>
+        </defs>
+        <path d="M0 28h278v101H0z" fill="url(#dots)"/>
+        <ellipse cx="164" cy="115" rx="85" ry="14" fill="#25231f"/>
+        <use href="#coin" x="178" y="95"/>
+        <use href="#coin" x="178" y="81"/>
+        <use href="#coin" x="178" y="67"/>
+        <use href="#coin" x="178" y="53"/>
+        <use href="#coin" x="178" y="39"/>
+        <use href="#coin" x="106" y="106"/>
+        <use href="#coin" x="106" y="92"/>
+        <use href="#spark" x="91" y="49" fill="#ff713e"/>
+        <use href="#spark" x="244" y="75" fill="#fffdf7"/>
+        <path d="M116 17v12m-6-6h12m106-9v12m-6-6h12M39 91v10m-5-5h10" stroke="#29251f" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <details class="method panel">
+      <summary>
+        <span class="method-label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+          Methodology
+        </span>
+        <span class="mix">
+          <span class="ruler" aria-hidden="true"></span>
+          <span>Same mix ruler</span><span>Per $5 at full cap</span>
+        </span>
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+      <div class="explanation">
+        <h2>How to read the estimates</h2>
+        <p>Every bar uses the same token mix ruler for comparison. The original chart does not publish the mix percentages. To normalize each estimate per $5 at full cap, divide usable monthly tokens by the monthly price in USD and multiply by $5. The calculation excludes annual discounts.</p>
+        <p>Solid orange shows the worst case. The light striped extension ends at the best case. The chart sorts by worst case by default. N/A means the plan has no comparable estimate and receives no rank.</p>
+        <h3>Provider caveats</h3>
+        <p>Each plan row lists its source and last checked date. See the row notes for the details behind estimates, disputes and provisional values.</p>
+        <ul>
+          <li><strong>Raw token quotas.</strong> 100millionseek counts input and output together, DeepRelay uses separate input and output buckets, and NanoGPT counts input only. Cached input counts in full on all three. DeepRelay’s figures are workload estimates.</li>
+          <li><strong>Command Code GOAT.</strong> Counting matches OpenCode Go, with $100 in DeepSeek usage for the $10 base price.</li>
+          <li><strong>Synthetic Go.</strong> Revised to 0.450B per $5. The upper end of the original 1.32–2.64B range exceeds the quota even at the lowest token rate.</li>
+          <li><strong>Ozore Basic.</strong> The 0.88B estimate is disputed and depends on an external cached-token rate. Ozore publishes no cached-token rate.</li>
+          <li><strong>Experiential Pro.</strong> The estimate assumes full use of the included daily credit allowance.</li>
+          <li><strong>Ollama Pro.</strong> The estimate uses included monthly credits and varies with peak pricing.</li>
+          <li><strong>OpenDesign.</strong> Rankings use the chart ruler. The row notes cover how the provider’s example affects the estimates. The $200 and $300 Ultra tiers are provisional.</li>
+          <li><strong>Mistral Vibe.</strong> The Pro estimate uses a $300 pool that requires Mistral’s own Vibe harness. Free, Max and Team are N/A.</li>
+        </ul>
+      </div>
+    </details>
+
+    <p id="error" role="alert" hidden></p>
+    <section class="panel chart" id="rankings" aria-labelledby="chart-heading" hidden>
+      <div class="toolbar">
+        <h2 id="chart-heading">Tokens per $5</h2>
+        <div class="legend">
+          <span><i class="solid"></i>Worst case</span>
+          <span><i class="extension"></i>Best case</span>
+        </div>
+        <label class="control sort">
+          <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
+          <span class="sr">Rank plans by</span>
+          <select id="ranking">
+            <option value="tokensPer5Worst">Worst case</option>
+            <option value="tokensPer5Best">Best case</option>
+            <option value="pricePerMonth">Lowest price</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+      <div class="chart-head chart-grid" aria-hidden="true">
+        <span>Plan</span>
+        <div class="axis" id="axis"></div>
+        <span>Worst</span><span>Best</span>
+      </div>
+      <ol id="bars" aria-label="Plans ranked by tokens per five dollars"></ol>
+    </section>
+
+    <section class="panel details" id="plans" aria-labelledby="table-heading" hidden>
+      <div class="toolbar">
+        <h2 id="table-heading">Plan details</h2>
+        <span id="matches" role="status"></span>
+        <label class="control search">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <span class="sr">Search all plan details</span>
+          <input type="search" id="search" placeholder="Search plans…" autocomplete="off">
+        </label>
+        <div class="mobile-sort">
+          <label class="control sort">
+            <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
+            <span class="sr">Sort table by</span>
+            <select id="table-sort"></select>
+            <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+          </label>
+          <button class="control" id="direction"></button>
+        </div>
+      </div>
+      <table aria-labelledby="table-heading">
+        <thead><tr id="columns"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>No matching plans. <button type="button" id="clear">Clear search</button></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Researched subscription plans with sources and last checked dates in Plan details.</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

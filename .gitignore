@@ -2,3 +2,5 @@ research/
 FEEDBACK.md
 plan.md
 gha-creds-*.json
+.firebase/
+firebase-debug.log

@@ -7,11 +7,13 @@
   <meta name="description" content="Compare DeepSeek V4.1 Flash 1214 subscription prices, token allowances and usage limits. Check each plan’s sources or download the data as a CSV.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234784ff' d='M0 9 16 1l16 8-16 8zM0 16l4-2 12 6 12-6 4 2-16 8zM0 23l4-2 12 6 12-6 4 2-16 8z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="sort" viewBox="0 0 24 24"><path d="M3 5h12M3 10h8M3 15h4M17 10v10m-4-4 4 4 4-4"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
@@ -39,20 +41,24 @@
     </nav>
     <div class="wrap intro">
       <div class="headline">
-        <h1><img src="logos/deepseek-whale-white.png" width="52" height="52" alt="">DeepSeek V4.1 Flash <span>1214</span></h1>
+        <h1><img src="logos/deepseek-whale-white.png" width="52" height="52" alt="">DeepSeek V4.1 <span class="model-flash">Flash</span> <span class="model-tag">1214</span></h1>
         <p>How many tokens does <span class="unit-price">$5</span> buy if you use your full monthly allowance?</p>
         <div class="meta" id="meta" role="status">Loading plans…</div>
         <noscript>Turn on JavaScript to see the plans.</noscript>
       </div>
-      <svg class="art" viewBox="0 0 480 230" aria-hidden="true">
+      <svg class="art" viewBox="0 0 480 220" aria-hidden="true">
         <defs>
           <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
-            <path d="M0 0 72 36M72 0 0 36" stroke="#4676d6" opacity=".5" stroke-width=".85"/>
+            <path d="M0 0 72 36M72 0 0 36" stroke="#4676d6" opacity=".45" stroke-width=".85"/>
+          </pattern>
+          <pattern id="art-stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect width="8" height="8" fill="#1e3c82"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#75b2ff" stroke-width="3"/>
           </pattern>
           <radialGradient id="fade">
             <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
           </radialGradient>
-          <mask id="grid-mask"><ellipse cx="248" cy="131" rx="257" ry="112" fill="url(#fade)"/></mask>
+          <mask id="grid-mask"><ellipse cx="248" cy="120" rx="250" ry="105" fill="url(#fade)"/></mask>
           <linearGradient id="top-face" x1="0" x2="1" y1="0" y2=".7">
             <stop stop-color="#bae8ff"/><stop offset=".5" stop-color="#649fff"/><stop offset="1" stop-color="#355fff"/>
           </linearGradient>
@@ -76,29 +82,45 @@
           </g>
           <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10" fill="#cbf7ff"/>
         </defs>
-        <path fill="url(#grid)" mask="url(#grid-mask)" d="M0 0h480v230H0z"/>
+        <path fill="url(#grid)" mask="url(#grid-mask)" d="M0 0h480v220H0z"/>
         <g fill="none" stroke="#639dff" stroke-dasharray="3 5">
-          <path d="M108 144V76m288 68V60M252 180V9M180 144V42m144 102V31"/>
-          <path d="m36 108 108 54 72-36 108 54 108-54"/>
+          <path d="M108 134V66m288 68V50M252 170V9M180 134V32m144 102V21"/>
+          <path d="m36 98 108 54 72-36 108 54 108-54"/>
         </g>
-        <path fill="#70b2ff" d="M105 73h6v6h-6zM393 57h6v6h-6zM177 39h6v6h-6zM321 28h6v6h-6zM69 123h6v6h-6zM357 159h6v6h-6z"/>
-        <use href="#stack" x="147" y="104"/>
-        <use href="#stack" x="345" y="81"/>
-        <use href="#chip" x="345" y="65"/>
-        <use href="#stack" x="246" y="133"/>
-        <use href="#stack" x="246" y="85"/>
-        <use href="#chip" x="246" y="56"/>
-        <path fill="white" d="m222 56 24-12 24 12-24 12z"/>
-        <path fill="#4680ff" d="m236 56 10-5 10 5-10 5z"/>
-        <use href="#spark" x="144" y="56"/>
-        <use href="#spark" x="301" y="131"/>
-        <use href="#spark" x="421" y="97"/>
+        <path fill="#70b2ff" d="M105 63h6v6h-6zM393 47h6v6h-6zM177 29h6v6h-6zM321 18h6v6h-6zM69 113h6v6h-6zM357 149h6v6h-6z"/>
+        <use href="#stack" x="147" y="94"/>
+        <use href="#stack" x="345" y="71"/>
+        <use href="#chip" x="345" y="55"/>
+        <use href="#stack" x="246" y="123"/>
+        <use href="#stack" x="246" y="75"/>
+        <use href="#chip" x="246" y="46"/>
+        <path fill="white" d="m222 46 24-12 24 12-24 12z"/>
+        <path fill="#4680ff" d="m236 46 10-5 10 5-10 5z"/>
+        <use href="#spark" x="144" y="46"/>
+        <use href="#spark" x="301" y="121"/>
+        <use href="#spark" x="421" y="87"/>
+        <!-- Bottom chip edge extending into solid + striped segment above chart legend -->
+        <g transform="translate(246, 192)">
+          <rect x="0" y="0" width="128" height="14" rx="3" fill="#3a75ff" stroke="#8fc1ff" stroke-width="1"/>
+          <rect x="128" y="0" width="84" height="14" rx="3" fill="url(#art-stripes)" stroke="#75b2ff" stroke-width="1"/>
+          <line x1="128" y1="0" x2="128" y2="14" stroke="#b6deff" stroke-width="1.2"/>
+        </g>
       </svg>
     </div>
   </header>
   <main class="wrap">
     <p id="error" role="alert" hidden></p>
     <section class="panel chart" id="rankings" aria-labelledby="chart-heading" hidden>
+      <details class="directory" id="providers">
+        <summary id="providers-summary">
+          <span id="providers-label">Browse 16 providers</span>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </summary>
+        <div class="directory-body">
+          <div class="directory-grid" id="provider-grid" role="list"></div>
+        </div>
+      </details>
+
       <div class="toolbar">
         <h2 id="chart-heading">Tokens per $5</h2>
         <div class="units" role="group" aria-label="Compare token allowances">
@@ -118,17 +140,33 @@
           <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
         </label>
       </div>
+
+      <div class="chart-subbar">
+        <p class="chart-hint">Choose a plan to see its limits and sources.</p>
+        <div class="mobile-key" aria-hidden="true">
+          <svg class="mini-chip" width="38" height="12" viewBox="0 0 38 12">
+            <rect x=".5" y="1.5" width="20" height="9" rx="2" fill="#3a75ff" stroke="#1e49a8" stroke-width="1"/>
+            <rect x="20.5" y="1.5" width="16" height="9" rx="2" fill="#dce8ff" stroke="#1e49a8" stroke-width="1"/>
+            <path d="M24 2l-3 8m6-8l-3 8m6-8l-3 8m6-8l-3 8" stroke="#3a75ff" stroke-width="1.2"/>
+          </svg>
+          <span class="key"><i class="solid"></i>Worst</span>
+          <span class="key"><i class="extension"></i>Best</span>
+        </div>
+        <a href="#methodology" class="how-link" id="how-link">How we calculate this</a>
+      </div>
+
       <div class="chart-head chart-grid" aria-hidden="true">
         <span>#</span><span>Plan</span><span class="monthly">Monthly</span>
         <div class="axis" id="axis"></div>
         <span class="key"><i class="solid"></i>Worst case</span>
         <span class="key"><i class="extension"></i>Best case</span>
+        <span></span>
       </div>
       <ol id="bars" aria-label="Plans sorted by tokens per five dollars"></ol>
     </section>
 
     <details class="panel method" id="methodology">
-      <summary>
+      <summary id="methodology-summary">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
         Methodology
         <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
@@ -139,7 +177,7 @@
           <p>We assume you use the full allowance before it resets. Divide the usable monthly tokens by the monthly price in US dollars, then multiply by five to get tokens per $5. For $10, double that result. We exclude annual discounts.</p>
           <p>We compare plans using the same mix of cached input, uncached input and output. The original chart doesn’t publish the percentages. Where a provider’s calculator uses its own mix, we explain the difference in the plan notes.</p>
           <p>The chart starts with the highest worst-case estimate. The solid bar shows the worst case, and stripes extend to the best case. If both estimates agree, the bar is solid. Plans without a comparable estimate show N/A and have no rank.</p>
-          <p>Choose a plan in the chart to see its limits, the source and when we checked it.</p>
+          <p>Choose a plan in the chart to open its provider page with limits, sources and check dates.</p>
           <h2>What counts toward the limit</h2>
           <p>100millionseek counts input and output together. NanoGPT counts only input. DeepRelay sets separate limits for input and output. All three count cached input in full.</p>
           <p>DeepRelay’s estimates depend on your workload. When output accounts for 9.09% of tokens, you can use up both allowances together. Per <span class="unit-price">$5</span>, that gives you at most about <span data-per5="2780000000">2.78B</span> tokens on Base and <span data-per5="2760000000">2.76B</span> on Plus.</p>
@@ -151,20 +189,24 @@
           <p>Ozore Basic’s estimate of <span data-estimate="Ozore Basic">880M</span> tokens per <span class="unit-price">$5</span> is disputed. Ozore doesn’t publish a cached input rate, so the estimate uses an outside rate.</p>
           <p>We rank OpenDesign using the chart’s peak rate. The notes show how the estimates change under OpenDesign’s own example. The Ultra tiers labeled $200 and $300 are provisional.</p>
           <p>Mistral Vibe Pro assumes a $300 pool that requires Mistral’s own Vibe harness. Third-party clients draw on a separate API allowance. We couldn’t verify access to 1214 in Vibe. Free, Max and Team show N/A.</p>
+          <p class="method-back"><a href="#rankings" class="back-link">Back to rankings</a></p>
         </div>
       </div>
     </details>
 
     <section class="panel details" id="plans" aria-labelledby="table-heading" hidden>
-      <div class="toolbar">
-        <h2 id="table-heading">Plan details</h2>
+      <div class="toolbar details-bar">
+        <button type="button" class="details-toggle" id="plans-toggle" aria-expanded="false" aria-controls="plans-body">
+          <h2 id="table-heading">Plan details</h2>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
         <span id="matches" role="status"></span>
         <label class="control search">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <span class="sr">Search all plan details</span>
           <input type="search" id="search" placeholder="Search all plan details" autocomplete="off">
         </label>
-        <div class="table-sort">
+        <div class="table-sort" id="table-sort-wrap" hidden>
           <label class="control sort">
             <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
             <span class="sr">Sort table by</span>
@@ -174,16 +216,18 @@
           <button class="control" id="direction"></button>
         </div>
       </div>
-      <p class="table-hint">Estimates are per <span class="unit-price">$5</span>. Select a plan for usage limits and notes.<span id="notes-unit" hidden> Estimates in the original notes are still per $5.</span></p>
-      <table aria-labelledby="table-heading">
-        <thead><tr id="columns"></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div id="empty" hidden>No plans match your search. <button type="button" id="clear">Clear search</button></div>
+      <div id="plans-body" hidden>
+        <p class="table-hint">Estimates are per <span class="unit-price">$5</span>. Select a plan for usage limits and notes.<span id="notes-unit" hidden> Estimates in the original notes are still per $5.</span></p>
+        <table aria-labelledby="table-heading">
+          <thead><tr id="columns"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden>No plans match your search. <button type="button" id="clear">Clear search</button></div>
+      </div>
     </section>
   </main>
   <footer class="wrap">
-    <span>The CSV includes all plans, full model lists and estimates per $5.</span>
+    <span>The CSV includes every plan, full model lists and estimates per $5.</span>
     <span class="credit">Model by <a href="https://www.deepseek.com">DeepSeek</a></span>
     <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>

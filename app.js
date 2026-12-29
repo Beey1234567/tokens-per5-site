@@ -1,88 +1,31 @@
 "use strict";
 
-const $ = id => document.getElementById(id);
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
-});
-const date = iso => dateFormat.format(new Date(iso));
-const price = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
-const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const expandedPlans = new Set();
+const tableSort = { key: "tokensPer5Worst", descending: true };
+let openProvider = null;
+let plansOpen = false;
+let lastSortAt = 0;
 
-// chartColorHex from the provider research. Keep display choices out of the CSV.
-const brands = new Map([
-  ["100millionseek", ["100millionseek", "#10B981"]],
-  ["RouterPlus", ["routerplus", "#2449B8"]],
-  ["Token Harbor", ["tokenharbor", "#6B8A00"]],
-  ["OpenKodo", ["openkodo", "#FF6A3D"]],
-  ["OpenCode", ["opencode", "#626262"]],
-  ["Vercel", ["vercel", "#000000"]],
-  ["Command Code", ["commandcode", "#2E1B9C"]],
-  ["Synthetic", ["synthetic", "#4338CA"]],
-  ["DeepRelay", ["deeprelay", "#2E94C6"]],
-  ["Experiential", ["experiential", "#168A49"]],
-  ["Fireworks Nexus", ["fireworksnexus", "#7A155C"]],
-  ["Ollama", ["ollama", "#8A8A8A"]],
-  ["Ozore", ["ozore", "#6366F1"]],
-  ["NanoGPT", ["nanogpt", "#015A9E"]],
-  ["OpenDesign", ["opendesign", "#218C00"]],
-  ["Mistral Vibe", ["mistralvibe", "#C4001D"]]
-]);
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isProvisional = plan => plan.provider === "OpenDesign" && /provisional/i.test(plan.notes);
 
-function tokens(n) {
-  const [divisor, suffix] = n >= 1e9 ? [1e9, "B"] : n >= 1e6 ? [1e6, "M"] : n >= 1e3 ? [1e3, "K"] : [1, ""];
-  return Number((n / divisor).toFixed(suffix === "B" ? 3 : 2)) + suffix;
+function providerSlug(provider) {
+  return (brands.get(provider) || [])[0] || "";
 }
 
-let multiplier = 1;
-const tokenEstimate = n => n === 0 ? "N/A" : tokens(n * multiplier);
-
-function updateUnit() {
-  const amount = Number(document.querySelector('input[name="unit"]:checked').value);
-  multiplier = amount / 5;
-  const title = "Tokens per " + price(amount);
-  document.title = title + " · DeepSeek V4.1 Flash 1214 plans";
-  $("brand-title").textContent = $("chart-heading").textContent = title;
-  for (const label of document.querySelectorAll(".unit-price")) label.textContent = price(amount);
-  for (const field of document.querySelectorAll("[data-estimate]")) {
-    const plan = plans.find(p => p.name === field.dataset.estimate);
-    if (plan) field.textContent = tokenEstimate(plan.tokensPer5Worst);
-  }
-  for (const field of document.querySelectorAll("[data-per5]")) {
-    field.textContent = tokenEstimate(Number(field.dataset.per5));
-  }
-  $("notes-unit").hidden = multiplier === 1;
-  drawChart();
-  drawTable();
+function providerColor(provider) {
+  return (brands.get(provider) || [])[1] || "";
 }
 
-function modelSummary(models) {
-  const target = "DeepSeek V4.1 Flash 1214";
-  let featured = models.indexOf(target);
-  if (featured === -1) {
-    featured = models.findIndex(model => model.startsWith(target + " (") || model === "deepseek-v4.1-flash:1214");
-  }
-  const ordered = featured === -1 ? models : [models[featured], ...models.filter((_, i) => i !== featured)];
-  const names = ordered.slice(0, 3);
-  if (ordered.length > names.length) names.push("+" + (ordered.length - names.length) + " more");
-  return names.join(", ");
-}
-
-function element(tag, className = "", text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
-}
-
-function planLabel(plan) {
-  const label = element("span", "plan-label");
-  const [slug, color] = brands.get(plan.provider) || [];
+function providerMark(provider) {
+  const slug = providerSlug(provider);
+  const color = providerColor(provider);
   const mark = element("span", "mark");
   mark.setAttribute("aria-hidden", "true");
   function fallback() {
     mark.classList.add("initials");
     if (color) mark.style.setProperty("--provider", color);
-    mark.textContent = plan.provider.split(/\s+/).map(word => word[0]).join("").slice(0, 2);
+    mark.textContent = provider.split(/\s+/).map(word => word[0]).join("").slice(0, 2);
   }
   if (slug) {
     const logo = element("img");
@@ -93,13 +36,8 @@ function planLabel(plan) {
   } else {
     fallback();
   }
-  label.append(mark, element("span", "plan-name", plan.name));
-  return label;
+  return mark;
 }
-
-let plans = [];
-const expandedPlans = new Set();
-const tableSort = { key: "tokensPer5Worst", descending: true };
 
 function sortValue(plan, key) {
   const value = plan[key];
@@ -125,32 +63,164 @@ function sorted(items, key, descending) {
   });
 }
 
-function drawChart() {
+function providerTiers(provider) {
+  return plans
+    .filter(p => p.provider === provider)
+    .sort((a, b) => (a.pricePerMonth - b.pricePerMonth) || collator.compare(a.name, b.name));
+}
+
+function gridColumnCount(grid) {
+  const cols = getComputedStyle(grid).gridTemplateColumns;
+  if (!cols || cols === "none") return 1;
+  return cols.trim().split(/\s+/).length;
+}
+
+function closeProviderGroup(returnFocus = false) {
+  const grid = $("provider-grid");
+  const panel = grid.querySelector(".dir-tiers");
+  const prevTrigger = openProvider ? grid.querySelector(`.dir-toggle[data-provider="${CSS.escape(openProvider)}"]`) : null;
+  const focusInside = panel && panel.contains(document.activeElement);
+  if (panel) panel.remove();
+  for (const item of grid.querySelectorAll(".dir-item.is-open")) item.classList.remove("is-open");
+  for (const btn of grid.querySelectorAll(".dir-toggle[aria-expanded='true']")) btn.setAttribute("aria-expanded", "false");
+  openProvider = null;
+  if ((returnFocus || focusInside) && prevTrigger) prevTrigger.focus();
+}
+
+function openProviderGroup(provider) {
+  const grid = $("provider-grid");
+  if (openProvider === provider) {
+    closeProviderGroup(true);
+    return;
+  }
+  closeProviderGroup(false);
+  const items = [...grid.querySelectorAll(".dir-item")];
+  const index = items.findIndex(el => el.dataset.provider === provider);
+  if (index === -1) return;
+  const item = items[index];
+  const trigger = item.querySelector(".dir-toggle");
+  if (!trigger) return;
+
+  openProvider = provider;
+  item.classList.add("is-open");
+  trigger.setAttribute("aria-expanded", "true");
+
+  const slug = providerSlug(provider);
+  const color = providerColor(provider);
+  const tiers = providerTiers(provider);
+
+  const panel = element("div", "dir-tiers");
+  panel.setAttribute("role", "region");
+  panel.setAttribute("aria-label", provider + " plans");
+  if (color) panel.style.setProperty("--provider", color);
+
+  const list = element("ul", "dir-tier-list");
+  for (const plan of tiers) {
+    const li = element("li");
+    const a = element("a", "dir-tier-link");
+    a.href = slug ? `/${slug}/#${planFragment(plan)}` : `#plan-${plans.indexOf(plan)}`;
+    const name = element("span", "dir-tier-name", plan.name);
+    if (isProvisional(plan)) {
+      name.append(" ", element("span", "badge-provisional", "Provisional"));
+    }
+    const cost = element("span", "dir-tier-price", price(plan.pricePerMonth) + "/mo");
+    a.append(name, cost);
+    li.append(a);
+    list.append(li);
+  }
+  panel.append(list);
+
+  const cols = gridColumnCount(grid);
+  const rowEnd = Math.min(items.length - 1, Math.floor(index / cols) * cols + cols - 1);
+  items[rowEnd].after(panel);
+}
+
+function buildDirectory() {
+  const grid = $("provider-grid");
+  const providerNames = [...new Set(plans.map(p => p.provider))].sort(collator.compare);
+  $("providers-label").textContent = `Browse ${providerNames.length} providers`;
+  grid.replaceChildren();
+  for (const provider of providerNames) {
+    const tiers = providerTiers(provider);
+    const slug = providerSlug(provider);
+    const color = providerColor(provider);
+    const item = element("div", "dir-item");
+    item.setAttribute("role", "listitem");
+    item.dataset.provider = provider;
+    if (color) item.style.setProperty("--provider", color);
+
+    const link = element("a", "dir-link");
+    link.href = slug ? `/${slug}/` : "#rankings";
+    const info = element("span", "dir-info");
+    info.append(
+      element("span", "dir-name", provider),
+      element("span", "dir-meta", tiers.length === 1
+        ? `1 plan · ${price(tiers[0].pricePerMonth)}/mo`
+        : `${tiers.length} plans`)
+    );
+    link.append(providerMark(provider), info);
+    item.append(link);
+
+    if (tiers.length > 1) {
+      const btn = element("button", "dir-toggle");
+      btn.type = "button";
+      btn.dataset.provider = provider;
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", `Show ${provider} plans`);
+      btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
+      btn.addEventListener("click", () => openProviderGroup(provider));
+      item.append(btn);
+    }
+    grid.append(item);
+  }
+}
+
+function drawChart(animateSort = false) {
   const key = $("ranking").value;
   const ranked = sorted(plans, key, key.startsWith("tokens"));
-  // Four equal intervals, rounded up to a readable tick step at any scale.
   const step = Math.max(...plans.map(p => p.tokensPer5Best)) / 4;
   const magnitude = 10 ** Math.floor(Math.log10(step || 1));
   const tick = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(n => n * magnitude >= step);
   const max = 4 * tick * magnitude;
   $("axis").replaceChildren(...[0, 1, 2, 3, 4].map(i => element("span", "", tokens(max * multiplier * i / 4))));
   $("bars").setAttribute("aria-label", "Plans sorted by " + $("ranking").selectedOptions[0].text);
+
+  const now = performance.now();
+  const shouldAnimate = animateSort && !reducedMotion() && (now - lastSortAt > 250);
+  if (animateSort) lastSortAt = now;
+
+  const prevTop = new Map();
+  if (shouldAnimate) {
+    for (const li of $("bars").children) {
+      const id = li.firstElementChild?.dataset.planId;
+      if (id) prevTop.set(id, li.getBoundingClientRect().top);
+    }
+  }
+
   $("bars").replaceChildren();
   let rank = 0;
   for (const plan of ranked) {
     const item = element("li");
     const link = element("a", "chart-grid");
-    const id = "plan-" + plans.indexOf(plan);
-    link.href = "#" + id;
-    const brand = brands.get(plan.provider);
-    if (brand) link.style.setProperty("--provider", brand[1]);
+    const planId = "plan-" + plans.indexOf(plan);
+    const slug = providerSlug(plan.provider);
+    link.dataset.planId = planId;
+    link.href = slug ? `/${slug}/#${planFragment(plan)}` : "#" + planId;
+    const color = providerColor(plan.provider);
+    if (color) link.style.setProperty("--provider", color);
+
     const hasEstimate = plan.tokensPer5Best > 0;
+    const unitLabel = price(5 * multiplier);
     link.title = hasEstimate
-      ? `Worst case ${(plan.tokensPer5Worst * multiplier).toLocaleString("en-US")}, best case ${(plan.tokensPer5Best * multiplier).toLocaleString("en-US")} tokens per ${price(5 * multiplier)}. View details.`
-      : "No estimate available. View details.";
-    link.addEventListener("click", () => revealPlan(id));
-    const label = planLabel(plan);
+      ? `Worst case ${(plan.tokensPer5Worst * multiplier).toLocaleString("en-US")}, best case ${(plan.tokensPer5Best * multiplier).toLocaleString("en-US")} tokens per ${unitLabel}. Open ${plan.name} on ${plan.provider}.`
+      : `No estimate available. Open ${plan.name} on ${plan.provider}.`;
+
+    const label = planLabel(plan, "");
+    if (isProvisional(plan)) {
+      label.lastElementChild.append(" ", element("span", "badge-provisional", "Provisional"));
+    }
     label.lastElementChild.append(element("span", "chart-models", modelSummary(plan.models)));
+
     const position = element("span", "rank", hasEstimate ? String(++rank).padStart(2, "0") : "—");
     if (!hasEstimate) position.setAttribute("aria-hidden", "true");
     const monthly = element("span", "monthly", price(plan.pricePerMonth));
@@ -163,13 +233,36 @@ function drawChart() {
     solid.style.width = (plan.tokensPer5Worst / (plan.tokensPer5Best || 1) * 100) + "%";
     range.append(solid);
     track.append(range);
+
     const worst = element("span", "worst", tokenEstimate(plan.tokensPer5Worst));
     const best = element("span", "best", tokenEstimate(plan.tokensPer5Best));
     worst.prepend(element("span", "sr", "Worst case "));
     best.prepend(element("span", "sr", "Best case "));
-    link.append(position, label, monthly, track, worst, best);
+
+    const chevron = element("span", "row-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = '<svg class="icon"><use href="#chevron-right"/></svg>';
+
+    const dest = element("span", "sr", ` Open ${plan.provider} page for ${plan.name}`);
+    link.append(position, label, monthly, track, worst, best, chevron, dest);
     item.append(link);
     $("bars").append(item);
+  }
+
+  if (shouldAnimate && prevTop.size) {
+    for (const li of $("bars").children) {
+      const id = li.firstElementChild?.dataset.planId;
+      const oldY = prevTop.get(id);
+      if (oldY === undefined) continue;
+      const deltaY = oldY - li.getBoundingClientRect().top;
+      if (Math.abs(deltaY) < 1) continue;
+      li.style.transform = `translateY(${deltaY}px)`;
+      li.style.transition = "none";
+      requestAnimationFrame(() => {
+        li.style.transition = "transform 180ms ease-out";
+        li.style.transform = "";
+      });
+    }
   }
 }
 
@@ -189,6 +282,13 @@ const extraFields = [
   ["tps", "Speed (TPS)"],
   ["notes", "Notes"]
 ];
+
+function setPlansOpen(open) {
+  plansOpen = Boolean(open);
+  $("plans-toggle").setAttribute("aria-expanded", String(plansOpen));
+  $("plans-body").hidden = !plansOpen;
+  $("table-sort-wrap").hidden = !plansOpen;
+}
 
 function changeSort(key) {
   tableSort.descending = tableSort.key === key ? !tableSort.descending : ["lastChecked", "tokensPer5Worst", "tokensPer5Best"].includes(key);
@@ -214,7 +314,11 @@ function initTable() {
   for (const [key, label] of extraFields) $("table-sort").add(new Option(label, key));
   $("table-sort").addEventListener("change", event => changeSort(event.target.value));
   $("direction").addEventListener("click", () => changeSort(tableSort.key));
-  $("search").addEventListener("input", drawTable);
+  $("plans-toggle").addEventListener("click", () => setPlansOpen(!plansOpen));
+  $("search").addEventListener("input", () => {
+    if ($("search").value.trim() && !plansOpen) setPlansOpen(true);
+    drawTable();
+  });
   $("clear").addEventListener("click", () => {
     $("search").value = "";
     drawTable();
@@ -223,18 +327,22 @@ function initTable() {
 }
 
 function revealPlan(id) {
+  if (!plansOpen) setPlansOpen(true);
   if (!$(id)) {
     $("search").value = "";
     drawTable();
   }
-  const button = $(id)?.querySelector(".expand");
+  const row = $(id);
+  const button = row?.querySelector(".expand");
   if (button?.getAttribute("aria-expanded") === "false") button.click();
+  if (row) row.scrollIntoView({ block: "nearest" });
+  if (button) button.focus();
 }
 
 function setExpanded(row, button, plan, expanded) {
   button.setAttribute("aria-expanded", String(expanded));
   if (!expanded) {
-    $(row.id + "-info").remove();
+    $(row.id + "-info")?.remove();
     return;
   }
   const info = element("tr", "more");
@@ -282,12 +390,18 @@ function drawTable() {
   $("rows").replaceChildren();
   for (const plan of sorted(visible, key, descending)) {
     const row = document.createElement("tr");
-    row.id = "plan-" + plans.indexOf(plan);
+    const planId = "plan-" + plans.indexOf(plan);
+    row.id = planId;
+    row.dataset.planId = planId;
     row.tabIndex = -1;
     const button = element("button", "expand");
     button.type = "button";
     button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
-    button.append(planLabel(plan), element("span", "sr", " usage limits, speed and notes"));
+    const label = planLabel(plan, "");
+    if (isProvisional(plan)) {
+      label.lastElementChild.append(" ", element("span", "badge-provisional", "Provisional"));
+    }
+    button.append(label, element("span", "sr", " usage limits, speed and notes"));
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
       const open = button.getAttribute("aria-expanded") !== "true";
@@ -295,9 +409,9 @@ function drawTable() {
       else expandedPlans.delete(plan);
       setExpanded(row, button, plan, open);
     });
-    for (const [key, label, format] of fields) {
+    for (const [key, labelText, format] of fields) {
       const cell = element(key === "name" ? "th" : "td", key);
-      cell.dataset.label = label;
+      cell.dataset.label = labelText;
       if (key === "name") {
         cell.scope = "row";
         cell.append(button);
@@ -319,17 +433,107 @@ function drawTable() {
   }
 }
 
-function downloadCSV() {
-  const keys = Object.keys(plans[0]);
-  const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
-  const lines = [keys, ...plans.map(plan => keys.map(key => plan[key]))];
-  const file = new Blob([lines.map(line => line.map(quote).join(",")).join("\r\n")],
-    { type: "text/csv;charset=utf-8" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
-  link.download = "tokens-per-5.csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+function setPairedHighlight(planId) {
+  for (const el of document.querySelectorAll(".is-paired")) el.classList.remove("is-paired");
+  if (!planId) return;
+  for (const el of document.querySelectorAll(`[data-plan-id="${planId}"]`)) {
+    el.classList.add("is-paired");
+  }
+}
+
+function bindPairedHighlight() {
+  for (const container of [$("bars"), $("rows")]) {
+    container.addEventListener("pointerover", event => {
+      const target = event.target.closest("[data-plan-id]");
+      if (target) setPairedHighlight(target.dataset.planId);
+    });
+    container.addEventListener("pointerout", event => {
+      const target = event.target.closest("[data-plan-id]");
+      if (target && !target.contains(event.relatedTarget)) setPairedHighlight(null);
+    });
+    container.addEventListener("focusin", event => {
+      const target = event.target.closest("[data-plan-id]");
+      if (target) setPairedHighlight(target.dataset.planId);
+    });
+    container.addEventListener("focusout", event => {
+      const target = event.target.closest("[data-plan-id]");
+      if (target && !target.contains(event.relatedTarget)) setPairedHighlight(null);
+    });
+  }
+}
+
+function openMethodology(focusSummary = true) {
+  $("methodology").open = true;
+  $("methodology").scrollIntoView({ block: "start" });
+  if (focusSummary) $("methodology-summary").focus();
+}
+
+function handleHash(hash) {
+  const target = (hash || "").replace(/^#/, "");
+  if (!target) return;
+  if (target === "providers") {
+    $("providers").open = true;
+    $("providers").scrollIntoView({ block: "start" });
+    $("providers-summary").focus();
+    return;
+  }
+  if (target === "methodology") {
+    openMethodology(true);
+    return;
+  }
+  if (target === "plans") {
+    setPlansOpen(true);
+    $("plans").scrollIntoView({ block: "start" });
+    $("plans-toggle").focus();
+    return;
+  }
+  if (/^plan-\d+$/.test(target)) {
+    revealPlan(target);
+    return;
+  }
+  $(target)?.scrollIntoView();
+}
+
+function saveHomeState() {
+  try {
+    history.replaceState({
+      home: {
+        search: $("search").value,
+        ranking: $("ranking").value,
+        tableSort: { ...tableSort },
+        showModels: $("show-models").checked,
+        providersOpen: $("providers").open,
+        openProvider,
+        plansOpen,
+        scrollY: window.scrollY
+      }
+    }, "");
+  } catch {
+    // Ignore history API restrictions.
+  }
+}
+
+function restoreHomeState() {
+  const state = history.state?.home;
+  if (!state) return false;
+  $("ranking").value = state.ranking || "tokensPer5Worst";
+  $("show-models").checked = Boolean(state.showModels);
+  if (state.tableSort) {
+    tableSort.key = state.tableSort.key || "tokensPer5Worst";
+    tableSort.descending = Boolean(state.tableSort.descending);
+  }
+  $("search").value = state.search || "";
+  if (state.providersOpen) {
+    $("providers").open = true;
+    if (state.openProvider) openProviderGroup(state.openProvider);
+  }
+  setPlansOpen(Boolean(state.plansOpen || $("search").value.trim()));
+  drawChart();
+  drawTable();
+  if (typeof state.scrollY === "number") {
+    requestAnimationFrame(() => window.scrollTo(0, state.scrollY));
+  }
+  return true;
 }
 
 async function init() {
@@ -338,34 +542,49 @@ async function init() {
     if (!response.ok) throw new Error(response.statusText);
     plans = await response.json();
     if (!plans.length) throw new Error("No plans");
-    const providers = new Set(plans.map(p => p.provider));
     const latest = plans.map(p => p.lastChecked).sort().pop();
     $("meta").replaceChildren(
       element("span", "", plans.length + " plans"),
-      element("span", "", providers.size + " providers"),
       element("span", "", "Checked " + date(latest))
     );
-    $("ranking").addEventListener("change", drawChart);
-    document.querySelector('a[href="#methodology"]').addEventListener("click", () => {
-      $("methodology").open = true;
-    });
+    buildDirectory();
+    $("ranking").addEventListener("change", () => drawChart(true));
+    for (const link of document.querySelectorAll('a[href="#methodology"]')) {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        history.replaceState(history.state, "", "#methodology");
+        openMethodology(true);
+      });
+    }
+    for (const link of document.querySelectorAll('a[href="#plans"]')) {
+      link.addEventListener("click", () => setPlansOpen(true));
+    }
     initTable();
-    document.querySelector(".units").addEventListener("change", updateUnit);
-    updateUnit();
+    bindPairedHighlight();
+    bindUnitControls(() => {
+      drawChart();
+      drawTable();
+    });
     $("download").disabled = false;
     $("download").addEventListener("click", downloadCSV);
     $("rankings").hidden = $("plans").hidden = false;
-    const target = location.hash.slice(1);
-    if (target === "methodology") $("methodology").open = true;
-    if (/^plan-\d+$/.test(target)) revealPlan(target);
-    if (target) $(target)?.scrollIntoView();
+
+    const restored = restoreHomeState();
+    if (!restored && location.hash) handleHash(location.hash);
+
+    window.addEventListener("hashchange", () => handleHash(location.hash));
+    window.addEventListener("pagehide", saveHomeState);
+    document.addEventListener("click", event => {
+      const a = event.target.closest("a[href]");
+      if (a && a.getAttribute("href").startsWith("/")) saveHomeState();
+    });
   } catch (error) {
     console.error(error);
     $("meta").textContent = "Plans unavailable";
     $("error").hidden = false;
     $("error").textContent = location.protocol === "file:"
       ? "Open the site through a local static server so the browser can load data.json."
-      : "We couldn’t load the plans. Reload the page to try again.";
+      : "We couldn’t load these plans. Reload the page to try again.";
   }
 }
 

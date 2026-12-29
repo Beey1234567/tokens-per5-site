@@ -8,11 +8,11 @@ The stack of blue chips in the navy header echoes the site mark. The chart gives
 
 The chart starts with the highest worst-case estimate. A solid bar reaches the worst case, then stripes in a lighter tint of the same color extend to the best case. Both values appear as text. Plans with equal estimates have a single solid bar. Mistral Vibe Free, Max and Team have no comparable estimate. They show N/A, take no rank and have zero-width bars.
 
-The default unit is $5. Selecting $10 doubles estimates before rounding in the chart, tooltips and table. The methodology uses the same formatter, including for DeepRelay’s approximate ceilings and the range we replaced for Synthetic Go. The bar widths and sort order stay the same. Plan prices and usage limits stay in their original units. The CSV always exports the original per-$5 fields, including zeros for the three plans without estimates.
+The default unit is $5. Selecting $10 doubles estimates before rounding in the chart, tooltips and table, and remembers the choice for the current tab in `sessionStorage`. The methodology uses the same formatter, including for DeepRelay’s approximate ceilings and the range we replaced for Synthetic Go. The bar widths and sort order stay the same. Plan prices and usage limits stay in their original units. The CSV always exports the original per-$5 fields, including zeros for the three plans without estimates.
 
 ## Provider colors and logos
 
-The provider map in [app.js](app.js) pairs each data key with a logo slug and the `chartColorHex` value from the color research. Nine chart colors match the brand colors. RouterPlus uses a darker blue to distinguish it from Ozore. Mistral Vibe uses the deep red stop (`#C4001D`) from Mistral’s gradient to distinguish it from OpenKodo’s orange. OpenCode and Ollama use different grays to separate them from Vercel. Token Harbor, DeepRelay and OpenDesign use darker versions for contrast on white.
+The provider map in [shared.js](shared.js) pairs each data key with a logo slug and the `chartColorHex` value from the color research. Nine chart colors match the brand colors. RouterPlus uses a darker blue to distinguish it from Ozore. Mistral Vibe uses the deep red stop (`#C4001D`) from Mistral’s gradient to distinguish it from OpenKodo’s orange. OpenCode and Ollama use different grays to separate them from Vercel. Token Harbor, DeepRelay and OpenDesign use darker versions for contrast on white.
 
 The fills for 100millionseek and OpenKodo measure 2.54:1 and 2.85:1 against white. A one-pixel inner edge darkens each provider color with 24% black. Those two edges measure 4.20:1 and 4.66:1 on white, and 3.72:1 and 4.12:1 on the mobile track (`#edf1f7`). The text uses dark ink regardless of provider.
 
@@ -22,9 +22,15 @@ The [white whale](logos/deepseek-whale-white.png) beside the model name is a rec
 
 The logos have empty alt text because the names appear alongside them. If a provider icon fails to load, initials appear on a darkened provider tile. A new provider without a map entry gets a slate tile.
 
-## Plan details and copy
+## Provider directory and plan details
 
-A chart link opens the plan’s limits, speed information and notes in the table. It clears a search only if the filter hid that plan. Table sorting is independent of the chart. Search includes the full model list and opens the notes when the match is in a collapsed field.
+A closed “Browse 16 providers” disclosure sits above the chart controls. Opening it shows an alphabetical grid of providers (four columns on desktop, two on tablets, one on narrow phones). Each entry links to `/<slug>/`, and multi-plan providers include a separate button that expands their tiers and monthly prices in place, one group at a time.
+
+Each chart row links directly to its tier fragment on the provider page (for example `/opendesign/#go-plus`). OpenDesign Go Ultra ($200) and ($300) carry an outlined amber “Provisional” label in both the chart and the table. Hovering or focusing a chart row highlights the matching table row when the table is open, and vice versa.
+
+The “Plan details” table starts closed below the chart while keeping its search box and match count visible. Opening the summary, typing a query, or following `#plans` reveals the table; clearing a search leaves it open. Legacy `#plan-N` links still open the table, clear a conflicting filter if needed, and expand that row. Table sorting stays independent of the chart. Search checks the full model list and expands notes when the match is in a collapsed field.
+
+A “How we calculate this” link sits beside the chart hint and mobile key. It opens `#methodology` in place, moves focus to the summary, and pairs with a “Back to rankings” link inside.
 
 Long model lists would more than double the height of many chart rows. Readers can turn on Show models in the chart. The table always shows the summary. Both put DeepSeek V4.1 Flash 1214 first when listed, followed by up to two other models and a +N more count. The CSV preserves every model in its original order.
 

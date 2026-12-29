@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tokens per $5 — DeepSeek 1214 subscription tracker</title>
+  <title>Tokens per $5 · DeepSeek V4.1 Flash 1214 plans</title>
+  <meta name="description" content="Compare DeepSeek V4.1 Flash 1214 subscription prices, token allowances and usage limits. Check each plan’s sources or download the data as a CSV.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234784ff' d='M0 9 16 1l16 8-16 8zM0 16l4-2 12 6 12-6 4 2-16 8zM0 23l4-2 12 6 12-6 4 2-16 8z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -18,98 +20,95 @@
   <header>
     <nav class="wrap" aria-label="Main">
       <a class="brand" href="#top">
-        <svg width="33" height="33" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-          <path d="M1 9 16 1l15 8-15 8zM1 16l4.4-2.4L16 19.2l10.6-5.6L31 16l-15 8zM1 23l4.4-2.4L16 26.2l10.6-5.6L31 23l-15 8z"/>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#94cbff" d="M0 9 16 1l16 8-16 8z"/>
+          <path fill="#5392ff" d="M0 16l4-2 12 6 12-6 4 2-16 8z"/>
+          <path fill="#3063ff" d="M0 23l4-2 12 6 12-6 4 2-16 8z"/>
         </svg>
-        Tokens per $5
+        <span id="brand-title">Tokens per $5</span>
       </a>
-      <a class="jump" href="#rankings">Rankings</a>
-      <a class="jump" href="#plans">Plan details</a>
+      <div class="jumps">
+        <a href="#rankings">Rankings</a>
+        <a href="#plans">Plan details</a>
+        <a href="#methodology">Methodology</a>
+      </div>
       <button class="control download" id="download" disabled>
         <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
         <span>Download CSV</span>
       </button>
     </nav>
-  </header>
-  <main class="wrap">
-    <div class="intro">
-      <div>
-        <div class="eyebrow">Subscription tracker</div>
-        <h1>DeepSeek V4.1 Flash 1214</h1>
+    <div class="wrap intro">
+      <div class="headline">
+        <h1><img src="logos/deepseek-whale-white.png" width="52" height="52" alt="">DeepSeek V4.1 Flash <span>1214</span></h1>
+        <p>How many tokens does <span class="unit-price">$5</span> buy if you use your full monthly allowance?</p>
         <div class="meta" id="meta" role="status">Loading plans…</div>
-        <noscript>Enable JavaScript to load the subscription plans.</noscript>
+        <noscript>Turn on JavaScript to see the plans.</noscript>
       </div>
-      <svg class="art" viewBox="0 0 280 142" aria-hidden="true">
+      <svg class="art" viewBox="0 0 480 230" aria-hidden="true">
         <defs>
-          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="6" cy="6" r="1.1" fill="#c6c3b9"/>
+          <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+            <path d="M0 0 72 36M72 0 0 36" stroke="#4676d6" opacity=".5" stroke-width=".85"/>
           </pattern>
-          <g id="coin" stroke="#25231f" stroke-width="1.8" stroke-linejoin="round">
-            <path fill="#ff713e" d="M-43 0v11a43 17 0 0 0 86 0V0Z"/>
-            <path d="M-39 8v10m5-7v10m6-8v10m7-8v10m8-9v10m8-9v10m9-10v10m8-11v10m8-11v10m7-12v10m6-12v10m5-13v10" stroke-width="1.25"/>
-            <ellipse rx="43" ry="17" fill="#ffa581"/>
-            <ellipse rx="34" ry="12" fill="#ff713e" stroke-width="1.3"/>
-            <path fill="#ffdbbc" stroke-width="1.3" d="m-18 0 18-7L18 0 0 7Z"/>
+          <radialGradient id="fade">
+            <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="grid-mask"><ellipse cx="248" cy="131" rx="257" ry="112" fill="url(#fade)"/></mask>
+          <linearGradient id="top-face" x1="0" x2="1" y1="0" y2=".7">
+            <stop stop-color="#bae8ff"/><stop offset=".5" stop-color="#649fff"/><stop offset="1" stop-color="#355fff"/>
+          </linearGradient>
+          <linearGradient id="left-face">
+            <stop stop-color="#2c62fa"/><stop offset="1" stop-color="#75b2ff"/>
+          </linearGradient>
+          <linearGradient id="right-face">
+            <stop stop-color="#274cfe"/><stop offset="1" stop-color="#142a9e"/>
+          </linearGradient>
+          <g id="chip" stroke-linejoin="round">
+            <path d="M-58 0 0 29v11l-58-29Z" fill="url(#left-face)" stroke="#79afff"/>
+            <path d="M58 0 0 29v11l58-29Z" fill="url(#right-face)" stroke="#5487ff"/>
+            <path d="M-58 0 0-29 58 0 0 29Z" fill="url(#top-face)" stroke="#b6deff"/>
+            <path d="M-47 0 0-23.5 47 0 0 23.5Z" fill="none" stroke="#d1f1ff" opacity=".65"/>
+            <path d="M-52 6v4m6-1v4m6-1v4" stroke="#daf5ff" stroke-width="2"/>
           </g>
-          <path id="spark" d="M0-11Q1-1 9 0 1 1 0 11-1 1-9 0-1-1 0-11Z" stroke-linejoin="round" stroke="#25231f" stroke-width="1.6"/>
+          <g id="stack">
+            <use href="#chip" y="32" opacity=".65"/>
+            <use href="#chip" y="16" opacity=".85"/>
+            <use href="#chip"/>
+          </g>
+          <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10" fill="#cbf7ff"/>
         </defs>
-        <path d="M0 28h278v101H0z" fill="url(#dots)"/>
-        <ellipse cx="164" cy="115" rx="85" ry="14" fill="#25231f"/>
-        <use href="#coin" x="178" y="95"/>
-        <use href="#coin" x="178" y="81"/>
-        <use href="#coin" x="178" y="67"/>
-        <use href="#coin" x="178" y="53"/>
-        <use href="#coin" x="178" y="39"/>
-        <use href="#coin" x="106" y="106"/>
-        <use href="#coin" x="106" y="92"/>
-        <use href="#spark" x="91" y="49" fill="#ff713e"/>
-        <use href="#spark" x="244" y="75" fill="#fffdf7"/>
-        <path d="M116 17v12m-6-6h12m106-9v12m-6-6h12M39 91v10m-5-5h10" stroke="#29251f" stroke-width="2"/>
+        <path fill="url(#grid)" mask="url(#grid-mask)" d="M0 0h480v230H0z"/>
+        <g fill="none" stroke="#639dff" stroke-dasharray="3 5">
+          <path d="M108 144V76m288 68V60M252 180V9M180 144V42m144 102V31"/>
+          <path d="m36 108 108 54 72-36 108 54 108-54"/>
+        </g>
+        <path fill="#70b2ff" d="M105 73h6v6h-6zM393 57h6v6h-6zM177 39h6v6h-6zM321 28h6v6h-6zM69 123h6v6h-6zM357 159h6v6h-6z"/>
+        <use href="#stack" x="147" y="104"/>
+        <use href="#stack" x="345" y="81"/>
+        <use href="#chip" x="345" y="65"/>
+        <use href="#stack" x="246" y="133"/>
+        <use href="#stack" x="246" y="85"/>
+        <use href="#chip" x="246" y="56"/>
+        <path fill="white" d="m222 56 24-12 24 12-24 12z"/>
+        <path fill="#4680ff" d="m236 56 10-5 10 5-10 5z"/>
+        <use href="#spark" x="144" y="56"/>
+        <use href="#spark" x="301" y="131"/>
+        <use href="#spark" x="421" y="97"/>
       </svg>
     </div>
-
-    <details class="method panel">
-      <summary>
-        <span class="method-label">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
-          Methodology
-        </span>
-        <span class="mix">
-          <span class="ruler" aria-hidden="true"></span>
-          <span>Same mix ruler</span><span>Per $5 at full cap</span>
-        </span>
-        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
-      </summary>
-      <div class="explanation">
-        <h2>How to read the estimates</h2>
-        <p>Every bar uses the same token mix ruler for comparison. The original chart does not publish the mix percentages. To normalize each estimate per $5 at full cap, divide usable monthly tokens by the monthly price in USD and multiply by $5. The calculation excludes annual discounts.</p>
-        <p>Solid orange shows the worst case. The light striped extension ends at the best case. The chart sorts by worst case by default. N/A means the plan has no comparable estimate and receives no rank.</p>
-        <h3>Provider caveats</h3>
-        <p>Each plan row lists its source and last checked date. See the row notes for the details behind estimates, disputes and provisional values.</p>
-        <ul>
-          <li><strong>Raw token quotas.</strong> 100millionseek counts input and output together, DeepRelay uses separate input and output buckets, and NanoGPT counts input only. Cached input counts in full on all three. DeepRelay’s figures are workload estimates.</li>
-          <li><strong>Command Code GOAT.</strong> Counting matches OpenCode Go, with $100 in DeepSeek usage for the $10 base price.</li>
-          <li><strong>Synthetic Go.</strong> Revised to 0.450B per $5. The upper end of the original 1.32–2.64B range exceeds the quota even at the lowest token rate.</li>
-          <li><strong>Ozore Basic.</strong> The 0.88B estimate is disputed and depends on an external cached-token rate. Ozore publishes no cached-token rate.</li>
-          <li><strong>Experiential Pro.</strong> The estimate assumes full use of the included daily credit allowance.</li>
-          <li><strong>Ollama Pro.</strong> The estimate uses included monthly credits and varies with peak pricing.</li>
-          <li><strong>OpenDesign.</strong> Rankings use the chart ruler. The row notes cover how the provider’s example affects the estimates. The $200 and $300 Ultra tiers are provisional.</li>
-          <li><strong>Mistral Vibe.</strong> The Pro estimate uses a $300 pool that requires Mistral’s own Vibe harness. Free, Max and Team are N/A.</li>
-        </ul>
-      </div>
-    </details>
-
+  </header>
+  <main class="wrap">
     <p id="error" role="alert" hidden></p>
     <section class="panel chart" id="rankings" aria-labelledby="chart-heading" hidden>
       <div class="toolbar">
         <h2 id="chart-heading">Tokens per $5</h2>
-        <div class="legend">
-          <span><i class="solid"></i>Worst case</span>
-          <span><i class="extension"></i>Best case</span>
+        <div class="units" role="group" aria-label="Compare token allowances">
+          <label><input type="radio" name="unit" value="5" checked><span>Per $5</span></label>
+          <label><input type="radio" name="unit" value="10"><span>Per $10</span></label>
         </div>
+        <label class="models-toggle"><input type="checkbox" id="show-models">Show models</label>
         <label class="control sort">
           <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
-          <span class="sr">Rank plans by</span>
+          <span class="sr">Sort chart by</span>
           <select id="ranking">
             <option value="tokensPer5Worst">Worst case</option>
             <option value="tokensPer5Best">Best case</option>
@@ -120,12 +119,41 @@
         </label>
       </div>
       <div class="chart-head chart-grid" aria-hidden="true">
-        <span>Plan</span>
+        <span>#</span><span>Plan</span><span class="monthly">Monthly</span>
         <div class="axis" id="axis"></div>
-        <span>Worst</span><span>Best</span>
+        <span class="key"><i class="solid"></i>Worst case</span>
+        <span class="key"><i class="extension"></i>Best case</span>
       </div>
-      <ol id="bars" aria-label="Plans ranked by tokens per five dollars"></ol>
+      <ol id="bars" aria-label="Plans sorted by tokens per five dollars"></ol>
     </section>
+
+    <details class="panel method" id="methodology">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+        Methodology
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+      <div class="explanation">
+        <div>
+          <h2>Tokens per <span class="unit-price">$5</span> at full use</h2>
+          <p>We assume you use the full allowance before it resets. Divide the usable monthly tokens by the monthly price in US dollars, then multiply by five to get tokens per $5. For $10, double that result. We exclude annual discounts.</p>
+          <p>We compare plans using the same mix of cached input, uncached input and output. The original chart doesn’t publish the percentages. Where a provider’s calculator uses its own mix, we explain the difference in the plan notes.</p>
+          <p>The chart starts with the highest worst-case estimate. The solid bar shows the worst case, and stripes extend to the best case. If both estimates agree, the bar is solid. Plans without a comparable estimate show N/A and have no rank.</p>
+          <p>Choose a plan in the chart to see its limits, the source and when we checked it.</p>
+          <h2>What counts toward the limit</h2>
+          <p>100millionseek counts input and output together. NanoGPT counts only input. DeepRelay sets separate limits for input and output. All three count cached input in full.</p>
+          <p>DeepRelay’s estimates depend on your workload. When output accounts for 9.09% of tokens, you can use up both allowances together. Per <span class="unit-price">$5</span>, that gives you at most about <span data-per5="2780000000">2.78B</span> tokens on Base and <span data-per5="2760000000">2.76B</span> on Plus.</p>
+        </div>
+        <div>
+          <h2>Where estimates vary</h2>
+          <p>Command Code GOAT counts usage like OpenCode Go. Its $10 base price covers $100 in DeepSeek usage. Experiential Pro assumes you spend all your daily credits. Ollama Pro uses monthly credits, and peak rates can cut the number of tokens you get.</p>
+          <p>We used Synthetic’s calculator to revise the Go estimate from <span data-per5="1320000000">1.32B</span>–<span data-per5="2640000000">2.64B</span> to <span data-estimate="Synthetic Go">450.45M</span> tokens per <span class="unit-price">$5</span>. The original upper estimate exceeded the quota even at the cheapest rate.</p>
+          <p>Ozore Basic’s estimate of <span data-estimate="Ozore Basic">880M</span> tokens per <span class="unit-price">$5</span> is disputed. Ozore doesn’t publish a cached input rate, so the estimate uses an outside rate.</p>
+          <p>We rank OpenDesign using the chart’s peak rate. The notes show how the estimates change under OpenDesign’s own example. The Ultra tiers labeled $200 and $300 are provisional.</p>
+          <p>Mistral Vibe Pro assumes a $300 pool that requires Mistral’s own Vibe harness. Third-party clients draw on a separate API allowance. We couldn’t verify access to 1214 in Vibe. Free, Max and Team show N/A.</p>
+        </div>
+      </div>
+    </details>
 
     <section class="panel details" id="plans" aria-labelledby="table-heading" hidden>
       <div class="toolbar">
@@ -134,9 +162,9 @@
         <label class="control search">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <span class="sr">Search all plan details</span>
-          <input type="search" id="search" placeholder="Search plans…" autocomplete="off">
+          <input type="search" id="search" placeholder="Search all plan details" autocomplete="off">
         </label>
-        <div class="mobile-sort">
+        <div class="table-sort">
           <label class="control sort">
             <svg class="icon" aria-hidden="true"><use href="#sort"/></svg>
             <span class="sr">Sort table by</span>
@@ -146,15 +174,17 @@
           <button class="control" id="direction"></button>
         </div>
       </div>
+      <p class="table-hint">Estimates are per <span class="unit-price">$5</span>. Select a plan for usage limits and notes.<span id="notes-unit" hidden> Estimates in the original notes are still per $5.</span></p>
       <table aria-labelledby="table-heading">
         <thead><tr id="columns"></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-      <div id="empty" hidden>No matching plans. <button type="button" id="clear">Clear search</button></div>
+      <div id="empty" hidden>No plans match your search. <button type="button" id="clear">Clear search</button></div>
     </section>
   </main>
   <footer class="wrap">
-    <span>Researched subscription plans with sources and last checked dates in Plan details.</span>
+    <span>The CSV includes all plans, full model lists and estimates per $5.</span>
+    <span class="credit">Model by <a href="https://www.deepseek.com">DeepSeek</a></span>
     <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>

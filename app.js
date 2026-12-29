@@ -8,12 +8,52 @@ const date = iso => dateFormat.format(new Date(iso));
 const price = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
+// chartColorHex from the provider research. Keep display choices out of the CSV.
+const brands = new Map([
+  ["100millionseek", ["100millionseek", "#10B981"]],
+  ["RouterPlus", ["routerplus", "#2449B8"]],
+  ["Token Harbor", ["tokenharbor", "#6B8A00"]],
+  ["OpenKodo", ["openkodo", "#FF6A3D"]],
+  ["OpenCode", ["opencode", "#626262"]],
+  ["Vercel", ["vercel", "#000000"]],
+  ["Command Code", ["commandcode", "#2E1B9C"]],
+  ["Synthetic", ["synthetic", "#4338CA"]],
+  ["DeepRelay", ["deeprelay", "#2E94C6"]],
+  ["Experiential", ["experiential", "#168A49"]],
+  ["Fireworks Nexus", ["fireworksnexus", "#7A155C"]],
+  ["Ollama", ["ollama", "#8A8A8A"]],
+  ["Ozore", ["ozore", "#6366F1"]],
+  ["NanoGPT", ["nanogpt", "#015A9E"]],
+  ["OpenDesign", ["opendesign", "#218C00"]],
+  ["Mistral Vibe", ["mistralvibe", "#C4001D"]]
+]);
+
 function tokens(n) {
   const [divisor, suffix] = n >= 1e9 ? [1e9, "B"] : n >= 1e6 ? [1e6, "M"] : n >= 1e3 ? [1e3, "K"] : [1, ""];
-  return Number((n / divisor).toPrecision(3)) + suffix;
+  return Number((n / divisor).toFixed(suffix === "B" ? 3 : 2)) + suffix;
 }
 
-const tokenEstimate = n => n === 0 ? "N/A" : tokens(n);
+let multiplier = 1;
+const tokenEstimate = n => n === 0 ? "N/A" : tokens(n * multiplier);
+
+function updateUnit() {
+  const amount = Number(document.querySelector('input[name="unit"]:checked').value);
+  multiplier = amount / 5;
+  const title = "Tokens per " + price(amount);
+  document.title = title + " · DeepSeek V4.1 Flash 1214 plans";
+  $("brand-title").textContent = $("chart-heading").textContent = title;
+  for (const label of document.querySelectorAll(".unit-price")) label.textContent = price(amount);
+  for (const field of document.querySelectorAll("[data-estimate]")) {
+    const plan = plans.find(p => p.name === field.dataset.estimate);
+    if (plan) field.textContent = tokenEstimate(plan.tokensPer5Worst);
+  }
+  for (const field of document.querySelectorAll("[data-per5]")) {
+    field.textContent = tokenEstimate(Number(field.dataset.per5));
+  }
+  $("notes-unit").hidden = multiplier === 1;
+  drawChart();
+  drawTable();
+}
 
 function modelSummary(models) {
   const target = "DeepSeek V4.1 Flash 1214";
@@ -36,13 +76,29 @@ function element(tag, className = "", text = "") {
 
 function planLabel(plan) {
   const label = element("span", "plan-label");
-  const mark = element("span", "mark", plan.provider[0]);
+  const [slug, color] = brands.get(plan.provider) || [];
+  const mark = element("span", "mark");
   mark.setAttribute("aria-hidden", "true");
-  label.append(mark, element("span", "", plan.name));
+  function fallback() {
+    mark.classList.add("initials");
+    if (color) mark.style.setProperty("--provider", color);
+    mark.textContent = plan.provider.split(/\s+/).map(word => word[0]).join("").slice(0, 2);
+  }
+  if (slug) {
+    const logo = element("img");
+    logo.alt = "";
+    logo.addEventListener("error", fallback, { once: true });
+    logo.src = "logos/" + slug + ".png";
+    mark.append(logo);
+  } else {
+    fallback();
+  }
+  label.append(mark, element("span", "plan-name", plan.name));
   return label;
 }
 
 let plans = [];
+const expandedPlans = new Set();
 const tableSort = { key: "tokensPer5Worst", descending: true };
 
 function sortValue(plan, key) {
@@ -77,7 +133,8 @@ function drawChart() {
   const magnitude = 10 ** Math.floor(Math.log10(step || 1));
   const tick = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(n => n * magnitude >= step);
   const max = 4 * tick * magnitude;
-  $("axis").replaceChildren(...[0, 1, 2, 3, 4].map(i => element("span", "", tokens(max * i / 4))));
+  $("axis").replaceChildren(...[0, 1, 2, 3, 4].map(i => element("span", "", tokens(max * multiplier * i / 4))));
+  $("bars").setAttribute("aria-label", "Plans sorted by " + $("ranking").selectedOptions[0].text);
   $("bars").replaceChildren();
   let rank = 0;
   for (const plan of ranked) {
@@ -85,22 +142,21 @@ function drawChart() {
     const link = element("a", "chart-grid");
     const id = "plan-" + plans.indexOf(plan);
     link.href = "#" + id;
+    const brand = brands.get(plan.provider);
+    if (brand) link.style.setProperty("--provider", brand[1]);
     const hasEstimate = plan.tokensPer5Best > 0;
     link.title = hasEstimate
-      ? `Worst case ${plan.tokensPer5Worst.toLocaleString("en-US")}, best case ${plan.tokensPer5Best.toLocaleString("en-US")} tokens per $5. View details.`
-      : "Tokens per $5 unavailable. View details.";
-    link.addEventListener("click", () => {
-      if (!$(id)) {
-        $("search").value = "";
-        drawTable();
-      }
-    });
+      ? `Worst case ${(plan.tokensPer5Worst * multiplier).toLocaleString("en-US")}, best case ${(plan.tokensPer5Best * multiplier).toLocaleString("en-US")} tokens per ${price(5 * multiplier)}. View details.`
+      : "No estimate available. View details.";
+    link.addEventListener("click", () => revealPlan(id));
     const label = planLabel(plan);
     label.lastElementChild.append(element("span", "chart-models", modelSummary(plan.models)));
     const position = element("span", "rank", hasEstimate ? String(++rank).padStart(2, "0") : "—");
     if (!hasEstimate) position.setAttribute("aria-hidden", "true");
-    label.prepend(position);
+    const monthly = element("span", "monthly", price(plan.pricePerMonth));
+    monthly.append(element("span", "unit", "/mo"));
     const track = element("span", "track");
+    track.setAttribute("aria-hidden", "true");
     const range = element("span", "range extension");
     const solid = element("span", "solid");
     range.style.width = (plan.tokensPer5Best / max * 100) + "%";
@@ -111,7 +167,7 @@ function drawChart() {
     const best = element("span", "best", tokenEstimate(plan.tokensPer5Best));
     worst.prepend(element("span", "sr", "Worst case "));
     best.prepend(element("span", "sr", "Best case "));
-    link.append(label, track, worst, best);
+    link.append(position, label, monthly, track, worst, best);
     item.append(link);
     $("bars").append(item);
   }
@@ -120,13 +176,18 @@ function drawChart() {
 const fields = [
   ["name", "Plan"],
   ["pricePerMonth", "Monthly", price],
-  ["weeklyCap", "Weekly cap"],
-  ["tps", "TPS"],
+  ["tokensPer5Worst", "Worst case", tokenEstimate],
+  ["tokensPer5Best", "Best case", tokenEstimate],
   ["models", "Models", modelSummary],
   ["yearlyDiscount", "Yearly discount"],
-  ["notes", "Notes"],
   ["lastChecked", "Last checked", date],
   ["source", "Source"]
+];
+
+const extraFields = [
+  ["weeklyCap", "Usage limits"],
+  ["tps", "Speed (TPS)"],
+  ["notes", "Notes"]
 ];
 
 function changeSort(key) {
@@ -150,8 +211,7 @@ function initTable() {
     }
     $("columns").append(th);
   }
-  $("table-sort").add(new Option("Worst case", "tokensPer5Worst"));
-  $("table-sort").add(new Option("Best case", "tokensPer5Best"));
+  for (const [key, label] of extraFields) $("table-sort").add(new Option(label, key));
   $("table-sort").addEventListener("change", event => changeSort(event.target.value));
   $("direction").addEventListener("click", () => changeSort(tableSort.key));
   $("search").addEventListener("input", drawTable);
@@ -162,15 +222,54 @@ function initTable() {
   });
 }
 
+function revealPlan(id) {
+  if (!$(id)) {
+    $("search").value = "";
+    drawTable();
+  }
+  const button = $(id)?.querySelector(".expand");
+  if (button?.getAttribute("aria-expanded") === "false") button.click();
+}
+
+function setExpanded(row, button, plan, expanded) {
+  button.setAttribute("aria-expanded", String(expanded));
+  if (!expanded) {
+    $(row.id + "-info").remove();
+    return;
+  }
+  const info = element("tr", "more");
+  info.id = row.id + "-info";
+  const cell = element("td");
+  cell.colSpan = fields.length;
+  const list = element("dl");
+  for (const [key, label] of extraFields) {
+    const group = element("div", key);
+    group.append(element("dt", "", label), element("dd", "", plan[key] || "—"));
+    list.append(group);
+  }
+  cell.append(list);
+  info.append(cell);
+  row.after(info);
+}
+
 function drawTable() {
   const query = $("search").value.trim().toLowerCase();
-  const visible = plans.filter(plan => [
-    plan.provider, tokenEstimate(plan.tokensPer5Worst), tokenEstimate(plan.tokensPer5Best),
-    ...fields.map(([key, , format]) => {
-      if (key === "models") return plan.models.join(", ");
-      return format ? format(plan[key]) : plan[key];
-    })
-  ].join(" ").toLowerCase().includes(query));
+  const matches = values => values.join(" ").toLowerCase().includes(query);
+  const inNotes = new Set();
+  const visible = plans.filter(plan => {
+    if (matches([
+      plan.provider,
+      ...fields.map(([key, , format]) => {
+        if (key === "models") return plan.models.join(", ");
+        return format ? format(plan[key]) : plan[key];
+      })
+    ])) return true;
+    if (matches(extraFields.map(([key]) => plan[key]))) {
+      inNotes.add(plan);
+      return true;
+    }
+    return false;
+  });
   const { key, descending } = tableSort;
   for (const th of $("columns").children) {
     if (th.className === key) th.setAttribute("aria-sort", descending ? "descending" : "ascending");
@@ -185,15 +284,23 @@ function drawTable() {
     const row = document.createElement("tr");
     row.id = "plan-" + plans.indexOf(plan);
     row.tabIndex = -1;
+    const button = element("button", "expand");
+    button.type = "button";
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>';
+    button.append(planLabel(plan), element("span", "sr", " usage limits, speed and notes"));
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      if (open) expandedPlans.add(plan);
+      else expandedPlans.delete(plan);
+      setExpanded(row, button, plan, open);
+    });
     for (const [key, label, format] of fields) {
       const cell = element(key === "name" ? "th" : "td", key);
       cell.dataset.label = label;
       if (key === "name") {
         cell.scope = "row";
-        const estimate = plan.tokensPer5Best > 0
-          ? `${tokenEstimate(plan.tokensPer5Worst)} – ${tokenEstimate(plan.tokensPer5Best)} per $5`
-          : "N/A";
-        cell.append(planLabel(plan), element("span", "values", estimate));
+        cell.append(button);
       } else if (key === "source" && /^https?:\/\//i.test(plan.source)) {
         const link = element("a", "source-link", "Source");
         link.href = plan.source;
@@ -206,6 +313,9 @@ function drawTable() {
       row.append(cell);
     }
     $("rows").append(row);
+    if (inNotes.has(plan) || expandedPlans.has(plan)) {
+      setExpanded(row, button, plan, true);
+    }
   }
 }
 
@@ -233,23 +343,29 @@ async function init() {
     $("meta").replaceChildren(
       element("span", "", plans.length + " plans"),
       element("span", "", providers.size + " providers"),
-      element("span", "", "Last checked " + date(latest))
+      element("span", "", "Checked " + date(latest))
     );
     $("ranking").addEventListener("change", drawChart);
+    document.querySelector('a[href="#methodology"]').addEventListener("click", () => {
+      $("methodology").open = true;
+    });
     initTable();
-    drawChart();
-    drawTable();
+    document.querySelector(".units").addEventListener("change", updateUnit);
+    updateUnit();
     $("download").disabled = false;
     $("download").addEventListener("click", downloadCSV);
     $("rankings").hidden = $("plans").hidden = false;
-    if (location.hash) $(location.hash.slice(1))?.scrollIntoView();
+    const target = location.hash.slice(1);
+    if (target === "methodology") $("methodology").open = true;
+    if (/^plan-\d+$/.test(target)) revealPlan(target);
+    if (target) $(target)?.scrollIntoView();
   } catch (error) {
     console.error(error);
     $("meta").textContent = "Plans unavailable";
     $("error").hidden = false;
     $("error").textContent = location.protocol === "file:"
       ? "Open the site through a local static server so the browser can load data.json."
-      : "Couldn’t load the plan data. Check data.json and reload the page.";
+      : "We couldn’t load the plans. Reload the page to try again.";
   }
 }
 

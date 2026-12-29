@@ -34,7 +34,9 @@ A “How we calculate this” link sits beside the chart hint and mobile key. It
 
 Long model lists would more than double the height of many chart rows. Readers can turn on Show models in the chart. The table always shows the summary. Both put DeepSeek V4.1 Flash 1214 first when listed, followed by up to two other models and a +N more count. The CSV preserves every model in its original order.
 
-The opening question states the full-use assumption. The methodology explains the calculation in dollars and gives the reason for each disputed or revised estimate. The chart’s mix percentages remain unpublished. The plan notes retain the original wording and units, including the provisional flags for the two lower OpenDesign Ultra tiers.
+The opening question states the full-use assumption. The methodology explains the calculation in dollars and gives the reason for each disputed or revised estimate. The chart’s mix percentages remain unpublished.
+
+Plan detail text is trimmed in `data.json` to decision-relevant facts (usage limits ≤160 chars, notes ≤180, yearly discount ≤35). On provider pages the notes render as a highlighted point list — the catch first, then highlights such as a reduced context window or req/concurrency caps, split on `;` — and the “Limits and speed” disclosure shows usage limits, speed and yearly discount with no duplicated notes. Speed renders two labelled lines, `Official` and `Reported`, each ≤80 chars (numbers only, each tagged marketing/user report/live status where applicable), and is omitted entirely when neither exists (19 of 35 plans). OpenDesign’s higher tiers inherit the Go tier’s user-reported speed. The CSV exports `tpsOfficial` and `tpsReported` instead of the former single `tps` column. Full audit text remains in `research/`; the provisional flags for the two lower OpenDesign Ultra tiers remain in their notes.
 
 ## Responsive layout and access
 

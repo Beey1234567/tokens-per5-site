@@ -5,16 +5,17 @@
     "pricePerMonth": 20,
     "tokensPer5Worst": 7500000000.0,
     "tokensPer5Best": 7500000000.0,
-    "weeklyCap": "1B tokens/day (resets 00:00 UTC, no rollover; 30B tokens per 30-day pass at full daily use); 40 req/min; 30 concurrent; no separate weekly cap",
-    "tps": "Full speed (x-qos: full); live 24h ~149 tok/s, TTFT p50 ~8s / p95 ~51s (2026-12-28); 198K in / 64K out",
+    "weeklyCap": "1B tokens/day, resets 00:00 UTC, no rollover (30B/30d max)",
+    "tpsOfficial": "",
+    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
-    "yearlyDiscount": "none currently offered",
+    "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $20 headline is crypto-only (USDC/USDT; card $25, PayPal $26.49) for 1B tokens/day expiring 00:00 UTC, no rollover. No ZDR: requests kept up to 90 days in encrypted backups and used for training datasets shared with third parties (deletion does not remove records); one account per person. Quantization not stated ('real DeepSeek V4.1 Flash 1214, no model swaps'); hosting OVHcloud Canada / Backblaze US. Official brand spelling: 100milionseek (single 'l'). Creem intro $2/7 days then $25/mo; downgrade/pause not stated; bonus/event tokens excluded."
+    "notes": "Crypto-only $20 (card $25, PayPal $26.49); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 40 req/min · 30 concurrent"
   },
   {
     "name": "100millionseek Builder",
@@ -22,16 +23,17 @@
     "pricePerMonth": 9,
     "tokensPer5Worst": 6670000000.0,
     "tokensPer5Best": 6670000000.0,
-    "weeklyCap": "400M tokens/day (resets 00:00 UTC, no rollover; 12B tokens per 30-day pass at full daily use); 20 req/min; 15 concurrent; no separate weekly cap",
-    "tps": "Full speed (x-qos: full); live 24h ~149 tok/s, TTFT p50 ~8s / p95 ~51s (2026-12-28); 198K in / 64K out",
+    "weeklyCap": "400M tokens/day, resets 00:00 UTC, no rollover (12B/30d max)",
+    "tpsOfficial": "",
+    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
-    "yearlyDiscount": "none currently offered",
+    "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $9 headline is crypto-only (USDC/USDT; card $11, PayPal $11.89) for 400M tokens/day expiring 00:00 UTC, no rollover. No ZDR: requests kept up to 90 days in encrypted backups and used for training datasets shared with third parties (deletion does not remove records); one account per person. Quantization not stated ('real DeepSeek V4.1 Flash 1214, no model swaps'); hosting OVHcloud Canada / Backblaze US. Official brand spelling: 100milionseek (single 'l'). Creem intro $2/7 days then $11/mo; downgrade/pause not stated; bonus/event tokens excluded."
+    "notes": "Crypto-only $9 (card $11, PayPal $11.89); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 20 req/min · 15 concurrent"
   },
   {
     "name": "100millionseek Starter",
@@ -39,16 +41,17 @@
     "pricePerMonth": 5,
     "tokensPer5Worst": 6000000000.0,
     "tokensPer5Best": 6000000000.0,
-    "weeklyCap": "200M tokens/day (resets 00:00 UTC, no rollover; 6B tokens per 30-day pass at full daily use); 10 req/min; 7 concurrent; no separate weekly cap",
-    "tps": "Full speed (x-qos: full); live 24h ~149 tok/s, TTFT p50 ~8s / p95 ~51s (2026-12-28); 198K in / 64K out",
+    "weeklyCap": "200M tokens/day, resets 00:00 UTC, no rollover (6B/30d max)",
+    "tpsOfficial": "",
+    "tpsReported": "~149 tok/s · TTFT p50 ~8s (live, Dec 28)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
-    "yearlyDiscount": "none currently offered",
+    "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $5 headline is crypto-only (USDC/USDT; card $7, PayPal $7.69) for 200M tokens/day expiring 00:00 UTC, no rollover. No ZDR: requests kept up to 90 days in encrypted backups and used for training datasets shared with third parties (deletion does not remove records); one account per person. Quantization not stated ('real DeepSeek V4.1 Flash 1214, no model swaps'); hosting OVHcloud Canada / Backblaze US. Official brand spelling: 100milionseek (single 'l'). Creem intro $2/7 days then $7/mo; downgrade/pause not stated; bonus/event tokens excluded."
+    "notes": "Crypto-only $5 (card $7, PayPal $7.69); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 10 req/min · 7 concurrent"
   },
   {
     "name": "RouterPlus Pass Max",
@@ -56,15 +59,16 @@
     "pricePerMonth": 50,
     "tokensPer5Worst": 4750000000.0,
     "tokensPer5Best": 4750000000.0,
-    "weeklyCap": "$1,500/mo of DeepSeek V4.1 Flash 1214 usage counted at DeepSeek peak list price at every hour (renews monthly, no rollover; no 5-hour or weekly cap); first 24h after first purchase or upgrade limited to 20% of newly bought allowance ($300; renewals exempt); 20 concurrent requests / 300 req/min / 30M tok/min; 32 MB max chat request; shared model capacity returns 429 with Retry-After",
-    "tps": "Not stated (no TPS/TTFT spec or speed SLA; Terms §8: 'Speed, capacity and availability can change... A pass has no service level agreement'); plan rate ceiling 30M tok/min, 300 req/min, 20 concurrent; 1,048,576-token context (1.04M), max output 393,216 in pass setup vs 944K in catalog",
+    "weeklyCap": "$1,500/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($300)",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $1,500/mo debited at DeepSeek peak price 24/7 (no off-peak upside), only 20% usable in first 24h after purchase/upgrade, no rollover, no speed SLA; batch requests, paid server tools and routing-policy keys use credit, not the Pass. Estimate: chart already peak-basis (implied ~$0.0316/M; peak Mon-Fri 01:00-04:00 & 06:00-10:00 UTC, half outside). ZDR on by default; quantization stated FP8 native + FP4 routed experts; operator EVO HQ Inc (Delaware, YC Fall 2026). Only Max on sale 2026-12-28."
+    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; FP8/FP4; 20 concurrent · 300 req/min"
   },
   {
     "name": "RouterPlus Pass Plus",
@@ -72,15 +76,16 @@
     "pricePerMonth": 10,
     "tokensPer5Worst": 4120000000.0,
     "tokensPer5Best": 4120000000.0,
-    "weeklyCap": "$260/mo of DeepSeek V4.1 Flash 1214 usage counted at DeepSeek peak list price at every hour (renews monthly, no rollover; no 5-hour or weekly cap); first 24h after first purchase or upgrade limited to 20% of newly bought allowance ($52; renewals exempt); 10 concurrent requests / 120 req/min / 12M tok/min; 32 MB max chat request; shared model capacity returns 429 with Retry-After",
-    "tps": "Not stated (no TPS/TTFT spec or speed SLA; Terms §8: 'Speed, capacity and availability can change... A pass has no service level agreement'); plan rate ceiling 12M tok/min, 120 req/min, 10 concurrent; 1,048,576-token context (1.04M), max output 393,216 in pass setup vs 944K in catalog",
+    "weeklyCap": "$260/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($52)",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $260/mo debited at DeepSeek peak price 24/7 (no off-peak upside), only 20% usable in first 24h after purchase/upgrade, no rollover, no speed SLA; batch requests, paid server tools and routing-policy keys use credit, not the Pass. Estimate: chart already peak-basis (implied ~$0.0316/M). ZDR on by default; quantization stated FP8 native + FP4 routed experts; operator EVO HQ Inc (Delaware, YC Fall 2026). New $10 purchases paused (waitlist) 2026-12-28."
+    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; new $10 buys paused (waitlist); 10 concurrent · 120 req/min"
   },
   {
     "name": "RouterPlus Pass",
@@ -88,15 +93,16 @@
     "pricePerMonth": 5,
     "tokensPer5Worst": 3960000000.0,
     "tokensPer5Best": 3960000000.0,
-    "weeklyCap": "$125/mo of DeepSeek V4.1 Flash 1214 usage counted at DeepSeek peak list price at every hour (renews monthly, no rollover; no 5-hour or weekly cap); first 24h after first purchase or upgrade limited to 20% of newly bought allowance ($25; renewals exempt); 5 concurrent requests / 60 req/min / 6M tok/min; 32 MB max chat request; shared model capacity returns 429 with Retry-After",
-    "tps": "Not stated (no TPS/TTFT spec or speed SLA; Terms §8: 'Speed, capacity and availability can change... A pass has no service level agreement'); plan rate ceiling 6M tok/min, 60 req/min, 5 concurrent; 1,048,576-token context (1.04M), max output 393,216 in pass setup vs 944K in catalog",
+    "weeklyCap": "$125/mo at DeepSeek peak price, no rollover; first 24h capped at 20% ($25)",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $125/mo debited at DeepSeek peak price 24/7 (no off-peak upside), only 20% usable in first 24h after purchase/upgrade, no rollover, no speed SLA; batch requests, paid server tools and routing-policy keys use credit, not the Pass. Estimate: chart already peak-basis (implied ~$0.0316/M). ZDR on by default; quantization stated FP8 native + FP4 routed experts; operator EVO HQ Inc (Delaware, YC Fall 2026). New $5 purchases paused (waitlist) 2026-12-28."
+    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; new $5 buys paused (waitlist); 5 concurrent · 60 req/min"
   },
   {
     "name": "Vercel Token Pass",
@@ -104,8 +110,9 @@
     "pricePerMonth": 5,
     "tokensPer5Worst": 3170000000,
     "tokensPer5Best": 3170000000,
-    "weeklyCap": "One shared monthly allowance across 9 featured models: $50 of DeepSeek V4.1 Flash / 1017 / 1214 usage at flat off-peak list prices ($0.15 input / $0.003 cached input / $0.60 output per 1M; equivalent to $100 at DeepSeek on-peak rates); fixed 5-hour window capped at 20% of monthly allowance (~$10 off-peak-list DeepSeek value per window), starts on first featured-model request when none active, resets 5h after start; allowance resets at start of billing period (Pro team billing period, first period prorated; Hobby monthly cycle from subscription date), unused expires with no rollover; no req/min or concurrency cap stated for Token Pass; billed per team, all members/keys/OIDC share one allowance and 5h window; multiple accounts/teams to bypass limits prohibited (cancellation without notice/refund)",
-    "tps": "Not stated — no official TPS, TTFT, req/min, or per-request throttling spec for Token Pass; static official policy is the fixed 5-hour window capped at 20% of monthly allowance on Token Pass ($5) only (Token Pass Plus has none) plus the hard monthly allowance cap (no fallback on Token Pass-scoped keys); DeepSeek V4.1 Flash 1214: 1,048,576-token (1M) context, up to 1,048,576 max output",
+    "weeklyCap": "$50/mo shared (9 models, off-peak rates), no rollover; 20% per fixed 5h window ($10)",
+    "tpsOfficial": "",
+    "tpsReported": "194–209 tok/s · TTFT 1.1–1.6s (user report)",
     "models": [
       "Kimi K3",
       "Kimi K3.1 Pro",
@@ -117,10 +124,10 @@
       "DeepSeek V4.1 Flash 1214",
       "Amazon Ergo 1.0"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://vercel.com/docs/ai-gateway/token-pass",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $5/team/mo buys $50 off-peak-list DeepSeek allowance (headline 'up to $100' is only the on-peak-rate equivalence), paced by a fixed 5-hour window at 20% (~$10/window); fast variants not covered; multi-account/team stacking banned (cancellation without notice/refund). Estimate: single flat off-peak value (implied ~$0.0158/M, bills at DeepSeek off-peak list 24/7). ZDR included on all Token Pass requests (provider-reported Wafer upstream, not selectable; no Audited ZDR claim for Wafer); quantization not stated; US/EU inference. No coding-agent/session-ID restriction stated. No annual option. Privacy: US ad-partner sharing may count as 'selling'/'sharing' with opt-out (under-16 sale/sharing barred); no coding-agent/session-ID restriction (Codex supports_websockets caveat)."
+    "notes": "$5/team buys $50 off-peak allowance ('$100' is peak-equivalent); fast variants excluded; multi-account banned; ZDR included"
   },
   {
     "name": "Mistral Vibe Pro",
@@ -128,16 +135,17 @@
     "pricePerMonth": 14.99,
     "tokensPer5Worst": 3170000000.0,
     "tokensPer5Best": 3170000000.0,
-    "weeklyCap": "Monthly Vibe allowance + separate monthly API allowance (Pro is included in both; no numeric token/dollar amounts published — 'More usage than Free'; FAQ says Flash answers 150/day on Pro though help says Flash Answers discontinued); Vibe usage also capped weekly (reset day/time not stated; CLI /usage shows reset); included usage renews monthly, unused rollover not stated; once exhausted access stops unless PAYG enabled with prepaid credits (optional monthly overage spending cap); API rate limits separate (RPS/TPM/tokens-per-month; spend groups <$100 / $100–$1,000 / $1,000+; per-model TPM table: DeepSeek 1214 770k/1.5M/3.1M, Mistral 5 Flash 350k/700k/3.4M, Mistral 5 Nano 410k/1M/5.9M); fair usage; one account per person, multi-accounting banned.",
-    "tps": "Not stated (no official TPS/TTFT/throttling numbers; card says 'Faster responses'; named models Mistral 5 Flash/Nano: 1M-token context, 256K max output per model docs; paid Vibe Code Web 100 sessions/day, 24h max session, 3h inactivity timeout)",
+    "weeklyCap": "Monthly Vibe + API allowances, amounts not published; weekly Vibe cap; PAYG optional",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
       "Mistral 5 Nano"
     ],
-    "yearlyDiscount": "20% (annual, documented; exact price derived)",
+    "yearlyDiscount": "20% (annual)",
     "source": "https://mistral.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Decision: Keep as $300 DeepSeek pool — $14.99/mo for $300/month API-equivalent usage within Vibe (CLI, IDE, web), DeepSeek available in Vibe pool; tokens/$5 3.17B at peak ruler ($100.07/$5 at ~$0.0316/M, worst=best, peak-debited). Must use Mistral's own Vibe harness/CLI for the Vibe pool (third-party usage counts toward API allowance per current docs). Historical tracker reports ($300 Vibe + $30 API; EU €255/€25) predate Dec 22 plan changes; 1214 Vibe eligibility unverified ('will add it'); live pricing still shows 1017; cache effectiveness in third-party clients measured far below OpenCode Go."
+    "notes": "Ranked on assumed $300 Vibe pool; needs Mistral's own Vibe harness; DeepSeek 1214 access unverified; no numeric allowance published"
   },
   {
     "name": "DeepRelay Base",
@@ -145,8 +153,9 @@
     "pricePerMonth": 0.99,
     "tokensPer5Worst": 2550000000.0,
     "tokensPer5Best": 2550000000.0,
-    "weeklyCap": "Monthly 500M weighted input + 50M weighted output tokens (separate buckets; reset each paid billing period; no rollover stated) + 100 web searches/mo; weekly caps 125M weighted input and 12.5M weighted output, independent, reset all at once every week on subscription-start weekday/time (UTC) and start fresh on renewal/upgrade; $100 per-period list-price backstop; past any cap calls continue at PAYG list rates while balance covers (429 only if balance empty).",
-    "tps": "Not stated (no official TPS/TTFT/throttling guarantee; 1,048,576-token context, 393,216 max output)",
+    "weeklyCap": "500M in + 50M out tokens/mo (separate buckets), weekly 125M/12.5M; past cap continues at PAYG rates",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash",
@@ -155,10 +164,10 @@
       "GLM 5.3 Flash",
       "GLM 5.4"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://deeprelay.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: split 500M input + 50M output monthly buckets (independent 125M/12.5M weekly caps), cached counts in full; chart 2.55B kept as workload estimate (at 1% output share both buckets normalize to ~2.55B/$5; joint ceiling 2.78B only at 9.09% output with both buckets exhausted). Past cap: PAYG list auto-continues ($100 backstop). Precision for 1214 officially 'unverified'. ZDR claimed/default for inference (web-search queries via Parallel outside ZDR). Operator Deeprelay, Inc. (Delaware; founders not named). $5 Reddit-post reward exists, excluded."
+    "notes": "Cached counts in full; chart keeps 2.55B workload estimate; precision 'unverified'; ZDR claimed (search queries outside ZDR)"
   },
   {
     "name": "DeepRelay Plus",
@@ -166,8 +175,9 @@
     "pricePerMonth": 4.99,
     "tokensPer5Worst": 2530000000.0,
     "tokensPer5Best": 2530000000.0,
-    "weeklyCap": "Monthly 2.5B weighted input + 250M weighted output tokens (separate buckets; reset each paid billing period; no rollover stated) + 500 web searches/mo; weekly caps 625M weighted input and 62.5M weighted output, independent, reset all at once every week on subscription-start weekday/time (UTC) and start fresh on renewal/upgrade; $500 per-period list-price backstop; past any cap calls continue at PAYG list rates while balance covers (429 only if balance empty).",
-    "tps": "Not stated (no official TPS/TTFT/throttling guarantee; 1,048,576-token context, 393,216 max output)",
+    "weeklyCap": "2.5B in + 250M out tokens/mo (separate buckets), weekly 625M/62.5M; past cap at PAYG rates",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash",
@@ -176,10 +186,10 @@
       "GLM 5.3 Flash",
       "GLM 5.4"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://deeprelay.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: split 2.5B input + 250M output monthly buckets (independent 625M/62.5M weekly caps), cached counts in full; chart 2.53B kept as workload estimate (at 1% output ~2.53B/$5; joint ceiling 2.76B only at 9.09% output with both buckets exhausted). Past cap: PAYG list auto-continues ($500 backstop). Precision for 1214 officially 'unverified'. ZDR claimed/default for inference (web-search queries via Parallel outside ZDR). Operator Deeprelay, Inc. (Delaware; founders not named)."
+    "notes": "Cached counts in full; chart keeps 2.53B workload estimate; precision 'unverified'; ZDR claimed (search queries outside ZDR)"
   },
   {
     "name": "OpenDesign Go",
@@ -187,8 +197,9 @@
     "pricePerMonth": 10,
     "tokensPer5Worst": 2212000000.0,
     "tokensPer5Best": 2212000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $140/mo at full monthly cap (official pricing table; exact $60 credit pool ÷ 0.42× = $142.86/mo; 173,333 requests/7d). Windows: $30/7d & $10/5h for standard Flash per help FAQ (stale 0.5× text), $55/7d & $18/5h for Eco; monthly table usage $140 for 1214. No rollover (periodic credits reset each cycle/window); 10 shared concurrent tasks per workspace; card headline Coding Plan max $220 is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue with slower first-token latency/throughput at peak; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS is unverified and excluded from tps).",
+    "weeklyCap": "$140/mo DeepSeek usage at full cap; $30/7d & $10/5h windows; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -209,10 +220,10 @@
       "Hunyuan 4 Flash",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "30% off first-year annual ($84)",
+    "yearlyDiscount": "30% off 1st yr ($84)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $140/mo DeepSeek usage is $60 pool / 0.42x multiplier (the '$220 headline' is Eco-benchmarked, not 1214); ranked on flat peak chart ruler at implied $0.03165/M (provider's own Coding-Agent-Turn example gives 470M/$5 — sensitivity in research file). Hosted credits work in OpenDesign app + Cloud API external agents; BYOK own-key is separate/free and doesn't consume credits; 300-400 TPS is user-claimed, not official. ZDR claimed by Router (upstream retains per its terms); quant claimed full/unquantized (claim only); hosting region not stated."
+    "notes": "$140 is $60 pool ÷ 0.42× ('$220' headline is Eco, not 1214); hosted credits only (BYOK separate); ZDR claimed; 10 concurrent tasks"
   },
   {
     "name": "Experiential Pro",
@@ -220,8 +231,9 @@
     "pricePerMonth": 20,
     "tokensPer5Worst": 1660000000,
     "tokensPer5Best": 1660000000,
-    "weeklyCap": "No weekly cap. Pro daily included allowance: 700 credits/day (= $7.00/day of catalog-priced usage at 1 credit = $0.01; pricing RSC dailyLimitUsd=7) shared across plan-free models and plan discounts (DeepSeek V4.1 Flash 1214 / DeepSeek Flash Latest 1214 are 100% off on Pro, free inside the daily allowance; included Uncensored models count 2x toward it), resets 00:00 UTC daily with no rollover. Separate monthly allotment: 1,000 credits/mo ($10) into credit balance; top-ups $1 per 100 credits; overflow past the daily allowance continues at list prices from credits if 'Keep going on credits' is enabled, otherwise included models pause until reset. Rate limits (Tier 2): 1,000 requests/min and 10M tokens/min (rolling 60s; cached input counts at most 1/10 token toward token windows); per-hour and per-day token windows not published publicly ('See account limits'), daily reset 00:00 UTC; every dispatch counts incl. failures; BYOK traffic not counted; 429 above caps.",
-    "tps": "Not stated (no official TPS, TTFT, or throttling spec for DeepSeek V4.1 Flash 1214; static official limits: 1,048,576-token / 1.05M total context window incl. 393,216 / 384K max output, 655,360 / 640K max input budget; no priority/Flex tier rates on this slug, service_tier_rates null)",
+    "weeklyCap": "700 credits/day ($7 catalog value), resets 00:00 UTC, no rollover; +1,000 credits/mo",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek Flash Latest (1214)",
       "DeepSeek V4.1 Flash 1214",
@@ -234,7 +246,7 @@
     "yearlyDiscount": "16.7% (annual $200)",
     "source": "https://www.experientiallabs.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: DeepSeek 'free' only inside hard 700 credits/day (~$7 catalog value, 00:00 UTC reset, no daily rollover; uncensored included models count 2x); chart 1.66B is headline-rung 30-day estimate at implied $0.0316/M (pure-rate range 43.8M-8.75B). Prompt capture ON by default for new orgs (Pro can turn off/require ZDR; paid content excluded from licensing unless opt-in). Rollover guidance conflicts across docs/ToS — daily allowance clearly expires. Quantization not stated; operator Resolute Labs AI (Delaware, SF)."
+    "notes": "DeepSeek 'free' only inside daily allowance; uncensored models count 2×; prompt capture on by default (Pro can require ZDR); 1,000 req/min"
   },
   {
     "name": "Token Harbor Agent",
@@ -242,8 +254,9 @@
     "pricePerMonth": 1.99,
     "tokensPer5Worst": 1590000000.0,
     "tokensPer5Best": 3180000000.0,
-    "weeklyCap": "$10 included usage per 4-week cycle, released as $2.50 every 7 days (4 equal 7-day windows); unused window allowance expires with no rollover; shared across all models covered by the Pass; Up to $20/mo at standard-price equivalent (1214 listed rate already includes 2x Boost, not additive) value on selected models (same shared allowance, not a second balance); separate rolling 7-day value-based free-model allowance runs alongside (excluded from chart); no req/min, req/hour or concurrency limit on paid accounts; 100 MB max request size",
-    "tps": "Not stated (no official TPS/TTFT spec for deepseek-v4.1-flash-1214); no req/min, req/hour or concurrency cap on paid Passes; 1,048,576 context window / 128,000 max output; Fast ($0.50/1M in, $2.00/1M out) and Ultrafast variants listed, with no off-peak price on Fast/Ultrafast",
+    "weeklyCap": "$10/mo usage, released $2.50 every 7 days, no rollover; no req/min cap",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -264,7 +277,7 @@
     "yearlyDiscount": "~16.7% (10 mo for 12)",
     "source": "https://tokenharbor.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $1.99 buys $10/mo usage ($2.50/7 days, no rollover) at 1214's temporary 2x promo rate (already includes Boost); chart 1.59-3.18B needs unpublished cache-heavy mix (off-peak 14:00-00:00 UTC) and is DISPUTED by an Agent Pass holder — vendor typical-request math implies ~0.30B worst/$5 (~5x below chart). Prices ex-tax; card payments temporarily unavailable 2026-12-28. No ZDR claimed; quantization not stated; operator TH TECHNOLOGY PTE. LTD. (Singapore). 14/30-day renewal grace; limits/models/Boost may change."
+    "notes": "DISPUTED by a holder — typical-request math ~0.30B/$5 (~5× below chart); 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
   {
     "name": "OpenKodo Pro",
@@ -272,8 +285,9 @@
     "pricePerMonth": 19.9,
     "tokensPer5Worst": 1590000000.0,
     "tokensPer5Best": 3180000000.0,
-    "weeklyCap": "$200/month API-value allowance for DeepSeek V4.1 Flash 1214 on Pro (official USD list price); 5-hour cap 10% ($20) and fixed 7-day cap 25% ($50), both in fixed blocks counted from billing-period start; 10% / 25% applies to the whole plan, mixing models splits proportionally; monthly allowance resets on renewal with no rollover; full $200 cap reachable only >=21 days into period; 140,000 req/5h, 300 req/min, 12 concurrency (20 annual), 20 API keys; 1:1 Wallet overflow has no 5h/7d caps",
-    "tps": "Marketing claim (not a spec): up to 200+ tok/s (static official /models CTA 'Start with $4.9 up to 200+ tok/s'); no per-model TPS, throttling or TTFT policy stated; 1M context, 393,216 max output",
+    "weeklyCap": "$200/mo API-value allowance; 10% per 5h & 25% per 7d (fixed blocks); no rollover",
+    "tpsOfficial": "Up to 200+ tok/s (marketing)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1017",
@@ -304,7 +318,7 @@
     "yearlyDiscount": "17% (annual)",
     "source": "https://openkodo.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $200/mo vendor-list-price budget (not raw tokens) with fixed-block 10% 5-hr / 25% 7-day caps from period start (min 21 days to spend full cap) and 2x weekday peak; headline needs cache-heavy mix off-peak (estimate, mix unpublished). Dec 26 lineup cut $250->$200 (chart matches new; grandfathered to renewal; stale pages show old). ZDR: OpenKodo keeps 0 days itself; 1214 upstream verified 0-day/Never trained, but Claude/GPT providers may retain abuse logs up to 30 days. Quantization not stated; legal entity/jurisdiction not stated (Singapore = GitHub profile only). Fast variant 4x fewer tokens/$5."
+    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21 days; 2× weekday peak; Fast variant 4× fewer tokens/$5; 300 req/min · 12 concurrent"
   },
   {
     "name": "OpenCode Go",
@@ -312,8 +326,9 @@
     "pricePerMonth": 10,
     "tokensPer5Worst": 1580000000.0,
     "tokensPer5Best": 3170000000.0,
-    "weeklyCap": "$100/mo API-value usage for DeepSeek V4.1 Flash 1214 (regular, non-Fast) on Go; 5-hr rolling = 20% ($20) starting at first use, weekly = 50% ($50) resetting Mon 00:00 UTC, monthly = 100% resetting each paid billing cycle; all 34 Go models share one allowance; no rollover",
-    "tps": "Not stated (live ~230 tok/s, 5m median 2026-12-28); 1M context",
+    "weeklyCap": "$100/mo API-value credits, shared by 34 models; 20% per 5h, 50% weekly; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "~230 tok/s (live, Dec 28)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -337,7 +352,7 @@
     "yearlyDiscount": "10% (12-month term)",
     "source": "https://opencode.ai/console/go",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $100/mo is API-value credits, not raw tokens — 2x weekday peak multiplier plus 20% 5-hr / 50% weekly gates, so headline tokens/$5 needs heavy caching off-peak. Estimate: chart tokens/$5 is mix-dependent (implied ~$0.0158/M off-peak, ~$0.0316/M peak; mix unpublished). Coding-agent lock-in: apps without x-opencode-session can't use Go models; usage limits may change. ZDR claimed (0 days) via DeepSeek agreement through 2026-12-31; DeepSeek requires Global region opt-in; quantization not stated. Fast variant ($20 cap at 2x prices, 10x fewer tokens) not in chart basis."
+    "notes": "API-value credits, not raw tokens; 2× weekday peak; needs coding-agent session header; ZDR claimed (0 days); Fast variant not in chart"
   },
   {
     "name": "Vercel Token Pass Plus",
@@ -345,8 +360,9 @@
     "pricePerMonth": 20,
     "tokensPer5Worst": 1580000000,
     "tokensPer5Best": 1580000000,
-    "weeklyCap": "One shared monthly allowance across 9 featured models: $100 of DeepSeek V4.1 Flash / 1017 / 1214 usage at flat off-peak list prices ($0.15 input / $0.003 cached input / $0.60 output per 1M; equivalent to $200 at DeepSeek on-peak rates); NO 5-hour window; allowance resets at start of billing period (Pro team billing period, first period prorated; Hobby monthly cycle from subscription date), unused expires with no rollover; no req/min or concurrency cap stated for Token Pass Plus; billed per team, all members/keys/OIDC share one allowance; multiple accounts/teams to bypass limits prohibited (cancellation without notice/refund)",
-    "tps": "Not stated — no official TPS, TTFT, req/min, or per-request throttling spec for Token Pass Plus; static official policy is NO 5-hour window and a hard monthly allowance cap (no fallback on Token Pass-scoped keys); DeepSeek V4.1 Flash 1214: 1,048,576-token (1M) context, up to 1,048,576 max output",
+    "weeklyCap": "$100/mo shared (9 models, off-peak rates), no rollover; no 5h window",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Kimi K3",
       "Kimi K3.1 Pro",
@@ -358,10 +374,10 @@
       "DeepSeek V4.1 Flash 1214",
       "Amazon Ergo 1.0"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://vercel.com/docs/ai-gateway/token-pass",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $20/team/mo buys $100 off-peak-list DeepSeek allowance (headline 'up to $200' is only the on-peak-rate equivalence), no 5-hour window, but half the tokens/$5 of the $5 tier; fast variants not covered; multi-account/team stacking banned. Estimate: single flat off-peak value (implied ~$0.0158/M). ZDR included on all Token Pass requests (provider-reported Wafer upstream, not selectable); quantization not stated; US/EU inference. No annual option. Privacy: US ad-partner sharing may count as 'selling'/'sharing' with opt-out (under-16 sale/sharing barred); no coding-agent/session-ID restriction (Codex supports_websockets caveat)."
+    "notes": "Half the tokens/$5 of the $5 tier; fast variants excluded; multi-account banned; ZDR included"
   },
   {
     "name": "Command Code GOAT",
@@ -369,8 +385,9 @@
     "pricePerMonth": 10,
     "tokensPer5Worst": 1580000000,
     "tokensPer5Best": 3170000000,
-    "weeklyCap": "$100/month credits for DeepSeek V4.1 Flash 1214 (latest) on GOAT (boosted per-model allowance within one shared GOAT credit pool); rolling 5-hour cap $20 (14 credits) and rolling 7-day cap $50 (35 credits), both starting at first request; monthly pool resets at start of billing cycle; unused subscription credits do not roll over; top-up credits roll over, never expire, exempt from windows and spent first when over a window; 4 free models capped at 1,000 requests/day/account (midnight UTC reset); no numeric req/min or req/day rate limit stated ('Standard' rate limits); one account per person (multi-accounting banned).",
-    "tps": "Not stated (no official TPS/TTFT or speed-throttling numbers; Fast labelled 'High throughput', Ultrafast 'Accelerated'; 1M context, output limit not stated)",
+    "weeklyCap": "$100/mo credits (shared pool); $20 per rolling 5h, $50 per rolling 7d; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Kimi K3.2 Flash",
       "Tencent Hy4.1 Flash",
@@ -462,10 +479,10 @@
       "Kimi K2.5",
       "MiniMax M2.5"
     ],
-    "yearlyDiscount": "None offered for GOAT",
+    "yearlyDiscount": "None",
     "source": "https://commandcode.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $10+fee (fee amount unpublished; +taxes) buys $100/mo boosted credits in a shared pool with $20/5-hr and $50/7-day rolling gates, 2x peak, and Terms disclaiming any ratio above 1:1 (boosted credits may be cut anytime); API requires session-ID header since 2026-12-23 (chat/responses/messages endpoints). Estimate: chart kept at implied $0.0316/M worst / $0.0158/M best (worst=peak inference). ZDR opt-in/off by default; ZDR-extra models meter at $20 default — whether DeepSeek 1214 is ZDR-included or extra is not stated (conditional ~0.32-0.63B/$5); x-cmd-zdr client-tools only. Fast $45 credits (2.15-11.85x fewer tokens), Ultrafast $10 credits (80x fewer off-peak). Quantization not stated."
+    "notes": "$10 + unpublished fee; 2× peak; boosted credits may be cut anytime (Terms disclaim >1:1); session-ID header required; ZDR off by default"
   },
   {
     "name": "Fireworks Nexus Pro",
@@ -473,8 +490,9 @@
     "pricePerMonth": 8,
     "tokensPer5Worst": 1580000000,
     "tokensPer5Best": 1580000000,
-    "weeklyCap": "$40/month included open-model usage (5x the $8 fee; dollar-metered at Fireworks public serverless list rates) plus a separate unpublished-dollar 5-hour session limit, shared across all open models Auto routes to; Max $120/mo + 3x session usage, Ultra $400/mo + 10x, Team $50/seat/mo; when either limit is hit Fireworks-model turns pause until reset; unused monthly usage does not carry over to the next billing period; opt-in additional usage billed in arrears and does not auto-renew.",
-    "tps": "Standard DeepSeek V4.1 Flash 1214: no official fixed TPS/TTFT spec stated. Ultra-fast 1214 (Preview) official Nexus site data lists '1,000-1,300 tok/s · faster still on coding' and the Pass page says 'Up to 1,200 tokens/sec' / 'Hard coding answers typically come back in 12 seconds with Ultra-fast vs 56 at standard speed' (marketing; docs: Ultra-fast aims 3-6x Standard output speed, up to 8x on agentic coding). 1214 Flex ~100 tok/s (Fireworks blog; Flex not in Nexus model catalog). Context 1,048,576 (Nexus homepage model card) / '1040k tokens' (model page); output limit not stated.",
+    "weeklyCap": "$40/mo open-model credit, no rollover; unpublished 5h session cap; opt-in PAYG overage",
+    "tpsOfficial": "Ultra-fast: 1,000–1,300 tok/s (marketing)",
+    "tpsReported": "Ultra-fast: >600 tok/s (user report)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1017",
@@ -493,10 +511,10 @@
       "GLM 5.3 Flash Ultra-fast",
       "Kimi K3.1 Pro Ultra-fast"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://docs.fireworks.ai/nexus/plans",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $40/mo dollar-metered usage shared across all open models Auto routes to, gated by unpublished 5-hour session cap + separate spend limits; chart 1.58B holds only for pinned Standard 1214 cache-heavy work — Ultra-fast (Preview) costs 2.5x (~0.63B/$5), Flex selectability on Nexus not documented. ZDR on by default (no toggle); Pro serving region not stated (US-only is an Enterprise option). Quantization not stated for 1214. Operator Fireworks.ai, Inc."
+    "notes": "Shared across all Auto-routed models; chart assumes pinned Standard 1214 — Ultra-fast costs 2.5× (~0.63B/$5); ZDR on by default"
   },
   {
     "name": "OpenDesign Go Plus",
@@ -504,8 +522,9 @@
     "pricePerMonth": 20,
     "tokensPer5Worst": 1501000000.0,
     "tokensPer5Best": 1501000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $190/mo at full monthly cap (official pricing table; exact $80 credit pool ÷ 0.42× = $190.48/mo; 231,190 requests/7d). Windows: $40/7d for standard Flash per help FAQ (no 5-hour window), $74/7d for Eco; monthly table usage $190 for 1214. No rollover (periodic credits reset each cycle/window); 20 shared concurrent tasks per workspace; card headline Coding Plan max $290 ($310 total incl. $20 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue with slower first-token latency/throughput at peak; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS is unverified and excluded from tps).",
+    "weeklyCap": "$190/mo DeepSeek usage at full cap; $40/7d window; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -566,10 +585,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "30% off first-year annual ($168)",
+    "yearlyDiscount": "30% off 1st yr ($168)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $190/mo DeepSeek usage is $80 pool / 0.42x; ranked on flat peak chart ruler (provider-example sensitivity 319M/$5 in research file). Hosted credits via OpenDesign app/Cloud API external agents; BYOK separate/free. 300-400 TPS user-claimed only. ZDR claimed by Router (upstream terms apply); hosting region not stated."
+    "notes": "$190 is $80 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 20 concurrent tasks"
   },
   {
     "name": "OpenKodo Lite",
@@ -577,8 +596,9 @@
     "pricePerMonth": 4.9,
     "tokensPer5Worst": 1290000000.0,
     "tokensPer5Best": 2580000000.0,
-    "weeklyCap": "$40/month API-value allowance for DeepSeek V4.1 Flash 1214 on Lite (official USD list price); 5-hour cap 10% ($4) and fixed 7-day cap 25% ($10), both in fixed blocks counted from billing-period start; 10% / 25% applies to the whole plan, mixing models splits proportionally; monthly allowance resets on renewal with no rollover; full $40 cap reachable only >=21 days into period; 30,000 req/5h, 60 req/min, 3 concurrency (5 annual), 5 API keys; 1:1 Wallet overflow has no 5h/7d caps",
-    "tps": "Marketing claim (not a spec): up to 200+ tok/s (static official /models CTA 'Start with $4.9 up to 200+ tok/s'); no per-model TPS, throttling or TTFT policy stated; 1M context, 393,216 max output",
+    "weeklyCap": "$40/mo API-value allowance; 10% per 5h & 25% per 7d (fixed blocks); no rollover",
+    "tpsOfficial": "Up to 200+ tok/s (marketing)",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1017",
@@ -595,7 +615,7 @@
     "yearlyDiscount": "17% (annual)",
     "source": "https://openkodo.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $40/mo vendor-list-price budget (not raw tokens) with fixed-block 10% 5-hr / 25% 7-day caps from period start (min 21 days to spend full cap) and 2x weekday peak; headline needs cache-heavy mix off-peak (estimate, mix unpublished). Dec 26 lineup cut $60->$40 (chart matches new; grandfathered to renewal; stale pages show old). ZDR: OpenKodo keeps 0 days itself; 1214 upstream verified 0-day/Never trained, but Claude/GPT providers may retain abuse logs up to 30 days. Quantization not stated; legal entity/jurisdiction not stated (Singapore = GitHub profile only). Fast variant 4x fewer tokens/$5."
+    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21 days; 2× weekday peak; Fast 4× fewer tokens/$5; 60 req/min · 3 concurrent"
   },
   {
     "name": "Token Harbor Office",
@@ -603,8 +623,9 @@
     "pricePerMonth": 9.99,
     "tokensPer5Worst": 1110000000.0,
     "tokensPer5Best": 2220000000.0,
-    "weeklyCap": "$35 included usage per 4-week cycle, released as $8.75 every 7 days (4 equal 7-day windows); unused window allowance expires with no rollover; shared across all models covered by the Pass; Up to $70/mo at standard-price equivalent (1214 listed rate already includes 2x Boost, not additive) value on selected models (same shared allowance, not a second balance); separate rolling 7-day value-based free-model allowance runs alongside (excluded from chart); no req/min, req/hour or concurrency limit on paid accounts; 100 MB max request size",
-    "tps": "Not stated (no official TPS/TTFT spec for deepseek-v4.1-flash-1214); no req/min, req/hour or concurrency cap on paid Passes; 1,048,576 context window / 128,000 max output; Fast ($0.50/1M in, $2.00/1M out) and Ultrafast variants listed, with no off-peak price on Fast/Ultrafast",
+    "weeklyCap": "$35/mo usage, released $8.75 every 7 days, no rollover; no req/min cap",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -641,7 +662,7 @@
     "yearlyDiscount": "~16.7% (10 mo for 12)",
     "source": "https://tokenharbor.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $9.99 buys $35/mo usage ($8.75/7 days, no rollover) at 1214's temporary 2x promo rate (already includes Boost); chart 1.11-2.22B is a mix-dependent estimate (off-peak 14:00-00:00 UTC) — vendor typical-request math implies ~0.21B worst/$5, well below chart (Agent tier disputed by a holder). Prices ex-tax; card payments temporarily unavailable 2026-12-28. No ZDR claimed; quantization not stated; operator TH TECHNOLOGY PTE. LTD. (Singapore)."
+    "notes": "Chart 1.11–2.22B is mix-dependent; typical-request math ~0.21B/$5; 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
   {
     "name": "Ozore Basic",
@@ -649,8 +670,9 @@
     "pricePerMonth": 10,
     "tokensPer5Worst": 880000000,
     "tokensPer5Best": 880000000,
-    "weeklyCap": "$20 in membership credits per month (2x the $10 fee; credits refresh to the full monthly amount and expire/do not roll over; spent before top-ups); $10 in credits per $5 spent at full cap; top-ups ($10 minimum; dashboard presets $10/$25/$50/$100; auto-recharge $20 when balance drops below $5) roll over and never expire; promo/referral credits are expiring and spent first; no per-request, req/min, daily or weekly request cap published for the current credit membership; free tier without membership = full list price (0% discount, free models need $10 minimum deposit); legacy $9/$18/$32/$50 request/token plans still live on /landing and /api/token-plan/plans are a different retired product.",
-    "tps": "Not stated (no official TPS, TTFT, throttling or rate-limit spec for the Ozore Basic credit membership; dashboard quick-start example config lists contextWindow 1,000,000 / maxTokens 16,384 for model 'auto'; legacy /landing claims 'no throttling' and 50K-135K context for retired plans only)",
+    "weeklyCap": "$20/mo credits (2× fee), expire monthly, no rollover; top-ups never expire",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "GPT-6 Astra Pro",
       "Claude Fable 5.1",
@@ -737,10 +759,10 @@
       "North Mini Code",
       "Ling 3.0 Flash"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://ozore.com/pricing-direct",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: 0.88B is DISPUTED/conditional — Ozore publishes NO cached-token rate, so chart value assumes external maker-list cached $0.003/M (at that assumption shared-ruler math gives ~0.89B/$5; Ozore own input/output rates alone give only 25.6-102.6M per $5). $20/mo credits expire monthly (top-ups never expire). ZDR is a $10/mo add-on on Basic, not default; current homepage no-train claim conflicts with legacy fair-use training text. Quantization not stated; operator JoeTec Networks Inc. (KY)."
+    "notes": "0.88B disputed/conditional — no published cached rate; own rates give only 25.6–102.6M/$5; ZDR is a paid add-on, not default"
   },
   {
     "name": "OpenCode Go Plus",
@@ -748,8 +770,9 @@
     "pricePerMonth": 40,
     "tokensPer5Worst": 790000000.0,
     "tokensPer5Best": 1580000000.0,
-    "weeklyCap": "$200/mo API-value usage for DeepSeek V4.1 Flash 1214 (regular, non-Fast) on Go Plus; 5-hr rolling = 20% ($40) starting at first use, weekly = 50% ($100) resetting Mon 00:00 UTC, monthly = 100% resetting each paid billing cycle; all 34 Go models share one allowance; no rollover",
-    "tps": "Not stated (shared Go live ~230 tok/s, 5m median 2026-12-28; no separate Go Plus telemetry); 1M context",
+    "weeklyCap": "$200/mo API-value credits, shared by 34 models; 20% per 5h, 50% weekly; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "~230 tok/s (live Go, Dec 28)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -773,7 +796,7 @@
     "yearlyDiscount": "10% (12-month term)",
     "source": "https://opencode.ai/console/go",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $200/mo API-value credits (2x Go allowance for 4x price = half the tokens/$5), 2x weekday peak multiplier, 20% 5-hr / 50% weekly gates; headline needs heavy caching off-peak. Estimate: chart tokens/$5 is mix-dependent (same implied rates as Go; mix unpublished). Coding-agent lock-in: apps without x-opencode-session can't use Go models; usage limits may change. ZDR claimed (0 days) via DeepSeek agreement through 2026-12-31; DeepSeek requires Global opt-in; quantization not stated; downgrade terms not stated (upgrades documented). Fast variant ($80 cap at 2x prices, 5x fewer tokens) not in chart basis."
+    "notes": "2× Go allowance at 4× price (half the tokens/$5); 2× weekday peak; coding-agent session header required; ZDR claimed (0 days)"
   },
   {
     "name": "OpenDesign Go Pro",
@@ -781,8 +804,9 @@
     "pricePerMonth": 100,
     "tokensPer5Worst": 671000000.0,
     "tokensPer5Best": 671000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $425/mo at full monthly cap (official pricing table; exact $180 credit pool ÷ 0.42× = $428.57/mo; 520,000 requests/7d). Windows: $90/7d per help FAQ, $107/7d per model-credits table (Eco-benchmarked); no 5-hour window; monthly table usage $425 for 1214. No rollover (periodic credits reset each cycle/window); 30 shared concurrent tasks per workspace; card headline Coding Plan max $660 ($780 total incl. $120 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; Year-End unlimited flagship mode on Pro uses the 'Standard queue' and may queue under fair use; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS unverified, excluded from tps).",
+    "weeklyCap": "$425/mo DeepSeek usage at full cap; $90/7d window; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -851,10 +875,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "30% off first-year annual ($840)",
+    "yearlyDiscount": "30% off 1st yr ($840)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $425/mo DeepSeek usage is $180 pool / 0.42x; ranked on flat peak chart ruler (provider-example sensitivity 143M/$5 in research file). Time-limited Year-End unlimited flagship benefit excluded from base calc. Hosted credits via app/Cloud API; BYOK separate/free. ZDR claimed (upstream terms apply); hosting region not stated."
+    "notes": "$425 is $180 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 30 concurrent tasks"
   },
   {
     "name": "OpenDesign Go Ultra ($400)",
@@ -862,8 +886,9 @@
     "pricePerMonth": 1000,
     "tokensPer5Worst": 601000000.0,
     "tokensPer5Best": 601000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $3,805/mo at full monthly cap (official pricing table/router table; exact $1600 credit pool ÷ 0.42× = $3,809.52/mo; 4,650,119 requests/7d). Windows: $1,500/7d (Eco-benchmarked official table; no 5-hour window); no published per-model 1214 weekly cap; monthly usage $3,805 for 1214 (router table). No rollover (periodic credits reset each cycle/window); 100 shared concurrent tasks per workspace; card headline Coding Plan max $6,000 ($8,000 total incl. $2,000 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; card lists 'Peak-time priority compute · lower latency' (Ultra: 'Priority peak compute & lower latency') and Year-End unlimited flagship mode uses the 'Fast queue' but may still queue under fair use; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS unverified, excluded from tps).",
+    "weeklyCap": "$3,805/mo DeepSeek usage at full cap; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -932,10 +957,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "60% off first-year annual sale ($4,800)",
+    "yearlyDiscount": "60% off 1st yr sale ($4,800)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $3,805/mo DeepSeek usage (Router calculator confirmed); ranked on flat peak chart ruler (provider-example sensitivity 128M/$5 in research file). Regular $1,000/mo (sale $600 first month; $400 label is annual-equivalent). Time-limited Year-End unlimited flagship benefit excluded from base calc."
+    "notes": "$3,805 = $1,600 pool ÷ 0.42×; $400 label is annual-equivalent (regular $1,000/mo); 100 concurrent tasks"
   },
   {
     "name": "Token Harbor Frontier",
@@ -943,8 +968,9 @@
     "pricePerMonth": 99,
     "tokensPer5Worst": 580000000.0,
     "tokensPer5Best": 1150000000.0,
-    "weeklyCap": "$180 included usage per 4-week cycle, released as $45 every 7 days (4 equal 7-day windows); unused window allowance expires with no rollover; shared across all models covered by the Pass; Up to $360/mo at standard-price equivalent (1214 listed rate already includes 2x Boost, not additive) value on selected models (same shared allowance, not a second balance); separate rolling 7-day value-based free-model allowance runs alongside (excluded from chart); no req/min, req/hour or concurrency limit on paid accounts; 100 MB max request size",
-    "tps": "Not stated (no official TPS/TTFT spec for deepseek-v4.1-flash-1214); no req/min, req/hour or concurrency cap on paid Passes; 1,048,576 context window / 128,000 max output; Fast ($0.50/1M in, $2.00/1M out) and Ultrafast variants listed, with no off-peak price on Fast/Ultrafast",
+    "weeklyCap": "$180/mo usage, released $45 every 7 days, no rollover; no req/min cap",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 (chart basis; 2x promo listed rate already includes boost, off-peak 14:00-00:00 UTC)",
       "DeepSeek V4.1 Flash 1214 Fast",
@@ -996,7 +1022,7 @@
     "yearlyDiscount": "~16.7% (10 mo for 12)",
     "source": "https://tokenharbor.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $99 buys $180/mo usage ($45/7 days, no rollover) at 1214's temporary 2x promo rate (already includes Boost); chart 0.58-1.15B is a mix-dependent estimate (off-peak 14:00-00:00 UTC) — vendor typical-request math implies ~0.11B worst/$5, well below chart (Agent tier disputed by a holder). Prices ex-tax; card payments temporarily unavailable 2026-12-28. No ZDR claimed; quantization not stated; operator TH TECHNOLOGY PTE. LTD. (Singapore)."
+    "notes": "Chart 0.58–1.15B is mix-dependent; typical-request math ~0.11B/$5; 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
   {
     "name": "OpenDesign Go Max",
@@ -1004,8 +1030,9 @@
     "pricePerMonth": 200,
     "tokensPer5Worst": 561000000.0,
     "tokensPer5Best": 561000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $710/mo at full monthly cap (official pricing table; exact $300 credit pool ÷ 0.42× = $714.29/mo; 866,666 requests/7d). Windows: $150/7d per help FAQ, $178/7d per model-credits table (Eco-benchmarked); no 5-hour window; monthly table usage $710 for 1214. No rollover (periodic credits reset each cycle/window); 50 shared concurrent tasks per workspace; card headline Coding Plan max $1,110 ($1,410 total incl. $300 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; card lists 'Peak-time priority compute · lower latency' (Ultra: 'Priority peak compute & lower latency') and Year-End unlimited flagship mode uses the 'Fast queue' but may still queue under fair use; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS unverified, excluded from tps).",
+    "weeklyCap": "$710/mo DeepSeek usage at full cap; $150/7d window; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -1074,10 +1101,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "30% off first-year annual ($1,680)",
+    "yearlyDiscount": "30% off 1st yr ($1,680)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $710/mo DeepSeek usage is $300 pool / 0.42x; ranked on flat peak chart ruler (provider-example sensitivity 119M/$5 in research file). Time-limited Year-End unlimited flagship benefit excluded from base calc. Hosted credits via app/Cloud API; BYOK separate/free. ZDR claimed (upstream terms apply); hosting region not stated."
+    "notes": "$710 is $300 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 50 concurrent tasks"
   },
   {
     "name": "OpenDesign Go Ultra ($300)",
@@ -1085,8 +1112,9 @@
     "pricePerMonth": 750,
     "tokensPer5Worst": 561000000.0,
     "tokensPer5Best": 561000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $2,665/mo at full monthly cap (official pricing table; 3,255,083 requests/7d). Windows: $1,050/7d (Eco-benchmarked official table; no 5-hour window); no published per-model 1214 weekly cap; monthly usage $2,665 for 1214 (official ultra_300 config). No rollover (periodic credits reset each cycle/window); 80 shared concurrent tasks per workspace; card headline Coding Plan max $4,200 ($5,400 total incl. $1,200 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; card lists 'Peak-time priority compute · lower latency' (Ultra: 'Priority peak compute & lower latency') and Year-End unlimited flagship mode uses the 'Fast queue' but may still queue under fair use; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS unverified, excluded from tps).",
+    "weeklyCap": "$2,665/mo DeepSeek usage at full cap; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -1155,10 +1183,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "60% off first-year annual sale ($3,600)",
+    "yearlyDiscount": "60% off 1st yr sale ($3,600)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "PROVISIONAL: $2,665/mo DeepSeek usage input unverified in audit re-fetch (plans.json blocked); ranked provisionally on flat peak chart ruler (provider-example sensitivity 119M/$5 in research file). Regular $750/mo (sale $450 first month; $300 label is annual-equivalent)."
+    "notes": "PROVISIONAL: usage input unverified; $300 label is annual-equivalent (regular $750/mo); 80 concurrent tasks"
   },
   {
     "name": "OpenDesign Go Ultra ($200)",
@@ -1166,8 +1194,9 @@
     "pricePerMonth": 500,
     "tokensPer5Worst": 501000000.0,
     "tokensPer5Best": 501000000.0,
-    "weeklyCap": "DeepSeek V4.1 Flash 1214 monthly usage $1,585/mo at full monthly cap (official pricing table; 1,937,549 requests/7d). Windows: $625/7d (Eco-benchmarked official table; no 5-hour window); no published per-model 1214 weekly cap; monthly usage $1,585 for 1214 (official ultra_200 config). No rollover (periodic credits reset each cycle/window); 60 shared concurrent tasks per workspace; card headline Coding Plan max $2,500 ($3,200 total incl. $700 Top Model Credits) is Eco-benchmarked, not the 1214 allowance.",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec for the plan; official FAQ says regular DeepSeek V4.1 Flash routes directly to the official API at standard priority, Eco is lower-priority queue; context 1.05M (1,048,576) tokens, max output 393,216, reasoning_effort default high, flat rate across full context; card lists 'Peak-time priority compute · lower latency' (Ultra: 'Priority peak compute & lower latency') and Year-End unlimited flagship mode uses the 'Fast queue' but may still queue under fair use; router site-wide marketing stat '2.2s Time to first token' is not a plan/DeepSeek 1214 guarantee; user-claimed 300–400 TPS unverified, excluded from tps).",
+    "weeklyCap": "$1,585/mo DeepSeek usage at full cap; no rollover",
+    "tpsOfficial": "",
+    "tpsReported": "300–400 tok/s (user report, Go tier)",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "Kimi K3.2 Flash",
@@ -1236,10 +1265,10 @@
       "Kling 4.5 Preview",
       "Hunyuan Hy4.1 Flash"
     ],
-    "yearlyDiscount": "60% off first-year annual sale ($2,400)",
+    "yearlyDiscount": "60% off 1st yr sale ($2,400)",
     "source": "https://open-design.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "PROVISIONAL: $1,585/mo DeepSeek usage input unverified in audit re-fetch (plans.json blocked); ranked provisionally on flat peak chart ruler (provider-example sensitivity 106M/$5 in research file). Regular $500/mo (sale $300 first month; $200 label is annual-equivalent). Three-Ultra regular prices from Router table; lower-two Ultra placements provisional alongside confirmed cards."
+    "notes": "PROVISIONAL: usage input unverified; $200 label is annual-equivalent (regular $500/mo); 60 concurrent tasks"
   },
   {
     "name": "Ollama Pro",
@@ -1247,8 +1276,9 @@
     "pricePerMonth": 20,
     "tokensPer5Worst": 480000000,
     "tokensPer5Best": 950000000,
-    "weeklyCap": "$60/month of usage credits (dollar-denominated; spent per token at model rates; resets monthly on subscription-start day including annual plans; unused included credits do NOT roll over; no 5-hour/session or weekly limits on current plans — legacy plans only had session+weekly limits; purchased credits drawn after included credits and expire 1 year after added; Pro concurrency = 3 concurrent requests (Max/Team 10), excess queued up to an unspecified fixed limit then rejected; no tokens/min or requests/day inference cap stated; balance/usage API endpoints capped at 10 req/min/user; email reminder at 90% of included monthly usage).",
-    "tps": "Not stated (no official TPS/TTFT numbers; pricing FAQ: 'Speed depends on model size, architecture, and hardware optimization. We target and monitor for low time-to-first-token and high throughput across all cloud models. Priority tiers with faster performance may be available in the future.'; Pro = 3 concurrent requests with queueing beyond the limit up to an unspecified fixed queue cap; DeepSeek V4.1 Flash 1214 context 1,048,576 tokens, max output not stated).",
+    "weeklyCap": "$60/mo usage credits, expire monthly, no rollover; purchased credits expire in 1 yr",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "deepseek-v4.1-flash:1214",
       "clef:27b",
@@ -1284,7 +1314,7 @@
     "yearlyDiscount": "16.7% (annual $200)",
     "source": "https://ollama.com/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $60/mo credits = only $15 of usage per $5 spent; halves at weekday 12:00-18:00 UTC peak rates; monthly expiry, no rollover of included credits (purchased credits expire in 1 year). Estimate: chart 0.48-0.95B at implied $0.0313/$0.0158/M (timing-and-mix inference). ZDR claimed/on by default for cloud (privacy qualifications for account/billing/support data); FP8 stated for 1214; hosting primarily US may spill Europe via NVIDIA Cloud Providers, upstream not selectable. Legacy session/weekly limits only for existing auto-renewing subscribers."
+    "notes": "Only $15 of usage per $5 spent; halves at weekday peak (12:00–18:00 UTC); ZDR on by default; 3 concurrent requests"
   },
   {
     "name": "Synthetic Go",
@@ -1292,8 +1322,9 @@
     "pricePerMonth": 9,
     "tokensPer5Worst": 450450451,
     "tokensPer5Best": 450450451,
-    "weeklyCap": "$2.10/week credit quota at plan-discounted token rates (monthlyized $9.00 = 30/7 × $2.10; official billing code weeklyCreditQuotaCents = round(700 × $9 / 30) = 210), shared across all 9 always-on models; official Go token calculator estimate for DeepSeek V4.1 Flash 1214 = 811M tokens/mo (810,810,811; ~189.2M/week) at 90% cached input / 9% uncached input / 1% output typical-usage mix (= $75/mo API-equivalent at usage-based list rates). Regenerates continuously at 2% of the weekly limit every 201.6 min (~202 min / 3.4 hr; 50 ticks = 7 days), capped at 100% (no rollover beyond full weekly quota); 'Synthetic only uses weekly limits... no additional five-hour or monthly limits.' Go: no free usage reset, no Fast mode, no Infinite mode, no priority access, no beta features; extra usage available at API pricing (spend cap not publicly stated; pricing RSC carries unrendered upToMonthlyUsageByPlan.go='90'); no req/min or per-request limit published (internal JS queuedChatConcurrency base 2 — not in published rate-limits docs, not a spec); embedding model free and excluded from quota; multi-account not addressed in ToS (account sharing prohibited).",
-    "tps": "Not stated (no official TPS/TTFT/throttling spec; Fast, Infinite & Priority excluded on Go; 512K context, 65,536 max output)",
+    "weeklyCap": "$2.10/week credit quota (~811M tokens/mo at 90/9/1 mix); regenerates to full weekly cap",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214",
       "GPT-OSS-120B",
@@ -1306,10 +1337,10 @@
       "Amazon Ergo Beta",
       "nomic-embed-text-v1.5 (embedding, free)"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://synthetic.new/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "REVISED from chart 1.32-2.64B/$5 (provably impossible: best case costs $14.26/mo even at 100% cached, exceeding the $9 quota). Catch: $9 buys only a $2.10/week credit bucket (~811M tokens/mo at Synthetic's 90/9/1 calculator mix = 450M/$5); no Fast/Infinite/free-reset/priority on Go. Ruler note: 0.450B uses Synthetic's 90/9/1 mix ($0.0222/M DeepSeek off-peak equivalent); under the chart's $0.0158/M ruler Go would be 0.535-0.629B/$5 flat — still far below chart. Flat rates, worst=best. No ZDR label (API no-store/no-training, UI chat retained); quant fp8 per API (lab-original unstated); US datacenters for 1214 per API."
+    "notes": "Revised down from chart 1.32–2.64B/$5 — only 450M/$5; no Fast/Infinite/priority on Go; 512K context"
   },
   {
     "name": "NanoGPT Pro",
@@ -1317,8 +1348,9 @@
     "pricePerMonth": 12,
     "tokensPer5Worst": 110000000,
     "tokensPer5Best": 110000000,
-    "weeklyCap": "60M input tokens/week shared across all included models (only input tokens count; cached input counts in full; output free on included models; 20 named models count 2x; DeepSeek V4.1 Flash 1214 counts 1x; resets Monday 00:00 UTC and does not reset on purchase/renewal/resume/billing; no rollover stated) + 100 free images/day on 4 image models (HiDream, Chroma, Z Image Turbo, Qwen Image; resets 00:00 UTC); API safety limits 16 in-flight requests and 60 requests/min (429 + Retry-After; optional overflow to balance); optional user-set daily input-token limit (0/empty = unlimited, resets midnight UTC).",
-    "tps": "Not stated (no official TPS/TTFT/speed-throttling spec; Auto latency/throughput listed N/A; API safety limits 16 in-flight & 60 req/min plus burst limiting; 1,048,576-token context, 393,216 max output)",
+    "weeklyCap": "60M input tokens/week (cached counts in full; output free), resets Mon 00:00 UTC",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "DeepSeek V4.1 Flash 1214 Uncensored Thinking",
       "DeepSeek V4.1 Flash 1214 Uncensored",
@@ -1607,10 +1639,10 @@
       "Z Image Turbo",
       "Qwen Image"
     ],
-    "yearlyDiscount": "None currently offered",
+    "yearlyDiscount": "None",
     "source": "https://nano-gpt.com/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Catch: $12 buys only a 60M-input-token weekly bucket (~0.11B/$5 at chart rounding; 107-110M by calendar conventions), cached counts in full, output free/excluded, personal non-commercial only, no upstream pinning on Pro (pinning = PAYG), default Auto can reach non-ZDR/mixed-precision routes unless ZDR-only routing opted in. 1214 counts 1x (20 named models count 2x). No official TPS/TTFT. Operator NanoGPT LLC (Delaware)."
+    "notes": "Only ~0.11B/$5; personal non-commercial only; no upstream pinning on Pro; Auto may reach non-ZDR routes — opt in to ZDR-only; 60 req/min"
   },
   {
     "name": "Mistral Vibe Free",
@@ -1618,8 +1650,9 @@
     "pricePerMonth": 0,
     "tokensPer5Worst": 0,
     "tokensPer5Best": 0,
-    "weeklyCap": "No weekly cap documented for Free (weekly Vibe limit documented on Pro and Max only). Monthly Vibe allowance only, no numeric amount published ('Limited messages and web searches', 'Limited coding sessions', 'Limited' libraries, task scheduling up to 5, 2 project folders); no API usage allowance (API calls fail HTTP 402 code 2314 unless PAYG with prepaid credits is enabled or upgrade to Pro/Max/Team); PAYG credits extension excluded on Free in pricing table; monthly allowance renews monthly (unused rollover not stated); no numeric req/min or req/day Vibe limits published; fair usage limits.",
-    "tps": "Not stated (no official TPS/TTFT/throttling numbers; Free has no speed label; named models Mistral 5 Flash/Nano: 1M-token context, 256K max output per model docs; Vibe Code Web Free: 2 sessions/day where enabled, 24h max session, 3h inactivity timeout)",
+    "weeklyCap": "Monthly Vibe allowance, amount not published; no API allowance (402 without PAYG)",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
       "Mistral 5 Nano"
@@ -1627,7 +1660,7 @@
     "yearlyDiscount": "None",
     "source": "https://mistral.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "N/A (tokens/$5 = 0 sentinel, not ranked): no DeepSeek 1214 token allowance published. Free = Vibe-only monthly allowance (amount not published; users report $10 Vibe tracker pool), no included API (402 without PAYG). Listed models are advertised examples (Mistral 5 Flash/Nano), not exhaustive entitlement. ZDR not available for Vibe Work/Chat; training by default unless opt-out."
+    "notes": "N/A — no DeepSeek 1214 allowance published; Vibe-only, no included API; training by default unless opt-out; no ZDR for Vibe"
   },
   {
     "name": "Mistral Vibe Max",
@@ -1635,8 +1668,9 @@
     "pricePerMonth": 74.99,
     "tokensPer5Worst": 0,
     "tokensPer5Best": 0,
-    "weeklyCap": "Monthly Vibe allowance + separate monthly API allowance, each 5x Pro's usage (no numeric token/dollar amounts published); Vibe usage also capped weekly (Pro & Max only per docs; reset day/time not stated); 'other limits, such as rate limits, are the same as Pro's' (API rate limit groups by last-30-day spend <$100 / $100–$1,000 / $1,000+; per-model TPM table: DeepSeek 1214 770k/1.5M/3.1M, Mistral 5 Flash 350k/700k/3.4M, Mistral 5 Nano 410k/1M/5.9M); included usage renews monthly, rollover not stated; PAYG optional with prepaid credits and monthly overage spending cap; fair usage; one account per person, multi-accounting banned.",
-    "tps": "Not stated (no official TPS/TTFT/throttling numbers; card says 'Faster responses and priority access at peak times'; other limits such as rate limits same as Pro; named models Mistral 5 Flash/Nano: 1M-token context, 256K max output per model docs)",
+    "weeklyCap": "Monthly Vibe + API allowances (5× Pro, amounts not published); weekly Vibe cap",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
       "Mistral 5 Nano"
@@ -1644,7 +1678,7 @@
     "yearlyDiscount": "Not documented",
     "source": "https://mistral.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "N/A (tokens/$5 = 0 sentinel, not ranked): docs say Max = 5x Pro usage in Vibe and API with no verified dollar base — do not infer $1,500 pool. No numeric allowance or listed DeepSeek 1214 Vibe model published; Dec 22 announcement reports 20% off annual Max (community post, not in core docs). ZDR not available for Vibe Work/Chat; training by default unless opt-out."
+    "notes": "N/A — no numeric allowance or listed DeepSeek 1214 model; do not infer a $1,500 pool; training by default unless opt-out"
   },
   {
     "name": "Mistral Vibe Team",
@@ -1652,15 +1686,16 @@
     "pricePerMonth": 24.99,
     "tokensPer5Worst": 0,
     "tokensPer5Best": 0,
-    "weeklyCap": "Per-user seat plan (min 2 users; pricing page shows $50/mo for 2 users, rounded; exact 2×$24.99=$49.98/mo). Monthly Vibe allowance + separate monthly API allowance ('Even higher limits', no numeric token/dollar amounts published); no weekly Vibe cap stated for Team (docs say weekly limit on Pro and Max only); FAQ says Flash answers 200/day on Team vs 150/day Pro though help says Flash Answers discontinued; included usage renews monthly, rollover not stated; PAYG optional with prepaid credits and monthly overage spending cap; API rate limits separate (RPS/TPM/tokens-per-month; spend groups <$100 / $100–$1,000 / $1,000+; per-model TPM table DeepSeek 1214 770k/1.5M/3.1M, Mistral 5 Flash 350k/700k/3.4M, Mistral 5 Nano 410k/1M/5.9M); fair usage; per-user seats, no sharing outside org.",
-    "tps": "Not stated (no official TPS/TTFT/throttling numbers; card says 'Even faster responses'; named models Mistral 5 Flash/Nano: 1M-token context, 256K max output per model docs; paid Vibe Code Web 100 sessions/day, 24h max session, 3h inactivity timeout)",
+    "weeklyCap": "Monthly Vibe + API allowances per seat, amounts not published; $24.99/user, min 2 seats",
+    "tpsOfficial": "",
+    "tpsReported": "",
     "models": [
       "Mistral 5 Flash",
       "Mistral 5 Nano"
     ],
-    "yearlyDiscount": "20% (annual, documented; exact price derived)",
+    "yearlyDiscount": "20% (annual)",
     "source": "https://mistral.ai/pricing/",
     "lastChecked": "2026-12-28",
-    "notes": "N/A (tokens/$5 = 0 sentinel, not ranked): $24.99/user/mo min 2 seats, 'even higher limits' with no numeric token/dollar allowance published and no listed DeepSeek 1214 Vibe model. Listed models are advertised examples only. ZDR not available for Vibe Work/Chat (Enterprise opted out of training by default; Team training opt-out applies)."
+    "notes": "N/A — no numeric allowance or listed DeepSeek 1214 model; training opt-out available; no ZDR for Vibe Work/Chat"
   }
 ]

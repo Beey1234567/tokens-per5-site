@@ -126,6 +126,34 @@ function element(tag, className = "", text = "") {
   return node;
 }
 
+// Speed as two labelled lines (official vs reported); null when neither exists.
+function speedLines(plan) {
+  const official = (plan.tpsOfficial || "").trim();
+  const reported = (plan.tpsReported || "").trim();
+  if (!official && !reported) return null;
+  const box = element("div", "speed-lines");
+  for (const [label, value] of [["Official", official], ["Reported", reported]]) {
+    const line = element("div", "speed-line");
+    line.append(element("span", "speed-label", label), element("span", "speed-value", value || "—"));
+    box.append(line);
+  }
+  return box;
+}
+
+// Catch highlights as a point list: first point is the catch, rest are key limits.
+function catchPoints(plan) {
+  const points = (plan.notes || "").split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
+  if (!points.length) return null;
+  const list = element("ul", "catch-points");
+  points.forEach((point, i) => {
+    const item = element("li", i === 0 ? "catch-first" : "");
+    if (i === 0) item.append(element("span", "catch-label", "Catch"));
+    item.append(document.createTextNode(point));
+    list.append(item);
+  });
+  return list;
+}
+
 function planLabel(plan, base = "") {
   const label = element("span", "plan-label");
   const [slug, color] = brands.get(plan.provider) || [];

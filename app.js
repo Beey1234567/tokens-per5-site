@@ -46,7 +46,10 @@ function sortValue(plan, key) {
     const match = value.match(/^([\d.]+)\s*([KMB])?\s*tokens$/i);
     if (match) return Number(match[1]) * ({ K: 1e3, M: 1e6, B: 1e9 }[match[2]?.toUpperCase()] || 1);
   }
-  if (key === "tps" && value !== "" && Number.isFinite(Number(value))) return Number(value);
+  if (key === "tps") {
+    const match = (plan.tpsOfficial || plan.tpsReported || "").replaceAll(",", "").match(/[\d.]+/);
+    return match ? Number(match[0]) : "";
+  }
   if (key === "yearlyDiscount" && value === "None") return "0%";
   return value;
 }
@@ -350,10 +353,24 @@ function setExpanded(row, button, plan, expanded) {
   const cell = element("td");
   cell.colSpan = fields.length;
   const list = element("dl");
-  for (const [key, label] of extraFields) {
-    const group = element("div", key);
-    group.append(element("dt", "", label), element("dd", "", plan[key] || "—"));
-    list.append(group);
+  const usage = element("div", "weeklyCap");
+  usage.append(element("dt", "", "Usage limits"), element("dd", "", plan.weeklyCap || "—"));
+  list.append(usage);
+  const speed = speedLines(plan);
+  if (speed) {
+    const speedGroup = element("div", "speed");
+    const speedValue = element("dd", "");
+    speedValue.append(speed);
+    speedGroup.append(element("dt", "", "Speed (TPS)"), speedValue);
+    list.append(speedGroup);
+  }
+  const points = catchPoints(plan);
+  if (points) {
+    const notesGroup = element("div", "notes");
+    const notesValue = element("dd", "");
+    notesValue.append(points);
+    notesGroup.append(element("dt", "", "Catch & highlights"), notesValue);
+    list.append(notesGroup);
   }
   cell.append(list);
   info.append(cell);
@@ -372,7 +389,7 @@ function drawTable() {
         return format ? format(plan[key]) : plan[key];
       })
     ])) return true;
-    if (matches(extraFields.map(([key]) => plan[key]))) {
+    if (matches([plan.weeklyCap, plan.tpsOfficial, plan.tpsReported, plan.notes])) {
       inNotes.add(plan);
       return true;
     }

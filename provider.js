@@ -151,45 +151,6 @@
     "Vercel": "Vercel Token Pass bills per team at flat DeepSeek off-peak list rates, with zero data retention included."
   };
 
-  // Reviewed caveat excerpt end-markers keyed by exact plan name.
-  // If a marker is missing or appears more than once in plan.notes, fall back to the full note.
-  const CAVEAT_END_MARKERS = {
-    "100millionseek Starter": "expiring 00:00 UTC, no rollover.",
-    "100millionseek Builder": "expiring 00:00 UTC, no rollover.",
-    "100millionseek Scale": "expiring 00:00 UTC, no rollover.",
-    "Command Code GOAT": "(chat/responses/messages endpoints).",
-    "DeepRelay Base": "both buckets exhausted).",
-    "DeepRelay Plus": "both buckets exhausted).",
-    "Experiential Pro": "(pure-rate range 43.8M-8.75B).",
-    "Fireworks Nexus Pro": "Flex selectability on Nexus not documented.",
-    "Mistral Vibe Free": "no included API (402 without PAYG).",
-    "Mistral Vibe Pro": "counts toward API allowance per current docs).",
-    "Mistral Vibe Team": "no listed DeepSeek 1214 Vibe model.",
-    "Mistral Vibe Max": "do not infer $1,500 pool.",
-    "NanoGPT Pro": "ZDR-only routing opted in.",
-    "Ollama Pro": "(purchased credits expire in 1 year).",
-    "OpenCode Go": "needs heavy caching off-peak.",
-    "OpenCode Go Plus": "needs heavy caching off-peak.",
-    "OpenDesign Go": "sensitivity in research file).",
-    "OpenDesign Go Plus": "319M/$5 in research file).",
-    "OpenDesign Go Pro": "143M/$5 in research file).",
-    "OpenDesign Go Max": "119M/$5 in research file).",
-    "OpenDesign Go Ultra ($200)": "$200 label is annual-equivalent).",
-    "OpenDesign Go Ultra ($300)": "$300 label is annual-equivalent).",
-    "OpenDesign Go Ultra ($400)": "$400 label is annual-equivalent).",
-    "OpenKodo Lite": "(estimate, mix unpublished).",
-    "OpenKodo Pro": "(estimate, mix unpublished).",
-    "Ozore Basic": "only 25.6-102.6M per $5).",
-    "RouterPlus Pass": "use credit, not the Pass.",
-    "RouterPlus Pass Plus": "use credit, not the Pass.",
-    "RouterPlus Pass Max": "use credit, not the Pass.",
-    "Synthetic Go": "no Fast/Infinite/free-reset/priority on Go.",
-    "Token Harbor Agent": "(~5x below chart).",
-    "Token Harbor Office": "(Agent tier disputed by a holder).",
-    "Token Harbor Frontier": "(Agent tier disputed by a holder).",
-    "Vercel Token Pass": "cancellation without notice/refund).",
-    "Vercel Token Pass Plus": "multi-account/team stacking banned."
-  };
 
   const PROVISIONAL_PLANS = new Set([
     "OpenDesign Go Ultra ($200)",
@@ -206,16 +167,6 @@
     "Mistral Vibe Max": "Docs say 5x Pro with no verified dollar base or listed 1214 allowance."
   };
 
-  function getCaveatExcerpt(plan) {
-    const note = plan.notes || "";
-    const marker = CAVEAT_END_MARKERS[plan.name];
-    if (!marker) return note;
-    const first = note.indexOf(marker);
-    if (first === -1) return note;
-    const second = note.indexOf(marker, first + 1);
-    if (second !== -1) return note;
-    return note.slice(0, first + marker.length);
-  }
 
   function resolveSlugFromPath() {
     const segments = location.pathname.split("/").filter(Boolean);
@@ -612,11 +563,9 @@
       article.append(metaRow);
       if (fullModelsBox) article.append(fullModelsBox);
 
-      // Short caveat excerpt
-      const excerpt = getCaveatExcerpt(plan);
-      if (excerpt) {
-        article.append(pvElement("p", "tier-caveat", excerpt));
-      }
+      // Catch highlights (point list, catch first)
+      const points = catchPoints(plan);
+      if (points) article.append(points);
 
       // Actions: Limits and notes + Copy plan link
       const tierActions = pvElement("div", "tier-actions");
@@ -625,7 +574,7 @@
       limitsBtn.type = "button";
       limitsBtn.setAttribute("aria-expanded", "false");
       limitsBtn.setAttribute("aria-controls", detailsId);
-      limitsBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>Limits and notes</span>';
+      limitsBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>Limits and speed</span>';
 
       const copyPlanBtn = pvElement("button", "copy-btn");
       copyPlanBtn.type = "button";
@@ -644,22 +593,21 @@
       details.hidden = true;
       const dl = pvElement("dl");
 
-      const dlFields = [
-        ["Usage limits", plan.weeklyCap || "Not stated", "detail-cap"],
-        ["Speed (TPS)", plan.tps || "Not stated", "detail-tps"],
-        ["Yearly discount", plan.yearlyDiscount || "Not stated", "detail-discount"],
-        ["Full notes", plan.notes || "Not stated", "detail-notes"]
-      ];
-      for (const [label, value, cls] of dlFields) {
+      const addField = (label, value, cls) => {
         const group = pvElement("div", cls);
         group.append(pvElement("dt", "", label), pvElement("dd", "", value));
-        if (cls === "detail-notes") {
-          const unitHint = pvElement("p", "notes-unit-inline", "Estimates in the notes are per $5.");
-          unitHint.hidden = true;
-          group.append(unitHint);
-        }
         dl.append(group);
+      };
+      addField("Usage limits", plan.weeklyCap || "Not stated", "detail-cap");
+      const speed = speedLines(plan);
+      if (speed) {
+        const speedGroup = pvElement("div", "detail-tps");
+        const speedValue = pvElement("dd", "");
+        speedValue.append(speed);
+        speedGroup.append(pvElement("dt", "", "Speed (TPS)"), speedValue);
+        dl.append(speedGroup);
       }
+      addField("Yearly discount", plan.yearlyDiscount || "None", "detail-discount");
       details.append(dl);
       article.append(details);
 
@@ -696,9 +644,6 @@
       heading.textContent = "Tokens per " + pvPrice(amount);
       const isPer10 = pvGetMultiplier() !== 1;
       notesUnitBanner.hidden = !isPer10;
-      for (const hint of document.querySelectorAll(".notes-unit-inline")) {
-        hint.hidden = !isPer10;
-      }
       for (const fn of estimateUpdaters) fn();
     }
 

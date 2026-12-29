@@ -36,25 +36,25 @@ const brands = new Map([
 // and optional hosting regions. Omit unverified fields.
 const providerLocations = new Map([
     ['100millionseek', { code: "CA", operator: "Canada (OVHcloud server hosting; upstream model provider not named)" }],
-    ['RouterPlus', { operator: "not stated" }],
+    ['RouterPlus', { operator: "Not stated" }],
     ['Vercel', { code: "US", operator: "US (Wafer endpoint for DeepSeek 1214; Token Pass also advertises US/EU)" }],
     ['Mistral Vibe', { operator: "EU (default; multiple EU zones) / US (US API endpoint optional)" }],
-    ['DeepRelay', { operator: "not stated" }],
-    ['OpenDesign', { operator: "not stated" }],
-    ['Experiential', { code: "US", operator: "US (servers; per-serving-rung location not stated)" }],
-    ['Token Harbor', { operator: "Malaysia / Singapore / US (varies by model; may also Indonesia, EU/EEA, other)" }],
-    ['OpenKodo', { operator: "not stated" }],
+    ['DeepRelay', { operator: "Not stated" }],
+    ['OpenDesign', { operator: "Not stated" }],
+    ['Experiential', { code: "US", operator: "US (servers; per-serving-rung / upstream provider location not stated)" }],
+    ['Token Harbor', { operator: "Malaysia / Singapore / US (varies by model; may also include Indonesia, EU/EEA, other)" }],
+    ['OpenKodo', { operator: "Not stated" }],
     ['OpenCode', { operator: "US / EU" }],
     ['Command Code', { operator: "US / EU / Singapore (open-source models)" }],
     ['Fireworks Nexus', { code: "US", operator: "US (only Nexus region)" }],
-    ['Ozore', { operator: "not stated" }],
+    ['Ozore', { operator: "Not stated" }],
     ['Ollama', { operator: "US (primarily) / Europe (additional capacity)" }],
-    ['Synthetic', { code: "US", operator: "US (DeepSeek 1214 datacenters; own GPUs North America/EU for other models)" }],
-    ['NanoGPT', { operator: "Varies by upstream (17 US, 3 EU, 4 global, 16 undisclosed, 4 other country routes)" }],
-    ['UnoRouter', { operator: "CN / US (DeepSeek 1214 provider groups)" }],
-    ['Openscale', { operator: "not stated" }],
-    ['xKiro', { operator: "not stated" }],
-    ['OMP Pass', { operator: "not stated" }]
+    ['Synthetic', { code: "US", operator: "US (DeepSeek 1214 data centers; own GPUs in North America/EU for other models)" }],
+    ['NanoGPT', { operator: "Varies by upstream provider (17 US, 3 EU, 4 global, 16 undisclosed, 4 other countries)" }],
+    ['UnoRouter', { operator: "China / US (DeepSeek 1214 provider groups)" }],
+    ['Openscale', { operator: "Not stated" }],
+    ['xKiro', { operator: "Not stated" }],
+    ['OMP Pass', { operator: "Not stated" }]
   ]);
 
 function hostLocation(provider) {

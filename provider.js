@@ -126,25 +126,25 @@
   // Factual provider-wide intros supported by data.json notes.
   const PROVIDER_INTROS = {
     "100millionseek": "Headline prices require crypto (USDC or USDT); card and PayPal cost more. Unused daily tokens expire at 00:00 UTC.",
-    "Command Code": "Zero data retention is opt-in, and whether DeepSeek 1214 counts as ZDR-included or extra is not stated.",
-    "DeepRelay": "DeepRelay splits monthly and weekly allowances into separate input and output buckets, and cached input counts in full.",
+    "Command Code": "Zero data retention (ZDR) is opt-in, and whether DeepSeek 1214 is included or costs extra is not stated.",
+    "DeepRelay": "DeepRelay splits monthly and weekly allowances into separate input and output buckets, and cached input tokens count in full.",
     "Experiential": "DeepSeek is included inside a 700-credit daily allowance that resets at 00:00 UTC with no rollover.",
-    "Fireworks Nexus": "Monthly usage is dollar-metered across all Auto-routed open models, with an unpublished 5-hour session cap.",
-    "Mistral Vibe": "Only Pro has a comparable estimate, based on an assumed $300 Vibe pool that requires Mistral's own harness. Free, Team and Max publish no numeric allowance.",
-    "NanoGPT": "NanoGPT Pro counts cached input in full against its weekly limit. Output doesn't count.",
+    "Fireworks Nexus": "Monthly usage is dollar-metered across all Auto-routed open models, with an unpublished 5-hour session limit.",
+    "Mistral Vibe": "Only Pro has a comparable estimate, based on an assumed $300 Vibe pool that requires Mistral's own CLI/harness. Free, Team and Max publish no numeric allowance.",
+    "NanoGPT": "NanoGPT Pro counts cached input tokens in full against its weekly limit. Output tokens do not count.",
     "Ollama": "Ollama Pro gives $60 in monthly usage credits that halve at weekday peak rates (12:00–18:00 UTC).",
-    "OpenCode": "OpenCode Go plans meter API-value credits with a 2x weekday peak multiplier and require a coding-agent session header.",
-    "OpenDesign": "All seven tiers are ranked on the peak chart rate. The $200, $300 and $400 Ultra names refer to annual equivalents; monthly prices are $500, $750 and $1,000.",
-    "OpenKodo": "OpenKodo meters a vendor-list-price budget with fixed 5-hour and 7-day caps from the start of each billing period.",
-    "Ozore": "Ozore Basic's estimate is disputed because Ozore does not publish a cached-token rate.",
+    "OpenCode": "OpenCode Go plans meter API-value credits with a 2× weekday peak multiplier and require a coding-agent session header.",
+    "OpenDesign": "All seven tiers are ranked on the peak chart rate. The $200, $300 and $400 Ultra names refer to annual-equivalent monthly prices; regular monthly prices are $500, $750 and $1,000.",
+    "OpenKodo": "OpenKodo meters a vendor-list-price budget (allowance) with fixed 5-hour and 7-day limits from the start of each billing period.",
+    "Ozore": "Ozore Basic's estimate is disputed because Ozore does not publish a cached input rate.",
     "RouterPlus": "RouterPlus debits all usage at DeepSeek peak rates 24/7, with 20% of a new pass usable in the first 24 hours.",
-    "Synthetic": "Synthetic Go's estimate was revised down from the original chart to match its $2.10 weekly credit quota.",
-    "Token Harbor": "Token Harbor releases its 4-week allowance in four 7-day windows at a temporary 2x promo rate for DeepSeek 1214.",
-    "Vercel": "Vercel Token Pass bills per team at flat DeepSeek off-peak list rates, with zero data retention included.",
-    "UnoRouter": "Subscription credit is delivered weekly and expires weekly; seller prices move, so tokens per $5 can change.",
-    "Openscale": "Unlimited tiers are Lite $29/mo (2 agents), Plus $59 (4), Pro $119 (8), and Crew $239 (16), all on DeepSeek V4.1 Flash with no token cap.",
-    "xKiro": "Paid plans include DeepSeek V4.1 Flash 1214; allowance windows reset every 5h, 7d and month.",
-    "OMP Pass": "One shared usage pool across four models; headline rates need a 3-month prepay."
+    "Synthetic": "Synthetic Go's estimate was revised down from the original chart to match its $2.10 weekly credit quota (allowance).",
+    "Token Harbor": "Token Harbor releases its 4-week allowance in four 7-day windows at a temporary 2× promotional rate for DeepSeek 1214.",
+    "Vercel": "Vercel Token Pass bills per team at flat DeepSeek off-peak list rates, with zero data retention (ZDR) included.",
+    "UnoRouter": "Subscription credit is delivered weekly and expires weekly with no carryover (no rollover); seller prices fluctuate, so tokens per $5 can change.",
+    "Openscale": "Unlimited tiers are Lite $29/month: 2 agents (concurrent), Plus $59/month: 4 agents (concurrent), Pro $119/month: 8 agents (concurrent), and Crew $239/month: 16 agents (concurrent), all on DeepSeek V4.1 Flash with no token limit.",
+    "xKiro": "Paid plans include DeepSeek V4.1 Flash 1214; usage limits reset every 5 hours, 7 days and month.",
+    "OMP Pass": "One shared usage pool across four models; headline rates require 3 months prepaid."
   };
 
 
@@ -160,7 +160,7 @@
   const NA_REASONS = {
     "Mistral Vibe Free": "No numeric token or dollar allowance published for DeepSeek 1214.",
     "Mistral Vibe Team": "No numeric allowance published; DeepSeek 1214 is not listed for Vibe.",
-    "Mistral Vibe Max": "Docs say 5x Pro with no verified dollar base or listed 1214 allowance.",
+    "Mistral Vibe Max": "Docs say 5× Pro with no verified dollar base or listed DeepSeek 1214 allowance.",
     "Openscale Unlimited": "Unlimited tokens, no finite tokens-per-$5 estimate.",
     "xKiro Free": "Free plan excludes DeepSeek V4.1 Flash 1214 (Premium)."
   };
@@ -452,7 +452,7 @@
       if (isNA && NA_REASONS[plan.name]) {
         estRow.append(pvElement("span", "estimate-note", NA_REASONS[plan.name]));
       } else if (plan.name === "Mistral Vibe Pro") {
-        estRow.append(pvElement("span", "estimate-note", "Assumes $300 Vibe pool for DeepSeek 1017; requires Mistral's own Vibe harness/CLI."));
+        estRow.append(pvElement("span", "estimate-note", "Assumes $300 Vibe pool for DeepSeek 1017; requires Mistral's own Vibe CLI/harness."));
       }
 
       estimateUpdaters.push(() => {

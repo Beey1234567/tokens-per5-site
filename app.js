@@ -306,7 +306,7 @@ const fields = [
 
 const extraFields = [
   ["weeklyCap", "Usage limits"],
-  ["tps", "Speed (TPS)"],
+  ["tps", "Speed (tokens/s)"],
   ["notes", "Notes"]
 ];
 

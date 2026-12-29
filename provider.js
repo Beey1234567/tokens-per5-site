@@ -516,7 +516,7 @@
       if (isNA && NA_REASONS[plan.name]) {
         estRow.append(pvElement("span", "estimate-note", NA_REASONS[plan.name]));
       } else if (plan.name === "Mistral Vibe Pro") {
-        estRow.append(pvElement("span", "estimate-note", "Assumes $300 Vibe pool; requires Mistral's own Vibe harness. DeepSeek 1214 access is unverified."));
+        estRow.append(pvElement("span", "estimate-note", "Assumes $300 Vibe pool for DeepSeek 1017; requires Mistral's own Vibe harness/CLI."));
       }
 
       estimateUpdaters.push(() => {

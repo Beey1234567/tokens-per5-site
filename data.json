@@ -16,7 +16,7 @@
     "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Crypto-only $20 (card $25, PayPal $26.49); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 40 req/min · 30 concurrent"
+    "notes": "Crypto-only $20 (card $25, PayPal $26.49); daily allowance expires; no ZDR (logs 90d, training); 198K context; 40 req/min · 30 concurrent; no cache report available"
   },
   {
     "name": "100millionseek Builder",
@@ -35,7 +35,7 @@
     "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Crypto-only $9 (card $11, PayPal $11.89); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 20 req/min · 15 concurrent"
+    "notes": "Crypto-only $9 (card $11, PayPal $11.89); daily allowance expires; no ZDR (logs 90d, training); 198K context; 20 req/min · 15 concurrent; no cache report available"
   },
   {
     "name": "100millionseek Starter",
@@ -54,7 +54,7 @@
     "yearlyDiscount": "None",
     "source": "https://100milionseek.top/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Crypto-only $5 (card $7, PayPal $7.69); daily allowance expires; no ZDR — logs kept 90d, used for training; 198K context; 10 req/min · 7 concurrent"
+    "notes": "Crypto-only $5 (card $7, PayPal $7.69); daily allowance expires; no ZDR (logs 90d, training); 198K context; 10 req/min · 7 concurrent; no cache report available"
   },
   {
     "name": "RouterPlus Pass Max",
@@ -72,7 +72,7 @@
     "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; FP8/FP4; 20 concurrent · 300 req/min"
+    "notes": "Peak 24/7, no off-peak; batch/server tools use credit not Pass; ZDR on; FP8/FP4; 20 concurrent · 300 req/min; single user report >99% cache hit (51-min session)"
   },
   {
     "name": "RouterPlus Pass Plus",
@@ -90,7 +90,7 @@
     "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; new $10 buys paused (waitlist); 10 concurrent · 120 req/min"
+    "notes": "Peak 24/7, no off-peak; batch/server tools use credit not Pass; ZDR on; $10 buys paused (waitlist); 10 concurrent · 120 req/min; single user report >99% cache hit (51-min session)"
   },
   {
     "name": "RouterPlus Pass",
@@ -108,7 +108,7 @@
     "yearlyDiscount": "None",
     "source": "https://app.routerplus.com/pass",
     "lastChecked": "2026-12-28",
-    "notes": "Peak price 24/7 — no off-peak upside; batch & server tools use credit, not Pass; ZDR on by default; new $5 buys paused (waitlist); 5 concurrent · 60 req/min"
+    "notes": "Peak 24/7, no off-peak; batch/server tools use credit not Pass; ZDR on; $5 buys paused (waitlist); 5 concurrent · 60 req/min; single user report >99% cache hit (51-min session)"
   },
   {
     "name": "Vercel Token Pass",
@@ -176,7 +176,7 @@
     "yearlyDiscount": "None",
     "source": "https://deeprelay.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Cached counts in full; chart keeps 2.55B workload estimate; precision 'unverified'; ZDR claimed (search queries outside ZDR)"
+    "notes": "Cached counts in full; 2.55B workload est; precision 'unverified'; ZDR claimed (search outside ZDR); users report ~90-99% cache hit (one measured 98% over 122.7M/124.9M input)"
   },
   {
     "name": "DeepRelay Plus",
@@ -199,7 +199,7 @@
     "yearlyDiscount": "None",
     "source": "https://deeprelay.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Cached counts in full; chart keeps 2.53B workload estimate; precision 'unverified'; ZDR claimed (search queries outside ZDR)"
+    "notes": "Cached counts in full; 2.53B workload est; precision 'unverified'; ZDR claimed (search outside ZDR); users report ~90-99% cache hit (one measured 98% over 122.7M/124.9M input)"
   },
   {
     "name": "OpenDesign Go",
@@ -332,7 +332,7 @@
     "yearlyDiscount": "17% (annual)",
     "source": "https://openkodo.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21 days; 2× weekday peak; Fast variant 4× fewer tokens/$5; 300 req/min · 12 concurrent"
+    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21d; 2× weekday peak; Fast 4× fewer tokens/$5; 300 req/min · 12 concurrent; users report ~96-99% cache hit (text coding)"
   },
   {
     "name": "OpenCode Go",
@@ -499,7 +499,7 @@
     "yearlyDiscount": "None",
     "source": "https://commandcode.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "$10 + unpublished fee; 2× peak; boosted credits may be cut anytime (Terms disclaim >1:1); session-ID header required; ZDR off by default"
+    "notes": "$10 + unpublished fee; 2× peak; boosted credits may be cut (Terms disclaim >1:1); session-ID header req'd; ZDR off by default; users report ~95-98% warm-cache hit; 0-8% collapses"
   },
   {
     "name": "Fireworks Nexus Pro",
@@ -635,7 +635,7 @@
     "yearlyDiscount": "17% (annual)",
     "source": "https://openkodo.ai/pricing",
     "lastChecked": "2026-12-28",
-    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21 days; 2× weekday peak; Fast 4× fewer tokens/$5; 60 req/min · 3 concurrent"
+    "notes": "Vendor list-price budget, not raw tokens; full cap needs ≥21d; 2× weekday peak; Fast 4× fewer tokens/$5; 60 req/min · 3 concurrent; users report ~96-99% cache hit (text coding)"
   },
   {
     "name": "Token Harbor Office",

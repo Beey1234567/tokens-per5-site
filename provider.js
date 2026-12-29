@@ -57,18 +57,6 @@
     if (text) node.textContent = text;
     return node;
   }
-  function pvModelSummary(models) {
-    if (typeof modelSummary === "function") return modelSummary(models);
-    const target = "DeepSeek V4.1 Flash 1214";
-    let featured = models.indexOf(target);
-    if (featured === -1) {
-      featured = models.findIndex(m => m.startsWith(target + " (") || m === "deepseek-v4.1-flash:1214");
-    }
-    const ordered = featured === -1 ? models : [models[featured], ...models.filter((_, i) => i !== featured)];
-    const names = ordered.slice(0, 3);
-    if (ordered.length > names.length) names.push("+" + (ordered.length - names.length) + " more");
-    return names.join(", ");
-  }
   function pvPlanFragment(plan) {
     if (typeof planFragment === "function") return planFragment(plan);
     let shortName = plan.name;
@@ -197,59 +185,6 @@
     return null;
   }
 
-  function announceStatus(message) {
-    const status = pv$("copy-status");
-    if (!status) return;
-    status.textContent = "";
-    requestAnimationFrame(() => {
-      status.textContent = message;
-    });
-  }
-
-  async function copyUrlWithFallback(url, label, button, container) {
-    const existingFallback = container.querySelector(".copy-fallback");
-    if (existingFallback) existingFallback.remove();
-
-    let copied = false;
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      try {
-        await navigator.clipboard.writeText(url);
-        copied = true;
-      } catch (_) {
-        copied = false;
-      }
-    }
-
-    if (copied) {
-      announceStatus("Copied link to " + label + ".");
-      const original = button.dataset.label || button.textContent;
-      button.dataset.label = original;
-      button.querySelector("span").textContent = "Copied";
-      button.focus();
-      setTimeout(() => {
-        const span = button.querySelector("span");
-        if (span) span.textContent = original;
-      }, 2000);
-      return;
-    }
-
-    const fallback = pvElement("div", "copy-fallback");
-    const inputId = "copy-input-" + Math.random().toString(36).slice(2, 8);
-    const lbl = pvElement("label", "", "Copy this link");
-    lbl.htmlFor = inputId;
-    const input = pvElement("input");
-    input.id = inputId;
-    input.type = "text";
-    input.readOnly = true;
-    input.value = url;
-    input.addEventListener("focus", () => input.select());
-    fallback.append(lbl, input);
-    container.append(fallback);
-    announceStatus("Clipboard unavailable. Select and copy the link shown.");
-    input.focus();
-    input.select();
-  }
-
   function buildProviderTile(providerName, slug, color) {
     const tile = pvElement("span", "provider-tile");
     tile.setAttribute("aria-hidden", "true");
@@ -348,7 +283,6 @@
     }
 
     const latestCheck = providerPlans.map(p => p.lastChecked).sort().pop();
-    const providerUrl = new URL("./", location.href).href;
 
     // Update hero header
     const heroSlot = pv$("provider-hero-content");
@@ -383,15 +317,7 @@
       const actions = pvElement("div", "provider-actions");
       const backTop = pvElement("a", "back-link", "Back to rankings");
       backTop.href = "../#rankings";
-      const copyProviderBtn = pvElement("button", "copy-btn");
-      copyProviderBtn.type = "button";
-      copyProviderBtn.dataset.label = "Copy provider link";
-      copyProviderBtn.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy provider link</span>';
-      copyProviderBtn.addEventListener("click", () => {
-        copyUrlWithFallback(providerUrl, providerName + " plans", copyProviderBtn, heroSlot);
-      });
-      actions.append(backTop, copyProviderBtn);
-
+      actions.append(backTop);
       top.append(idBlock, actions);
       heroSlot.replaceChildren(top);
     }
@@ -504,7 +430,7 @@
       } else {
         priceEl.append(pvElement("span", "price-sub", "/mo"));
       }
-      head.append(nameGroup, priceEl);
+      head.append(nameGroup, priceEl, pvElement("div", "tier-checked", "Checked " + pvDate(plan.lastChecked)));
       article.append(head);
 
       // Estimates
@@ -535,40 +461,6 @@
       });
       article.append(estRow);
 
-      // Models + source + date
-      const metaRow = pvElement("div", "tier-meta-row");
-      const modelsBox = pvElement("div", "tier-models");
-      modelsBox.append(
-        pvElement("span", "tier-models-label", "Models:"),
-        pvElement("span", "tier-models-summary", pvModelSummary(plan.models))
-      );
-
-      let fullModelsBox = null;
-      if (plan.models.length > 3) {
-        const moreBtn = pvElement("button", "models-expand-btn", "Show all " + plan.models.length + " models");
-        moreBtn.type = "button";
-        moreBtn.setAttribute("aria-expanded", "false");
-        moreBtn.setAttribute("aria-controls", frag + "-models");
-        fullModelsBox = pvElement("div", "tier-full-models", plan.models.join(", "));
-        fullModelsBox.id = frag + "-models";
-        fullModelsBox.hidden = true;
-        bindEscape(moreBtn, fullModelsBox);
-        moreBtn.addEventListener("click", () => {
-          const open = moreBtn.getAttribute("aria-expanded") !== "true";
-          moreBtn.setAttribute("aria-expanded", String(open));
-          fullModelsBox.hidden = !open;
-          moreBtn.textContent = open ? "Show fewer models" : "Show all " + plan.models.length + " models";
-        });
-        modelsBox.append(moreBtn);
-      }
-
-      const sourceRow = pvElement("div", "tier-source-row");
-      if (/^https?:\/\//i.test(plan.source)) {
-        sourceRow.append(sourceLink(plan));
-      }
-      sourceRow.append(pvElement("span", "", "Checked " + pvDate(plan.lastChecked)));
-
-      metaRow.append(modelsBox, sourceRow);
       const tierActions = pvElement("div", "tier-actions");
       const detailsId = frag + "-details";
       const limitsBtn = pvElement("button", "limits-toggle");
@@ -577,26 +469,17 @@
       limitsBtn.setAttribute("aria-controls", detailsId);
       limitsBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>Full plan details</span>';
 
-      const copyPlanBtn = pvElement("button", "copy-btn");
-      copyPlanBtn.type = "button";
-      copyPlanBtn.dataset.label = "Copy plan link";
-      copyPlanBtn.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy plan link</span>';
-      copyPlanBtn.addEventListener("click", () => {
-        copyUrlWithFallback(providerUrl + "#" + frag, plan.name, copyPlanBtn, article);
-      });
-
-      tierActions.append(limitsBtn, copyPlanBtn);
+      tierActions.append(limitsBtn, sourceLink(plan, true));
       article.append(tierActions);
 
       // Only collapse the facts. The catch stays in the same place in both states.
-      const panelContent = planDetails(plan);
+      const panelContent = planDetails(plan, { showSource: false });
       panelContent.classList.add("tier-details");
       const details = panelContent.querySelector(".plan-facts");
       details.id = detailsId;
       details.hidden = true;
       bindEscape(limitsBtn, panelContent);
-      article.append(panelContent, metaRow);
-      if (fullModelsBox) article.append(fullModelsBox);
+      article.append(panelContent);
 
       tierControls.set(frag, { toggle: limitsBtn, details, heading: h3, article });
       limitsBtn.addEventListener("click", () => {

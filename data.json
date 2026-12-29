@@ -14,7 +14,7 @@
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
     "yearlyDiscount": "None",
-    "source": "https://100milionseek.top/pricing",
+    "source": "https://100milionseek.top/pricing#passes",
     "lastChecked": "2026-12-28",
     "notes": "Crypto-only $20 (card $25, PayPal $26.49); daily allowance expires; no ZDR (logs 90d, training); 198K context; 40 req/min · 30 concurrent; no cache report available"
   },
@@ -33,7 +33,7 @@
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
     "yearlyDiscount": "None",
-    "source": "https://100milionseek.top/pricing",
+    "source": "https://100milionseek.top/pricing#passes",
     "lastChecked": "2026-12-28",
     "notes": "Crypto-only $9 (card $11, PayPal $11.89); daily allowance expires; no ZDR (logs 90d, training); 198K context; 20 req/min · 15 concurrent; no cache report available"
   },
@@ -52,7 +52,7 @@
       "JEV 1.13 (jev-1.13-free judge via /v1/systemone, 0.2x quota)"
     ],
     "yearlyDiscount": "None",
-    "source": "https://100milionseek.top/pricing",
+    "source": "https://100milionseek.top/pricing#passes",
     "lastChecked": "2026-12-28",
     "notes": "Crypto-only $5 (card $7, PayPal $7.69); daily allowance expires; no ZDR (logs 90d, training); 198K context; 10 req/min · 7 concurrent; no cache report available"
   },
@@ -132,7 +132,7 @@
       "Amazon Ergo 1.0"
     ],
     "yearlyDiscount": "None",
-    "source": "https://vercel.com/docs/ai-gateway/token-pass",
+    "source": "https://vercel.com/docs/ai-gateway/token-pass#plans-and-multipliers",
     "lastChecked": "2026-12-28",
     "notes": "$5/team buys $50 off-peak allowance ('$100' is peak-equivalent); fast variants excluded; multi-account banned; ZDR included"
   },
@@ -232,7 +232,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "30% off 1st yr ($84)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-go",
     "lastChecked": "2026-12-28",
     "notes": "$140 is $60 pool ÷ 0.42× ('$220' headline is Eco, not 1214); hosted credits only (BYOK separate); ZDR claimed; 10 concurrent tasks"
   },
@@ -256,7 +256,7 @@
       "Clef"
     ],
     "yearlyDiscount": "16.7% (annual $200)",
-    "source": "https://www.experientiallabs.ai/pricing",
+    "source": "https://www.experientiallabs.ai/pricing#plans",
     "lastChecked": "2026-12-28",
     "notes": "DeepSeek 'free' only inside daily allowance; uncensored models count 2×; prompt capture on by default (Pro can require ZDR); 1,000 req/min"
   },
@@ -288,7 +288,7 @@
       "DeepSeek V4.1 Flash 1017 Fast"
     ],
     "yearlyDiscount": "~16.7% (10 mo for 12)",
-    "source": "https://tokenharbor.ai/pricing",
+    "source": "https://tokenharbor.ai/pricing#agent-pass",
     "lastChecked": "2026-12-28",
     "notes": "DISPUTED by a holder — typical-request math ~0.30B/$5 (~5× below chart); 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
@@ -365,7 +365,7 @@
       "+17 other Go chat models (34 chat models total, incl. 2 free training contributor models, plus 5 decision & 3 embedding models at list price; all paid models share one allowance)"
     ],
     "yearlyDiscount": "10% (12-month term)",
-    "source": "https://opencode.ai/console/go",
+    "source": "https://opencode.ai/console/go#console-go-plan-go",
     "lastChecked": "2026-12-28",
     "notes": "API-value credits, not raw tokens; 2× weekday peak; needs coding-agent session header; ZDR claimed (0 days); Fast variant not in chart"
   },
@@ -391,7 +391,7 @@
       "Amazon Ergo 1.0"
     ],
     "yearlyDiscount": "None",
-    "source": "https://vercel.com/docs/ai-gateway/token-pass",
+    "source": "https://vercel.com/docs/ai-gateway/token-pass#plans-and-multipliers",
     "lastChecked": "2026-12-28",
     "notes": "Half the tokens/$5 of the $5 tier; fast variants excluded; multi-account banned; ZDR included"
   },
@@ -497,7 +497,7 @@
       "MiniMax M2.5"
     ],
     "yearlyDiscount": "None",
-    "source": "https://commandcode.ai/pricing",
+    "source": "https://commandcode.ai/pricing#pricing-plans",
     "lastChecked": "2026-12-28",
     "notes": "$10 + unpublished fee; 2× peak; boosted credits may be cut (Terms disclaim >1:1); session-ID header req'd; ZDR off by default; users report ~95-98% warm-cache hit; 0-8% collapses"
   },
@@ -530,7 +530,7 @@
       "Kimi K3.1 Pro Ultra-fast"
     ],
     "yearlyDiscount": "None",
-    "source": "https://docs.fireworks.ai/nexus/plans",
+    "source": "https://docs.fireworks.ai/nexus/plans#for-individuals",
     "lastChecked": "2026-12-28",
     "notes": "Shared across all Auto-routed models; chart assumes pinned Standard 1214 — Ultra-fast costs 2.5× (~0.63B/$5); ZDR on by default"
   },
@@ -605,7 +605,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "30% off 1st yr ($168)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-plus",
     "lastChecked": "2026-12-28",
     "notes": "$190 is $80 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 20 concurrent tasks"
   },
@@ -681,7 +681,7 @@
       "MiMo V2.6 Pro"
     ],
     "yearlyDiscount": "~16.7% (10 mo for 12)",
-    "source": "https://tokenharbor.ai/pricing",
+    "source": "https://tokenharbor.ai/pricing#office-pass",
     "lastChecked": "2026-12-28",
     "notes": "Chart 1.11–2.22B is mix-dependent; typical-request math ~0.21B/$5; 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
@@ -817,7 +817,7 @@
       "+17 other Go chat models (34 chat models total, incl. 2 free training contributor models, plus 5 decision & 3 embedding models at list price; all paid models share one allowance)"
     ],
     "yearlyDiscount": "10% (12-month term)",
-    "source": "https://opencode.ai/console/go",
+    "source": "https://opencode.ai/console/go#console-go-plan-go-plus",
     "lastChecked": "2026-12-28",
     "notes": "2× Go allowance at 4× price (half the tokens/$5); 2× weekday peak; coding-agent session header required; ZDR claimed (0 days)"
   },
@@ -900,7 +900,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "30% off 1st yr ($840)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-pro",
     "lastChecked": "2026-12-28",
     "notes": "$425 is $180 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 30 concurrent tasks"
   },
@@ -983,7 +983,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "60% off 1st yr sale ($4,800)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-ultra",
     "lastChecked": "2026-12-28",
     "notes": "$3,805 = $1,600 pool ÷ 0.42×; $400 label is annual-equivalent (regular $1,000/mo); 100 concurrent tasks"
   },
@@ -1046,7 +1046,7 @@
       "GPT-6.1 Terra"
     ],
     "yearlyDiscount": "~16.7% (10 mo for 12)",
-    "source": "https://tokenharbor.ai/pricing",
+    "source": "https://tokenharbor.ai/pricing#frontier-pass",
     "lastChecked": "2026-12-28",
     "notes": "Chart 0.58–1.15B is mix-dependent; typical-request math ~0.11B/$5; 2× promo rate temporary; card payments unavailable Dec 28; no ZDR"
   },
@@ -1129,7 +1129,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "30% off 1st yr ($1,680)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-max",
     "lastChecked": "2026-12-28",
     "notes": "$710 is $300 pool ÷ 0.42×; hosted credits only (BYOK separate); ZDR claimed; 50 concurrent tasks"
   },
@@ -1212,7 +1212,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "60% off 1st yr sale ($3,600)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-ultra",
     "lastChecked": "2026-12-28",
     "notes": "PROVISIONAL: usage input unverified; $300 label is annual-equivalent (regular $750/mo); 80 concurrent tasks"
   },
@@ -1295,7 +1295,7 @@
       "Hunyuan Hy4.1 Flash"
     ],
     "yearlyDiscount": "60% off 1st yr sale ($2,400)",
-    "source": "https://open-design.ai/pricing/",
+    "source": "https://open-design.ai/pricing/?interval=monthly#tier-title-ultra",
     "lastChecked": "2026-12-28",
     "notes": "PROVISIONAL: usage input unverified; $200 label is annual-equivalent (regular $500/mo); 60 concurrent tasks"
   },
@@ -1342,7 +1342,7 @@
       "gpt-oss:20b"
     ],
     "yearlyDiscount": "16.7% (annual $200)",
-    "source": "https://ollama.com/pricing",
+    "source": "https://ollama.com/pricing#pro",
     "lastChecked": "2026-12-28",
     "notes": "Only $15 of usage per $5 spent; halves at weekday peak (12:00–18:00 UTC); ZDR on by default; 3 concurrent requests"
   },
@@ -1672,7 +1672,7 @@
       "Qwen Image"
     ],
     "yearlyDiscount": "None",
-    "source": "https://nano-gpt.com/pricing",
+    "source": "https://nano-gpt.com/pricing#pricing-pro-details",
     "lastChecked": "2026-12-28",
     "notes": "Only ~0.11B/$5; personal non-commercial only; no upstream pinning on Pro; Auto may reach non-ZDR routes — opt in to ZDR-only; 60 req/min"
   },
@@ -1842,7 +1842,7 @@
       "DeepSeek V4.1 Flash 1214"
     ],
     "yearlyDiscount": "None",
-    "source": "https://openscale.so/unlimited",
+    "source": "https://openscale.so/unlimited#plans",
     "lastChecked": "2026-12-29",
     "notes": "Personal agents only, no apps/shared keys; 100 req/min · 10M tok/min rate limit; other models/fast mode excluded"
   },
@@ -1939,7 +1939,7 @@
       "Astra 6.3"
     ],
     "yearlyDiscount": "None",
-    "source": "https://pass.omp.sh/",
+    "source": "https://pass.omp.sh/#plan-t1",
     "lastChecked": "2026-12-29",
     "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
   },
@@ -1960,7 +1960,7 @@
       "Astra 6.3"
     ],
     "yearlyDiscount": "None",
-    "source": "https://pass.omp.sh/",
+    "source": "https://pass.omp.sh/#plan-t2",
     "lastChecked": "2026-12-29",
     "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
   },
@@ -1981,7 +1981,7 @@
       "Astra 6.3"
     ],
     "yearlyDiscount": "None",
-    "source": "https://pass.omp.sh/",
+    "source": "https://pass.omp.sh/#plan-t3",
     "lastChecked": "2026-12-29",
     "notes": "3-month prepay for headline rate; shared pool across all models; generic V4.1 Flash alias, 1214 not stated; training allowed unless opted out"
   }

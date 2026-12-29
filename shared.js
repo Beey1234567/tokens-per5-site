@@ -32,6 +32,47 @@ const brands = new Map([
   ["OMP Pass", ["omppass", "#9A3412"]]
 ]);
 
+// Key by provider name. Values contain operator (city, country), ISO alpha-2 code
+// and optional hosting regions. Omit unverified fields.
+const providerLocations = new Map([
+    ['100millionseek', { code: "CA", operator: "Canada (OVHcloud server hosting; upstream model provider not named)" }],
+    ['RouterPlus', { operator: "not stated" }],
+    ['Vercel', { code: "US", operator: "US (Wafer endpoint for DeepSeek 1214; Token Pass also advertises US/EU)" }],
+    ['Mistral Vibe', { operator: "EU (default; multiple EU zones) / US (US API endpoint optional)" }],
+    ['DeepRelay', { operator: "not stated" }],
+    ['OpenDesign', { operator: "not stated" }],
+    ['Experiential', { code: "US", operator: "US (servers; per-serving-rung location not stated)" }],
+    ['Token Harbor', { operator: "Malaysia / Singapore / US (varies by model; may also Indonesia, EU/EEA, other)" }],
+    ['OpenKodo', { operator: "not stated" }],
+    ['OpenCode', { operator: "US / EU" }],
+    ['Command Code', { operator: "US / EU / Singapore (open-source models)" }],
+    ['Fireworks Nexus', { code: "US", operator: "US (only Nexus region)" }],
+    ['Ozore', { operator: "not stated" }],
+    ['Ollama', { operator: "US (primarily) / Europe (additional capacity)" }],
+    ['Synthetic', { code: "US", operator: "US (DeepSeek 1214 datacenters; own GPUs North America/EU for other models)" }],
+    ['NanoGPT', { operator: "Varies by upstream (17 US, 3 EU, 4 global, 16 undisclosed, 4 other country routes)" }],
+    ['UnoRouter', { operator: "CN / US (DeepSeek 1214 provider groups)" }],
+    ['Openscale', { operator: "not stated" }],
+    ['xKiro', { operator: "not stated" }],
+    ['OMP Pass', { operator: "not stated" }]
+  ]);
+
+function hostLocation(provider) {
+  const location = providerLocations.get(provider);
+  if (!location?.operator && !location?.hosting) return null;
+  const content = element("div", "host-location");
+  if (location.operator) {
+    if (/^[A-Z]{2}$/.test(location.code)) {
+      const flag = element("span", "", String.fromCodePoint(...[...location.code].map(c => 0x1f1e6 + c.charCodeAt(0) - 65)));
+      flag.setAttribute("aria-hidden", "true");
+      content.append(flag, " ");
+    }
+    content.append(location.operator);
+  }
+  if (location.hosting) content.append(element("div", "hosting", "Hosting: " + location.hosting));
+  return content;
+}
+
 function tokens(n) {
   const [divisor, suffix] = n >= 1e9 ? [1e9, "B"] : n >= 1e6 ? [1e6, "M"] : n >= 1e3 ? [1e3, "K"] : [1, ""];
   return Number((n / divisor).toFixed(suffix === "B" ? 3 : 2)) + suffix;
@@ -111,18 +152,6 @@ function bindUnitControls(redraw) {
   });
 }
 
-function modelSummary(models) {
-  const target = "DeepSeek V4.1 Flash 1214";
-  let featured = models.indexOf(target);
-  if (featured === -1) {
-    featured = models.findIndex(model => model.startsWith(target + " (") || model === "deepseek-v4.1-flash:1214");
-  }
-  const ordered = featured === -1 ? models : [models[featured], ...models.filter((_, i) => i !== featured)];
-  const names = ordered.slice(0, 3);
-  if (ordered.length > names.length) names.push("+" + (ordered.length - names.length) + " more");
-  return names.join(", ");
-}
-
 function element(tag, className = "", text = "") {
   const node = document.createElement(tag);
   node.className = className;
@@ -160,18 +189,26 @@ function catchPoints(plan) {
   return list;
 }
 
-function sourceLink(plan) {
+function sourceLink(plan, asButton = false) {
   if (!/^https?:\/\//i.test(plan.source)) return element("span", "", plan.source || "Not listed");
-  const link = element("a", "source-link", "Source");
+  const link = element("a", "source-link", "Official plan");
+  if (asButton) link.classList.add("control");
   link.href = plan.source;
-  link.setAttribute("aria-label", "Source for " + plan.name);
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.setAttribute("aria-label", "Official plan for " + plan.name + " (opens in a new tab)");
   link.innerHTML += ' <svg class="icon" aria-hidden="true"><use href="#external"/></svg>';
   return link;
 }
 
 // Keep context limits in the original catch points, with the provider's wording.
-function planDetails(plan) {
+function planDetails(plan, { showSource = true } = {}) {
   const box = element("div", "plan-details");
+  if (showSource) {
+    const source = element("div", "detail-source");
+    source.append(element("span", "", "Last checked " + date(plan.lastChecked)), sourceLink(plan, true));
+    box.append(source);
+  }
   const points = catchPoints(plan);
   if (points) box.append(points);
   const list = element("dl", "plan-facts");
@@ -187,12 +224,8 @@ function planDetails(plan) {
   if (speed) add("Speed (tokens/s)", speed, "detail-speed");
   add("Monthly price", price(plan.pricePerMonth));
   add("Yearly discount", plan.yearlyDiscount || "None");
-  const checked = element("span", "checked");
-  checked.append(date(plan.lastChecked), " ", sourceLink(plan));
-  add("Last checked", checked);
-  const models = element("ul", "model-list");
-  for (const model of plan.models) models.append(element("li", "", model));
-  add("Models (" + plan.models.length + ")", models, "detail-models");
+  const location = hostLocation(plan.provider);
+  if (location) add("Host location", location, "detail-location");
   box.append(list);
   return box;
 }
@@ -248,8 +281,10 @@ function planFragment(plan) {
 // All provider shells and the home page use the same navigation and export.
 function setupNavigation() {
   const download = $("download");
-  download.classList.remove("control");
-  document.querySelector("footer").prepend(download);
+  if (download) {
+    download.classList.remove("control");
+    document.querySelector("footer").prepend(download);
+  }
   const links = document.querySelector(".jumps");
   links.id = "nav-links";
   const toggle = element("button", "menu-toggle", "Menu");
@@ -260,7 +295,14 @@ function setupNavigation() {
   toggle.addEventListener("click", () => {
     toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
   });
-  links.addEventListener("click", () => toggle.setAttribute("aria-expanded", "false"));
+  const closeMenu = () => toggle.setAttribute("aria-expanded", "false");
+  links.addEventListener("click", closeMenu);
+  function closeOutside(event) {
+    if (!toggle.contains(event.target) && !links.contains(event.target)) closeMenu();
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  window.matchMedia("(max-width: 800px)").addEventListener("change", closeMenu);
   bindEscape(toggle, links);
   links.before(toggle);
 }

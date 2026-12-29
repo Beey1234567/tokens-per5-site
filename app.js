@@ -251,7 +251,6 @@ function drawChart(animateSort = false) {
     if (isProvisional(plan)) {
       label.lastElementChild.append(" ", element("span", "badge-provisional", "Provisional"));
     }
-    label.lastElementChild.append(element("span", "chart-models", modelSummary(plan.models)));
 
     const position = element("span", "rank", hasEstimate ? String(++rank).padStart(2, "0") : "—");
     if (!hasEstimate) position.setAttribute("aria-hidden", "true");
@@ -300,10 +299,9 @@ const fields = [
   ["pricePerMonth", "Monthly", price],
   ["tokensPer5Worst", "Worst case", tokenEstimate],
   ["tokensPer5Best", "Best case", tokenEstimate],
-  ["models", "Models", modelSummary],
   ["yearlyDiscount", "Yearly discount"],
   ["lastChecked", "Last checked", date],
-  ["source", "Source"]
+  ["source", "Provider site"]
 ];
 
 const extraFields = [
@@ -386,12 +384,10 @@ function drawTable() {
   const visible = plans.filter(plan => {
     if (matches([
       plan.provider,
-      ...fields.map(([key, , format]) => {
-        if (key === "models") return modelSummary(plan.models);
-        return format ? format(plan[key]) : plan[key];
-      })
+      plan.models.join(", "),
+      ...fields.map(([key, , format]) => format ? format(plan[key]) : plan[key])
     ])) return true;
-    if (matches([plan.models.join(", "), plan.weeklyCap, plan.tpsOfficial, plan.tpsLive, plan.tpsReported, plan.notes])) {
+    if (matches([plan.weeklyCap, plan.tpsOfficial, plan.tpsLive, plan.tpsReported, plan.notes])) {
       inDetails.add(plan);
       return true;
     }
@@ -521,7 +517,6 @@ function saveHomeState() {
         search: $("search").value,
         ranking: $("ranking").value,
         tableSort: { ...tableSort },
-        showModels: $("show-models").checked,
         providersOpen: $("providers").open,
         openProvider,
         chartOpen: [...chartOpen].map(p => plans.indexOf(p)),
@@ -538,8 +533,7 @@ function restoreHomeState() {
   const state = history.state?.home;
   if (!state) return false;
   $("ranking").value = state.ranking || "tokensPer5Worst";
-  $("show-models").checked = Boolean(state.showModels);
-  if (state.tableSort) {
+  if (state.tableSort && state.tableSort.key !== "models") {
     tableSort.key = state.tableSort.key || "tokensPer5Worst";
     tableSort.descending = Boolean(state.tableSort.descending);
   }

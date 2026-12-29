@@ -12,17 +12,21 @@
   clip-path: inset(-6px -100vmax 0);
   border-bottom: 1px solid #dce6f5;
 }
+@media (max-width: 800px) {
+  /* The full-width mobile bar needs no bleed, and its dropdown must remain visible. */
+  .provider-header > nav { box-shadow: none; clip-path: none; }
+}
 .provider-hero { padding-block: 24px 36px; }
 .breadcrumb, .provider-actions, .provider-id, .provider-top, .provider-error-actions,
 .provider-toolbar, .provider-toolbar-left, .tier-chips, .tier-chip, .tier-name-group,
-.tier-actions, .tier-meta-row, .tier-source-row, .tier-estimates {
+.tier-actions, .tier-estimates {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
 .breadcrumb { margin-bottom: 24px; color: var(--muted); font-size: .875rem; }
-.breadcrumb a:hover, .models-expand-btn:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.breadcrumb a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .breadcrumb .sep { color: #8393ad; }
 .breadcrumb [aria-current] { color: var(--ink); }
 .provider-top { justify-content: space-between; gap: 22px; }
@@ -37,7 +41,7 @@
 .provider-intro { margin-top: 18px; color: #364560; max-width: 65ch; line-height: 1.55; }
 .provider-meta { margin-top: 12px; }
 .provider-actions { gap: 14px; }
-.back-link, .copy-btn, .limits-toggle, .tier-chip {
+.back-link, .limits-toggle, .tier-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -47,13 +51,10 @@
   min-height: 40px;
 }
 .back-link::before { content: "←"; font-size: 1.125rem; }
-.copy-btn, .limits-toggle, .tier-chip { padding: 7px 13px; border: 1px solid #d2dcea; background: white; border-radius: 9px; }
-.copy-btn:hover, .tier-chip:hover { color: var(--blue); border-color: #95afe0; }
-.copy-fallback { display: grid; gap: 4px; margin-top: 16px; font-size: .875rem; }
-.copy-fallback input { background: white; padding: 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%; }
+.limits-toggle, .tier-chip { padding: 7px 13px; border: 1px solid #d2dcea; background: white; border-radius: 9px; }
+.tier-chip:hover { color: var(--blue); border-color: #95afe0; }
 .provider-error { padding: var(--pad); }
 .provider-error p { margin: 16px 0; }
-.sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Price order and tier navigation */
 .provider-panel { background: none; border: 0; box-shadow: none; }
@@ -102,15 +103,9 @@
 .limits-toggle { color: #254ca7; background: #f1f6ff; border-color: #d6e3fc; }
 .limits-toggle[aria-expanded="true"], .limits-toggle:hover { background: #e0ebff; color: #153ea3; border-color: #a7c4ff; }
 .limits-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
-.tier-details, .tier-meta-row, .tier-full-models, .tier .copy-fallback { grid-column: 1 / -1; }
+.tier-details { grid-column: 1 / -1; }
 .tier-details .plan-facts { border-top: 1px solid var(--line); padding-top: 20px; }
-.tier-details .model-list li { background: var(--soft); }
-.tier-meta-row { justify-content: space-between; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 16px; }
-.tier-models { flex: 1 1 420px; overflow-wrap: anywhere; }
-.tier-models-label { margin-right: 5px; color: var(--ink); font-weight: 600; }
-.models-expand-btn { margin-left: 6px; color: var(--blue); font-weight: 550; }
-.tier-full-models { overflow-wrap: anywhere; font-size: .9375rem; color: #374960; }
-.tier-details:has(.plan-facts:not([hidden])) ~ :is(.tier-meta-row,.tier-full-models) { display: none; }
+.tier-checked { color: var(--muted); font-size: .875rem; margin-top: 4px; }
 .provider-foot-nav { padding-block: 20px; text-align: center; border-bottom: 1px solid var(--line); }
 
 @media (max-width: 1000px) {
@@ -140,14 +135,14 @@
   .tier-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; align-items: baseline; }
   .tier-heading { font-size: 1.2rem; }
   .tier-price { margin-top: 0; }
+  .tier-checked { width: 100%; margin: 0; }
   .tier-actions { gap: 6px; justify-content: space-between; }
   .tier-estimates { gap: 8px 28px; }
   .estimate-value { font-size: 1.25rem; }
-  .copy-btn, .limits-toggle { padding-inline: 9px; min-height: 44px; }
+  .limits-toggle, .tier-actions .source-link { padding-inline: 9px; min-height: 44px; }
   .tier-chips { gap: 6px; }
   .tier-chip { padding-inline: 9px; }
 }
 @media (max-width: 380px) {
-  .copy-btn, .limits-toggle { gap: 4px; padding-inline: 6px; }
-  .copy-btn .icon { display: none; }
+  .limits-toggle, .tier-actions .source-link { gap: 4px; padding-inline: 6px; }
 }

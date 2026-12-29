@@ -11,6 +11,7 @@
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
   </svg>
   <a class="skip" href="#not-found">Skip to main content</a>
@@ -53,5 +54,10 @@
     <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
   <script>if(location.pathname.startsWith('/tokens-per5-site/'))document.querySelectorAll('a[href^="/"]').forEach(a=>a.setAttribute('href','/tokens-per5-site'+a.getAttribute('href')))</script>
+  <script>
+    const shared = document.createElement('script');
+    shared.src = new URL('shared.js', document.querySelector('link[rel="stylesheet"]').href);
+    document.head.append(shared);
+  </script>
 </body>
 </html>

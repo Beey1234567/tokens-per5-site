@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      ".git/**",
+      "**/node_modules/**",
+      "**/gha-creds-*.json",
+      "**/research/**",
+      "research/**",
+      "**/*.log",
+      "FEEDBACK.md",
+      "plan.md",
+      ".gitignore"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
+  }
+}
